@@ -451,7 +451,7 @@ export function FocusStandaloneWindow({ noteId }: FocusStandaloneWindowProps) {
                   if (bridge?.LaunchFocusWindow) {
                     void bridge.LaunchFocusWindow(linkedId);
                   } else {
-                    window.open(`?focusNote=${linkedId}`, `magnetares_focus_${linkedId}`, "width=620,height=780");
+                    window.open(`?focusNote=${encodeURIComponent(linkedId)}`, `magnetares_focus_${encodeURIComponent(linkedId)}`, "width=620,height=780,noopener,noreferrer");
                   }
                 }}
                 onChange={(document, text) => handlePatch({ body: document, bodyText: text })}

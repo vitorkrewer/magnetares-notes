@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { X, Check } from "lucide-react";
 import { StickerBoardRecord } from "./types";
+import { useI18n } from "../i18n";
 
 export type StickerBoardDialogProps = {
   boardToEdit?: StickerBoardRecord;
@@ -49,6 +50,7 @@ export const STICKER_PALETTE = [
 ] as const;
 
 export function StickerBoardDialog({ boardToEdit, onClose, onSave }: StickerBoardDialogProps) {
+  const { t } = useI18n();
   const [name, setName] = useState(boardToEdit?.name || "");
   const [color, setColor] = useState<string>(boardToEdit?.color || "yellow");
   const [error, setError] = useState("");
@@ -58,11 +60,11 @@ export function StickerBoardDialog({ boardToEdit, onClose, onSave }: StickerBoar
     event.preventDefault();
     const trimmed = name.trim();
     if (!trimmed) {
-      setError("Informe um nome para o quadro.");
+      setError(t("dialogs.stickerBoard.errRequired"));
       return;
     }
     if (trimmed.length > 60) {
-      setError("O nome deve ter no máximo 60 caracteres.");
+      setError(t("dialogs.stickerBoard.errMaxLen"));
       return;
     }
 
@@ -77,7 +79,7 @@ export function StickerBoardDialog({ boardToEdit, onClose, onSave }: StickerBoar
       });
       onClose();
     } catch (err: any) {
-      setError(err?.message || "Não foi possível salvar o quadro de stickers.");
+      setError(err?.message || t("dialogs.stickerBoard.errSave"));
     } finally {
       setSaving(false);
     }
@@ -99,27 +101,27 @@ export function StickerBoardDialog({ boardToEdit, onClose, onSave }: StickerBoar
         <header>
           <DelicateStickerIcon size={18} style={{ color: STICKER_PALETTE.find((c) => c.id === color)?.hex ?? "#eab308" }} />
           <h2 id="sticker-board-dialog-title">
-            {boardToEdit ? "Editar Quadro de Stickers" : "Novo Quadro de Stickers"}
+            {boardToEdit ? t("dialogs.stickerBoard.editTitle") : t("dialogs.stickerBoard.newTitle")}
           </h2>
-          <button type="button" onClick={onClose} aria-label="Fechar" title="Fechar">
+          <button type="button" onClick={onClose} aria-label={t("common.close")} title={t("common.close")}>
             <X aria-hidden="true" />
           </button>
         </header>
 
         <label>
-          Nome do quadro
+          {t("dialogs.stickerBoard.nameLabel")}
           <input
             autoFocus
             value={name}
             maxLength={60}
             onChange={(event) => setName(event.target.value)}
-            placeholder="Ex: Ideias, Tarefas Rápidas, Inspirações..."
+            placeholder={t("dialogs.stickerBoard.namePlaceholder")}
           />
         </label>
 
         <div className="picker-section">
-          <span className="picker-label">Cor do tema</span>
-          <div className="color-grid" role="radiogroup" aria-label="Cor do quadro">
+          <span className="picker-label">{t("dialogs.stickerBoard.colorLabel")}</span>
+          <div className="color-grid" role="radiogroup" aria-label={t("dialogs.stickerBoard.colorAria")}>
             {STICKER_PALETTE.map(({ id, name: colorName, hex }) => {
               const isSelected = color === id;
               return (
@@ -144,10 +146,10 @@ export function StickerBoardDialog({ boardToEdit, onClose, onSave }: StickerBoar
 
         <footer>
           <button type="button" className="ghost" onClick={onClose} disabled={saving}>
-            Cancelar
+            {t("common.cancel")}
           </button>
           <button type="submit" disabled={saving}>
-            {saving ? "Salvando…" : boardToEdit ? "Salvar alterações" : "Criar quadro"}
+            {saving ? t("dialogs.stickerBoard.saving") : boardToEdit ? t("dialogs.stickerBoard.saveChanges") : t("dialogs.stickerBoard.createButton")}
           </button>
         </footer>
       </form>

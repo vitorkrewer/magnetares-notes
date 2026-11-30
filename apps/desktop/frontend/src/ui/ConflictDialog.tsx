@@ -1,5 +1,6 @@
 import { Cloud, GitMerge, Laptop, RefreshCw, X } from "lucide-react";
 import { SyncConflict } from "./types";
+import { useI18n } from "../i18n";
 
 type ConflictDialogProps = {
   conflicts: SyncConflict[];
@@ -8,36 +9,37 @@ type ConflictDialogProps = {
 };
 
 export function ConflictDialog({ conflicts, onResolve, onClose }: ConflictDialogProps) {
+  const { t } = useI18n();
   return (
     <div className="dialog-backdrop" role="presentation" onMouseDown={(event) => event.target === event.currentTarget && onClose()}>
       <div className="conflict-dialog" role="dialog" aria-modal="true" aria-labelledby="conflict-dialog-title">
         <header className="conflict-dialog-header">
           <div>
-            <span className="eyebrow">Sincronização</span>
-            <h2 id="conflict-dialog-title">Revisar conflitos</h2>
+            <span className="eyebrow">{t("dialogs.conflict.eyebrow")}</span>
+            <h2 id="conflict-dialog-title">{t("dialogs.conflict.title")}</h2>
           </div>
-          <button type="button" className="icon-button" onClick={onClose} aria-label="Fechar" title="Fechar">
+          <button type="button" className="icon-button" onClick={onClose} aria-label={t("common.close")} title={t("common.close")}>
             <X aria-hidden="true" />
           </button>
         </header>
-        <p className="conflict-dialog-intro">Sua versão local foi preservada. Escolha qual versão deve continuar.</p>
+        <p className="conflict-dialog-intro">{t("dialogs.conflict.intro")}</p>
         <div className="conflict-list">
           {conflicts.map((conflict) => (
             <article className="conflict-card" key={conflict.noteId}>
-              <h3>{conflict.localTitle || conflict.remoteTitle || "Nota sem título"}</h3>
+              <h3>{conflict.localTitle || conflict.remoteTitle || t("dialogs.conflict.untitled")}</h3>
               <div className="conflict-versions">
                 <section>
-                  <div className="conflict-version-title"><Laptop aria-hidden="true" /> Este dispositivo</div>
-                  <p>{conflict.localBodyText || "Sem texto"}</p>
+                  <div className="conflict-version-title"><Laptop aria-hidden="true" /> {t("dialogs.conflict.thisDevice")}</div>
+                  <p>{conflict.localBodyText || t("dialogs.conflict.noText")}</p>
                   <button type="button" onClick={() => void onResolve(conflict.noteId, "local")}>
-                    Manter minha versão
+                    {t("dialogs.conflict.keepLocal")}
                   </button>
                 </section>
                 <section>
-                  <div className="conflict-version-title"><Cloud aria-hidden="true" /> Nuvem · revisão {conflict.remoteRevision}</div>
-                  <p>{conflict.remoteBodyText || "Sem texto"}</p>
+                  <div className="conflict-version-title"><Cloud aria-hidden="true" /> {t("dialogs.conflict.cloudRevision", { rev: conflict.remoteRevision })}</div>
+                  <p>{conflict.remoteBodyText || t("dialogs.conflict.noText")}</p>
                   <button type="button" className="primary" onClick={() => void onResolve(conflict.noteId, "remote")}>
-                    Usar versão da nuvem
+                    {t("dialogs.conflict.useCloud")}
                   </button>
                 </section>
               </div>
@@ -46,12 +48,12 @@ export function ConflictDialog({ conflicts, onResolve, onClose }: ConflictDialog
                   <GitMerge aria-hidden="true" />
                 </div>
                 <div className="conflict-merge-copy">
-                  <strong>Mesclar conteúdo</strong>
-                  <span>Local primeiro, nuvem anexada na mesma nota.</span>
+                  <strong>{t("dialogs.conflict.mergeTitle")}</strong>
+                  <span>{t("dialogs.conflict.mergeDesc")}</span>
                 </div>
                 <button type="button" className="merge" onClick={() => void onResolve(conflict.noteId, "merge")}>
                   <GitMerge aria-hidden="true" />
-                  Mesclar
+                  {t("dialogs.conflict.mergeButton")}
                 </button>
               </div>
             </article>
@@ -59,7 +61,7 @@ export function ConflictDialog({ conflicts, onResolve, onClose }: ConflictDialog
         </div>
         <footer className="conflict-dialog-footer">
           <RefreshCw aria-hidden="true" />
-          <span>A escolha será registrada e sincronizada na próxima atualização.</span>
+          <span>{t("dialogs.conflict.footer")}</span>
         </footer>
       </div>
     </div>

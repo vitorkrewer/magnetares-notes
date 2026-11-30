@@ -1,31 +1,32 @@
 import { useCallback, useEffect, useState } from "react";
 import { Check, CheckCircle2, Copy, Crown, Fingerprint, RefreshCw, Trash2, Undo2, X, XCircle } from "lucide-react";
 import type { RemoteSyncProfile, SyncProfileInfo } from "./types";
+import { useI18n } from "../i18n";
 
 type SyncProfilePanelProps = {
   // Muda quando a configuração da nuvem é salva, para recarregar o perfil.
   refreshKey?: string;
 };
 
-const sourceLabels: Record<SyncProfileInfo["source"], string> = {
-  remote: "Perfil principal do banco na nuvem",
-  explicit: "Fixado manualmente neste dispositivo",
-  legacy: "Herdado da versão anterior (será confirmado na próxima sincronização)",
-  derived: "Derivado da URL (será confirmado na próxima sincronização)",
-  local: "Local (nuvem ainda não configurada)"
-};
-
 function shortId(id: string) {
   return id.length > 8 ? id.slice(0, 8) : id;
 }
 
-function formatDate(value?: string | null) {
+function formatDate(value: string | null | undefined, locale: string) {
   if (!value) return "—";
   const date = new Date(value);
-  return Number.isNaN(date.getTime()) ? "—" : date.toLocaleString("pt-BR");
+  return Number.isNaN(date.getTime()) ? "—" : date.toLocaleString(locale);
 }
 
 export function SyncProfilePanel({ refreshKey = "" }: SyncProfilePanelProps) {
+  const { t, locale } = useI18n();
+  const sourceLabels: Record<SyncProfileInfo["source"], string> = {
+    remote: t("dialogs.syncProfile.sourceRemote"),
+    explicit: t("dialogs.syncProfile.sourceExplicit"),
+    legacy: t("dialogs.syncProfile.sourceLegacy"),
+    derived: t("dialogs.syncProfile.sourceDerived"),
+    local: t("dialogs.syncProfile.sourceLocal"),
+  };
   const [info, setInfo] = useState<SyncProfileInfo | null>(null);
   const [profiles, setProfiles] = useState<RemoteSyncProfile[] | null>(null);
   const [busy, setBusy] = useState<string>("");
@@ -69,7 +70,7 @@ export function SyncProfilePanel({ refreshKey = "" }: SyncProfilePanelProps) {
 
   const reloadProfiles = async () => {
     const bridge = window.go?.main?.App;
-    if (!bridge?.ListRemoteSyncProfiles) throw new Error("Disponível apenas no aplicativo desktop.");
+    if (!bridge?.ListRemoteSyncProfiles) throw new Error(t("dialogs.syncProfile.desktopOnly"));
     const list = await bridge.ListRemoteSyncProfiles();
     setProfiles(list);
     return list;
@@ -80,23 +81,23 @@ export function SyncProfilePanel({ refreshKey = "" }: SyncProfilePanelProps) {
       const list = await reloadProfiles();
       const others = list.filter((profile) => !profile.primary).length;
       if (!list.some((profile) => profile.primary)) {
-        return "O perfil principal ainda não foi registrado. Sincronize uma vez para defini-lo.";
+        return t("dialogs.syncProfile.noPrimaryYet");
       }
       return others > 0
-        ? `${others} perfil(is) antigo(s) neste banco. Os dados deles são incorporados automaticamente ao perfil principal a cada sincronização.`
-        : "Todos os dados deste banco estão no perfil principal.";
+        ? t("dialogs.syncProfile.othersFound", { count: others })
+        : t("dialogs.syncProfile.allInPrimary");
     });
 
   const handleMakePrimary = (profileId: string) => {
     setConfirmAction({
-      title: "Tornar Perfil Principal",
-      message: `Deseja tornar o perfil ${shortId(profileId)} o principal deste banco na nuvem? Todas as máquinas atualizadas passarão a usá-lo na próxima sincronização. O principal atual será incorporado automaticamente e um backup local será feito antes da troca.`,
-      confirmLabel: "Tornar Principal",
+      title: t("dialogs.syncProfile.confirmPrimaryTitle"),
+      message: t("dialogs.syncProfile.confirmPrimaryMsg", { id: shortId(profileId) }),
+      confirmLabel: t("dialogs.syncProfile.confirmPrimaryBtn"),
       danger: false,
       onConfirm: () => {
         void run(`primary-${profileId}`, async () => {
           const bridge = window.go?.main?.App;
-          if (!bridge?.SetPrimarySyncProfile) throw new Error("Disponível apenas no aplicativo desktop.");
+          if (!bridge?.SetPrimarySyncProfile) throw new Error(t("dialogs.syncProfile.desktopOnly"));
           const message = await bridge.SetPrimarySyncProfile(profileId);
           await reloadProfiles();
           return message;
@@ -107,14 +108,14 @@ export function SyncProfilePanel({ refreshKey = "" }: SyncProfilePanelProps) {
 
   const handlePurge = (profile: RemoteSyncProfile) => {
     setConfirmAction({
-      title: "Remover Perfil Antigo",
-      message: `Deseja remover da nuvem o perfil antigo ${shortId(profile.profileId)}? Os dados são incorporados ao perfil principal antes da remoção. Certifique-se de que todas as máquinas foram atualizadas.`,
-      confirmLabel: "Remover Perfil",
+      title: t("dialogs.syncProfile.confirmPurgeTitle"),
+      message: t("dialogs.syncProfile.confirmPurgeMsg", { id: shortId(profile.profileId) }),
+      confirmLabel: t("dialogs.syncProfile.confirmPurgeBtn"),
       danger: true,
       onConfirm: () => {
         void run(`purge-${profile.profileId}`, async () => {
           const bridge = window.go?.main?.App;
-          if (!bridge?.PurgeRemoteSyncProfile) throw new Error("Disponível apenas no aplicativo desktop.");
+          if (!bridge?.PurgeRemoteSyncProfile) throw new Error(t("dialogs.syncProfile.desktopOnly"));
           const message = await bridge.PurgeRemoteSyncProfile(profile.profileId);
           await reloadProfiles();
           return message;
@@ -126,11 +127,11 @@ export function SyncProfilePanel({ refreshKey = "" }: SyncProfilePanelProps) {
   const handleReset = () =>
     run("reset", async () => {
       const bridge = window.go?.main?.App;
-      if (!bridge?.SetSyncProfileID) throw new Error("Disponível apenas no aplicativo desktop.");
+      if (!bridge?.SetSyncProfileID) throw new Error(t("dialogs.syncProfile.desktopOnly"));
       await bridge.SetSyncProfileID("");
       await loadInfo();
       setProfiles(null);
-      return "Perfil automático restaurado. Sincronize agora para aplicar.";
+      return t("dialogs.syncProfile.resetSuccess");
     });
 
   const handleCopy = async () => {
@@ -140,7 +141,7 @@ export function SyncProfilePanel({ refreshKey = "" }: SyncProfilePanelProps) {
       setCopied(true);
       setTimeout(() => setCopied(false), 1500);
     } catch {
-      setFeedback({ type: "error", message: "Não foi possível copiar o identificador." });
+      setFeedback({ type: "error", message: t("dialogs.syncProfile.copyError") });
     }
   };
 
@@ -153,26 +154,26 @@ export function SyncProfilePanel({ refreshKey = "" }: SyncProfilePanelProps) {
       <header className="sync-profile-header">
         <Fingerprint aria-hidden="true" />
         <div>
-          <strong id="sync-profile-title">Perfil de sincronização</strong>
-          <small>O perfil é definido pelo banco na nuvem: todas as máquinas atualizadas usam o mesmo.</small>
+          <strong id="sync-profile-title">{t("dialogs.syncProfile.title")}</strong>
+          <small>{t("dialogs.syncProfile.subtitle")}</small>
         </div>
       </header>
 
       <dl className="sync-profile-facts">
-        <dt>Perfil</dt>
+        <dt>{t("dialogs.syncProfile.profileLabel")}</dt>
         <dd>
           <code title={info.profileId}>{info.profileId}</code>
-          <button type="button" id="sync-profile-copy" className="sync-profile-icon-btn" onClick={() => void handleCopy()} title="Copiar identificador" aria-label="Copiar identificador do perfil">
+          <button type="button" id="sync-profile-copy" className="sync-profile-icon-btn" onClick={() => void handleCopy()} title={t("dialogs.syncProfile.copyTitle")} aria-label={t("dialogs.syncProfile.copyAria")}>
             {copied ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}
           </button>
         </dd>
-        <dt>Origem</dt>
+        <dt>{t("dialogs.syncProfile.sourceLabel")}</dt>
         <dd>{sourceLabels[info.source] ?? info.source}</dd>
-        <dt>Motor</dt>
-        <dd>{info.engine === "api" ? `API HTTP (${info.apiUrl})` : "Conexão direta com o banco"}</dd>
+        <dt>{t("dialogs.syncProfile.engineLabel")}</dt>
+        <dd>{info.engine === "api" ? `API HTTP (${info.apiUrl})` : t("dialogs.syncProfile.directDb")}</dd>
         {info.canonicalUrl && (
           <>
-            <dt>Banco</dt>
+            <dt>{t("dialogs.syncProfile.dbLabel")}</dt>
             <dd><code>{info.canonicalUrl}</code></dd>
           </>
         )}
@@ -180,24 +181,24 @@ export function SyncProfilePanel({ refreshKey = "" }: SyncProfilePanelProps) {
 
       {info.pendingConfirmation && (
         <p className="sync-profile-note">
-          Na próxima sincronização este dispositivo adota o perfil principal do banco. Se ele for diferente do atual, um backup local é criado e as notas são comparadas com a nuvem: conteúdo idêntico converge e divergências viram conflitos para você decidir.
+          {t("dialogs.syncProfile.pendingNote")}
         </p>
       )}
       {switchPending && (
         <p className="sync-profile-note">
-          A última sincronização usou o perfil <code>{shortId(info.storedProfileId)}</code>. A troca será aplicada na próxima sincronização.
+          {t("dialogs.syncProfile.switchPendingPrefix")} <code>{shortId(info.storedProfileId)}</code>. {t("dialogs.syncProfile.switchPendingSuffix")}
         </p>
       )}
 
       <div className="sync-profile-actions">
         <button type="button" id="sync-profile-scan" className="test-connection-btn" onClick={() => void handleScan()} disabled={busy !== ""}>
           <RefreshCw className={busy === "scan" ? "spinning" : ""} aria-hidden="true" />
-          {busy === "scan" ? "Verificando..." : "Verificar perfis na nuvem"}
+          {busy === "scan" ? t("dialogs.syncProfile.scanning") : t("dialogs.syncProfile.scanButton")}
         </button>
         {info.source === "explicit" && (
           <button type="button" id="sync-profile-reset" className="test-connection-btn" onClick={() => void handleReset()} disabled={busy !== ""}>
             <Undo2 aria-hidden="true" />
-            Voltar ao perfil automático
+            {t("dialogs.syncProfile.resetButton")}
           </button>
         )}
       </div>
@@ -209,23 +210,29 @@ export function SyncProfilePanel({ refreshKey = "" }: SyncProfilePanelProps) {
               <div className="sync-profile-list-copy">
                 <span className="sync-profile-list-title">
                   <code title={profile.profileId}>{shortId(profile.profileId)}</code>
-                  {profile.primary && <span className="sync-profile-badge">Principal</span>}
-                  {profile.current && <span className="sync-profile-badge">Este dispositivo</span>}
-                  {!profile.primary && <span className="sync-profile-badge muted">Antigo · incorporado</span>}
+                  {profile.primary && <span className="sync-profile-badge">{t("dialogs.syncProfile.badgePrimary")}</span>}
+                  {profile.current && <span className="sync-profile-badge">{t("dialogs.syncProfile.badgeCurrent")}</span>}
+                  {!profile.primary && <span className="sync-profile-badge muted">{t("dialogs.syncProfile.badgeLegacy")}</span>}
                 </span>
                 <small>
-                  {profile.notes} notas · {profile.folders} pastas · {profile.tags} etiquetas · {profile.stickers} stickers · atualizado em {formatDate(profile.lastUpdatedAt)}
+                  {t("dialogs.syncProfile.statsLine", {
+                    notes: profile.notes,
+                    folders: profile.folders,
+                    tags: profile.tags,
+                    stickers: profile.stickers,
+                    date: formatDate(profile.lastUpdatedAt, locale),
+                  })}
                 </small>
               </div>
               {!profile.primary && (
                 <div className="sync-profile-list-actions">
-                  <button type="button" id={`sync-profile-primary-${profile.profileId}`} className="test-connection-btn" onClick={() => handleMakePrimary(profile.profileId)} disabled={busy !== ""} title="Fazer todas as máquinas usarem este perfil">
+                  <button type="button" id={`sync-profile-primary-${profile.profileId}`} className="test-connection-btn" onClick={() => handleMakePrimary(profile.profileId)} disabled={busy !== ""} title={t("dialogs.syncProfile.makePrimaryTitle")}>
                     <Crown className={busy === `primary-${profile.profileId}` ? "spinning" : ""} aria-hidden="true" />
-                    Tornar principal
+                    {t("dialogs.syncProfile.makePrimaryBtn")}
                   </button>
-                  <button type="button" id={`sync-profile-purge-${profile.profileId}`} className="test-connection-btn" onClick={() => handlePurge(profile)} disabled={busy !== ""} title="Incorporar ao principal e remover da nuvem">
+                  <button type="button" id={`sync-profile-purge-${profile.profileId}`} className="test-connection-btn" onClick={() => handlePurge(profile)} disabled={busy !== ""} title={t("dialogs.syncProfile.purgeTitle")}>
                     <Trash2 className={busy === `purge-${profile.profileId}` ? "spinning" : ""} aria-hidden="true" />
-                    Remover
+                    {t("dialogs.syncProfile.purgeBtn")}
                   </button>
                 </div>
               )}
@@ -247,13 +254,13 @@ export function SyncProfilePanel({ refreshKey = "" }: SyncProfilePanelProps) {
             <header>
               <Crown aria-hidden="true" style={{ color: confirmAction.danger ? "#ef4444" : "var(--accent)" }} />
               <h2 id="sync-profile-confirm-title">{confirmAction.title}</h2>
-              <button type="button" onClick={() => setConfirmAction(null)} aria-label="Fechar" title="Fechar"><X aria-hidden="true" /></button>
+              <button type="button" onClick={() => setConfirmAction(null)} aria-label={t("common.close")} title={t("common.close")}><X aria-hidden="true" /></button>
             </header>
             <p style={{ marginTop: 12, marginBottom: 20, color: "var(--muted)", fontSize: 13, lineHeight: 1.5 }}>
               {confirmAction.message}
             </p>
             <footer>
-              <button type="button" className="ghost" onClick={() => setConfirmAction(null)}>Cancelar</button>
+              <button type="button" className="ghost" onClick={() => setConfirmAction(null)}>{t("common.cancel")}</button>
               <button
                 type="button"
                 style={{

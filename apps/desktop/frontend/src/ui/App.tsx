@@ -15,7 +15,7 @@ import type { TemplateApplyMode } from "./NoteTemplatesModal";
 import { BUILTIN_NOTE_TEMPLATES, appendTemplateToNoteBody, buildTemplateApplication } from "./noteTemplates";
 import { AppInfoRecord, ConnectionsGraphPayload, DatabaseMigrationMode, FolderRecord, IdeaFlowGraphRecord, IdeaFlowRecord, NavigationRecord, Note, NoteConnectionSummary, NoteQuery, NoteTemplateCategory, NoteTemplateRecord, SaveIdeaFlowGraphInput, SaveIdeaFlowInput, SmartFolderRecord, StickerBoardRecord, SyncConfiguration, SyncConflict, SyncResult, TagRecord, TaskListRecord, UpdateCheckResultRecord } from "./types";
 import { downloadBlob, downloadFile, exportToHTML, exportToMarkdown, parseImportedFile } from "./exportUtils";
-import { useI18n } from "../i18n";
+import { useI18n, getActiveLocale } from "../i18n";
 
 const CodeEditor = lazy(() => import("./CodeEditor").then((m) => ({ default: m.CodeEditor })));
 const SettingsDialog = lazy(() => import("./SettingsDialog").then((m) => ({ default: m.SettingsDialog })));
@@ -98,13 +98,14 @@ export function LanguageBadge({ language }: { language?: string }) {
 const dateLabel = (value: string) => {
   const date = new Date(value);
   const today = new Date();
+  const activeLocale = getActiveLocale();
   if (date.toDateString() === today.toDateString()) {
-    return new Intl.DateTimeFormat("pt-BR", { hour: "2-digit", minute: "2-digit" }).format(date);
+    return new Intl.DateTimeFormat(activeLocale, { hour: "2-digit", minute: "2-digit" }).format(date);
   }
-  return new Intl.DateTimeFormat("pt-BR", { day: "2-digit", month: "short" }).format(date);
+  return new Intl.DateTimeFormat(activeLocale, { day: "2-digit", month: "short" }).format(date);
 };
 
-const fullDateLabel = (value: string) => new Intl.DateTimeFormat("pt-BR", {
+const fullDateLabel = (value: string) => new Intl.DateTimeFormat(getActiveLocale(), {
   dateStyle: "medium",
   timeStyle: "short"
 }).format(new Date(value));
@@ -229,14 +230,23 @@ export function App() {
   }, []);
 
   const openExternalURL = (url: string) => {
-    const bridge = window.go?.main?.App;
-    if (bridge?.OpenExternalURL) {
-      void bridge.OpenExternalURL(url).catch(() => {
-        window.open(url, "_blank", "noopener,noreferrer");
-      });
-      return;
+    try {
+      const parsed = new URL(url);
+      if (parsed.protocol !== "https:" && parsed.protocol !== "http:") {
+        return;
+      }
+      const safeUrl = parsed.toString();
+      const bridge = window.go?.main?.App;
+      if (bridge?.OpenExternalURL) {
+        void bridge.OpenExternalURL(safeUrl).catch(() => {
+          window.open(safeUrl, "_blank", "noopener,noreferrer");
+        });
+        return;
+      }
+      window.open(safeUrl, "_blank", "noopener,noreferrer");
+    } catch {
+      // Ignora URLs inválidas ou malformadas
     }
-    window.open(url, "_blank", "noopener,noreferrer");
   };
 
   const handleCheckForUpdates = async (silent = false) => {
@@ -423,7 +433,7 @@ export function App() {
         console.error("Falha ao abrir janela de foco:", err);
       }
     } else {
-      window.open(`?focusNote=${noteId}`, `magnetares_focus_${noteId}`, "width=620,height=780");
+      window.open(`?focusNote=${encodeURIComponent(noteId)}`, `magnetares_focus_${encodeURIComponent(noteId)}`, "width=620,height=780,noopener,noreferrer");
       setDetachedFocusNoteIds((prev) => new Set(prev).add(noteId));
     }
   };
@@ -3562,8 +3572,8 @@ export function App() {
         ) : (
           <div className="empty-editor">
             {view === "deleted" ? <Trash2 aria-hidden="true" /> : <Sparkles aria-hidden="true" />}
-            <strong>{view === "deleted" ? "Nenhuma nota apagada" : "Nenhuma nota selecionada"}</strong>
-            {view === "notes" && <button onClick={() => createNote("rtf")}>Criar uma nota</button>}
+            <strong>{view === "deleted" ? t("dialogs.appModals.noDeletedNotes") : t("dialogs.appModals.noNoteSelected")}</strong>
+            {view === "notes" && <button onClick={() => createNote("rtf")}>{t("dialogs.appModals.createNoteBtn")}</button>}
           </div>
         )}
       </article>
@@ -3620,20 +3630,20 @@ export function App() {
           <div className="organization-dialog" role="dialog" aria-modal="true" aria-labelledby="delete-folder-dialog-title" style={{ maxWidth: 420 }}>
             <header>
               <Trash2 aria-hidden="true" style={{ color: "#ef4444" }} />
-              <h2 id="delete-folder-dialog-title">Excluir pasta</h2>
-              <button type="button" onClick={() => setDeleteFolderTarget(null)} aria-label="Fechar" title="Fechar"><X aria-hidden="true" /></button>
+              <h2 id="delete-folder-dialog-title">{t("dialogs.appModals.deleteFolderTitle")}</h2>
+              <button type="button" onClick={() => setDeleteFolderTarget(null)} aria-label={t("common.close")} title={t("common.close")}><X aria-hidden="true" /></button>
             </header>
             <p style={{ marginTop: 12, marginBottom: 20, color: "var(--muted)", fontSize: 13, lineHeight: 1.5 }}>
-              Ao excluir a pasta <strong>"{deleteFolderTarget.name}"</strong>, todas as notas nela contidas serão enviadas para a pasta padrão (<strong>Notas</strong>). Deseja continuar?
+              {t("dialogs.appModals.deleteFolderPrefix")} <strong>"{deleteFolderTarget.name}"</strong>{t("dialogs.appModals.deleteFolderMid")}<strong>{t("nav.notes")}</strong>{t("dialogs.appModals.deleteFolderSuffix")}
             </p>
             <footer>
-              <button type="button" onClick={() => setDeleteFolderTarget(null)}>Cancelar</button>
+              <button type="button" onClick={() => setDeleteFolderTarget(null)}>{t("common.cancel")}</button>
               <button
                 type="button"
                 style={{ background: "#dc2626", color: "#ffffff", borderColor: "#b91c1c" }}
                 onClick={() => void handleDeleteFolder(deleteFolderTarget)}
               >
-                Excluir pasta
+                {t("dialogs.appModals.deleteFolderBtn")}
               </button>
             </footer>
           </div>
@@ -3645,16 +3655,16 @@ export function App() {
           <div className="organization-dialog" role="dialog" aria-modal="true" aria-labelledby="delete-tag-dialog-title" style={{ maxWidth: 420 }}>
             <header>
               <Trash2 aria-hidden="true" style={{ color: "#ef4444" }} />
-              <h2 id="delete-tag-dialog-title">Excluir etiqueta</h2>
-              <button type="button" onClick={() => setDeleteTagTarget(null)} aria-label="Fechar" title="Fechar"><X aria-hidden="true" /></button>
+              <h2 id="delete-tag-dialog-title">{t("dialogs.appModals.deleteTagTitle")}</h2>
+              <button type="button" onClick={() => setDeleteTagTarget(null)} aria-label={t("common.close")} title={t("common.close")}><X aria-hidden="true" /></button>
             </header>
             <p style={{ marginTop: 12, marginBottom: 20, color: "var(--muted)", fontSize: 13, lineHeight: 1.5 }}>
-              A etiqueta <strong>#{deleteTagTarget.name}</strong> será removida das notas. Etiquetas usadas por Pastas Inteligentes não podem ser excluídas.
+              {t("dialogs.appModals.deleteTagPrefix")} <strong>#{deleteTagTarget.name}</strong> {t("dialogs.appModals.deleteTagSuffix")}
             </p>
             <footer>
-              <button type="button" onClick={() => setDeleteTagTarget(null)}>Cancelar</button>
+              <button type="button" onClick={() => setDeleteTagTarget(null)}>{t("common.cancel")}</button>
               <button type="button" style={{ background: "#dc2626", color: "#ffffff", borderColor: "#b91c1c" }} onClick={() => void handleDeleteTag(deleteTagTarget)}>
-                Excluir etiqueta
+                {t("dialogs.appModals.deleteTagBtn")}
               </button>
             </footer>
           </div>
@@ -3666,16 +3676,16 @@ export function App() {
           <div className="organization-dialog" role="dialog" aria-modal="true" aria-labelledby="delete-board-dialog-title" style={{ maxWidth: 420 }}>
             <header>
               <Trash2 aria-hidden="true" style={{ color: "#ef4444" }} />
-              <h2 id="delete-board-dialog-title">Excluir quadro</h2>
-              <button type="button" onClick={() => setDeleteBoardTarget(null)} aria-label="Fechar" title="Fechar"><X aria-hidden="true" /></button>
+              <h2 id="delete-board-dialog-title">{t("dialogs.appModals.deleteBoardTitle")}</h2>
+              <button type="button" onClick={() => setDeleteBoardTarget(null)} aria-label={t("common.close")} title={t("common.close")}><X aria-hidden="true" /></button>
             </header>
             <p style={{ marginTop: 12, marginBottom: 20, color: "var(--muted)", fontSize: 13, lineHeight: 1.5 }}>
-              Tem certeza que deseja excluir o quadro <strong>{deleteBoardTarget.name}</strong>? Os stickers deste quadro serão arquivados.
+              {t("dialogs.appModals.deleteBoardPrefix")} <strong>{deleteBoardTarget.name}</strong>{t("dialogs.appModals.deleteBoardSuffix")}
             </p>
             <footer>
-              <button type="button" className="ghost" onClick={() => setDeleteBoardTarget(null)}>Cancelar</button>
+              <button type="button" className="ghost" onClick={() => setDeleteBoardTarget(null)}>{t("common.cancel")}</button>
               <button type="button" style={{ background: "#dc2626", color: "#ffffff", borderColor: "#b91c1c" }} onClick={() => void handleDeleteStickerBoard(deleteBoardTarget)}>
-                Excluir quadro
+                {t("dialogs.appModals.deleteBoardBtn")}
               </button>
             </footer>
           </div>
@@ -3698,22 +3708,22 @@ export function App() {
           <div className="organization-dialog" role="dialog" aria-modal="true" aria-labelledby="delete-list-dialog-title" style={{ maxWidth: 440 }}>
             <header>
               <Trash2 aria-hidden="true" style={{ color: "#ef4444" }} />
-              <h2 id="delete-list-dialog-title">Excluir lista definitivamente</h2>
-              <button type="button" onClick={() => setDeleteListTarget(null)} aria-label="Fechar" title="Fechar"><X aria-hidden="true" /></button>
+              <h2 id="delete-list-dialog-title">{t("dialogs.appModals.deleteListTitle")}</h2>
+              <button type="button" onClick={() => setDeleteListTarget(null)} aria-label={t("common.close")} title={t("common.close")}><X aria-hidden="true" /></button>
             </header>
             <div style={{ marginTop: 12, marginBottom: 20, fontSize: 13, lineHeight: 1.5, color: "var(--muted)" }}>
               <p style={{ margin: 0, marginBottom: 10 }}>
-                Tem certeza que deseja excluir permanentemente a lista <strong>{deleteListTarget.name}</strong>?
+                {t("dialogs.appModals.deleteListPrefix")} <strong>{deleteListTarget.name}</strong>?
               </p>
               <p style={{ margin: 0, marginBottom: 12, color: "#dc2626", fontWeight: 600 }}>
-                A lista e todas as suas tarefas serão excluídas permanentemente no seu dispositivo e na nuvem imediatamente (se conectado).
+                {t("dialogs.appModals.deleteListWarning")}
               </p>
               <p style={{ margin: 0, fontSize: 12 }}>
-                Dica: Se você deseja apenas ocultar esta lista da visão principal e manter todas as tarefas preservadas para consulta, selecione <strong>Arquivar lista</strong>.
+                {t("dialogs.appModals.deleteListTipPrefix")} <strong>{t("dialogs.appModals.archiveListBtn")}</strong>.
               </p>
             </div>
             <footer style={{ display: "flex", gap: 8, justifyContent: "flex-end" }}>
-              <button type="button" className="ghost" onClick={() => setDeleteListTarget(null)}>Cancelar</button>
+              <button type="button" className="ghost" onClick={() => setDeleteListTarget(null)}>{t("common.cancel")}</button>
               <button
                 type="button"
                 className="ghost"
@@ -3724,14 +3734,14 @@ export function App() {
                   void handleArchiveTaskList(target);
                 }}
               >
-                Arquivar lista
+                {t("dialogs.appModals.archiveListBtn")}
               </button>
               <button
                 type="button"
                 style={{ background: "#dc2626", color: "#ffffff", borderColor: "#b91c1c" }}
                 onClick={() => void handleDeleteTaskList(deleteListTarget)}
               >
-                Excluir permanentemente
+                {t("dialogs.appModals.deleteListBtn")}
               </button>
             </footer>
           </div>
@@ -3764,29 +3774,29 @@ export function App() {
           >
             <header>
               <Trash2 aria-hidden="true" style={{ color: "#ef4444" }} />
-              <h2 id="delete-idea-flow-dialog-title">Excluir fluxo de ideias</h2>
+              <h2 id="delete-idea-flow-dialog-title">{t("dialogs.appModals.deleteFlowTitle")}</h2>
               <button
                 type="button"
                 onClick={() => setDeleteIdeaFlowTarget(null)}
-                aria-label="Fechar"
-                title="Fechar"
+                aria-label={t("common.close")}
+                title={t("common.close")}
               >
                 <X aria-hidden="true" />
               </button>
             </header>
             <p style={{ marginTop: 12, marginBottom: 20, color: "var(--muted)", fontSize: 13, lineHeight: 1.5 }}>
-              Tem certeza que deseja excluir o fluxo <strong>{deleteIdeaFlowTarget.title}</strong>? Todos os nós e conexões deste mapa mental serão removidos.
+              {t("dialogs.appModals.deleteFlowPrefix")} <strong>{deleteIdeaFlowTarget.title}</strong>{t("dialogs.appModals.deleteFlowSuffix")}
             </p>
             <footer>
               <button type="button" className="ghost" onClick={() => setDeleteIdeaFlowTarget(null)}>
-                Cancelar
+                {t("common.cancel")}
               </button>
               <button
                 type="button"
                 style={{ background: "#dc2626", color: "#ffffff", borderColor: "#b91c1c" }}
                 onClick={() => void handleDeleteIdeaFlow(deleteIdeaFlowTarget)}
               >
-                Excluir fluxo
+                {t("dialogs.appModals.deleteFlowBtn")}
               </button>
             </footer>
           </div>
@@ -3814,14 +3824,14 @@ export function App() {
             <div className="update-notification-body">
               <div className="update-notification-header">
                 <div>
-                  <strong>Nova versão disponível: v{updateInfo.latestVersion}</strong>
-                  <span>Versão atual: v{updateInfo.currentVersion}</span>
+                  <strong>{t("dialogs.appModals.updateAvailable", { version: updateInfo.latestVersion })}</strong>
+                  <span>{t("dialogs.appModals.currentVersion", { version: updateInfo.currentVersion })}</span>
                 </div>
                 <button
                   type="button"
                   className="update-notification-close"
-                  aria-label="Dispensar notificação de atualização"
-                  title="Dispensar"
+                  aria-label={t("dialogs.appModals.dismissUpdateAria")}
+                  title={t("dialogs.appModals.dismissTitle")}
                   onClick={() => {
                     localStorage.setItem("magnetares_dismissed_update", updateInfo.latestVersion);
                     setUpdateBannerDismissed(true);
@@ -3836,7 +3846,7 @@ export function App() {
                   className="update-notification-download"
                   onClick={() => openExternalURL(updateInfo.websiteUrl || updateInfo.downloadUrl)}
                 >
-                  <Download aria-hidden="true" /> Baixar atualização
+                  <Download aria-hidden="true" /> {t("dialogs.appModals.downloadUpdate")}
                 </button>
                 <button
                   type="button"
@@ -3846,7 +3856,7 @@ export function App() {
                     setSettingsOpen(true);
                   }}
                 >
-                  Sobre
+                  {t("dialogs.appModals.aboutBtn")}
                 </button>
               </div>
             </div>
@@ -3857,7 +3867,7 @@ export function App() {
           className="dialog-backdrop separate-note-modal-backdrop"
           role="dialog"
           aria-modal="true"
-          aria-label={`Editor em janela separada: ${floatingModalNote.title || "Sem título"}`}
+          aria-label={t("dialogs.appModals.separateWindowAria", { title: floatingModalNote.title || t("editor.untitled") })}
           onMouseDown={(e) => {
             if (e.target === e.currentTarget) {
               void flushNote(floatingModalNote.id);
@@ -3870,11 +3880,11 @@ export function App() {
               <div className="separate-note-modal-meta">
                 <span className="separate-note-modal-badge">
                   <PictureInPicture2 size={14} aria-hidden="true" />
-                  <span>Janela Separada</span>
+                  <span>{t("dialogs.appModals.separateWindowBadge")}</span>
                 </span>
                 <span className="separate-note-modal-folder">
                   <Folder size={13} aria-hidden="true" />
-                  <span>{floatingModalNote.folder || "Notas"}</span>
+                  <span>{floatingModalNote.folder || t("nav.notes")}</span>
                 </span>
               </div>
               <div className="separate-note-modal-actions">
@@ -3887,10 +3897,10 @@ export function App() {
                     setFloatingModalNoteId(null);
                     void handleNavigateToReference("note", targetId);
                   }}
-                  title="Abrir esta nota no painel principal de notas"
+                  title={t("dialogs.appModals.goToPanelTitle")}
                 >
                   <ExternalLink size={13} aria-hidden="true" />
-                  <span>Ir para a nota no painel</span>
+                  <span>{t("dialogs.appModals.goToPanelBtn")}</span>
                 </button>
                 <button
                   type="button"
@@ -3901,10 +3911,10 @@ export function App() {
                     setFloatingModalNoteId(null);
                     void handleLaunchFocusById(targetId);
                   }}
-                  title="Destacar em janela independente do sistema operacional"
+                  title={t("dialogs.appModals.detachOsTitle")}
                 >
                   <PictureInPicture2 size={13} aria-hidden="true" />
-                  <span>Destacar no sistema</span>
+                  <span>{t("dialogs.appModals.detachOsBtn")}</span>
                 </button>
                 <button
                   type="button"
@@ -3913,8 +3923,8 @@ export function App() {
                     void flushNote(floatingModalNote.id);
                     setFloatingModalNoteId(null);
                   }}
-                  title="Fechar editor (Esc)"
-                  aria-label="Fechar janela separada"
+                  title={t("dialogs.appModals.closeEditorEsc")}
+                  aria-label={t("dialogs.appModals.closeSeparateAria")}
                 >
                   <X size={16} aria-hidden="true" />
                 </button>
@@ -3929,8 +3939,8 @@ export function App() {
                   value={floatingModalNote.title}
                   onChange={(e) => saveNoteById(floatingModalNote.id, { title: e.target.value })}
                   onBlur={() => void flushNote(floatingModalNote.id)}
-                  placeholder="Título da nota"
-                  aria-label="Título da nota"
+                  placeholder={t("dialogs.appModals.noteTitlePlaceholder")}
+                  aria-label={t("dialogs.appModals.noteTitlePlaceholder")}
                 />
 
                 <div className="tag-chips-bar">
@@ -3940,8 +3950,8 @@ export function App() {
                       <button
                         type="button"
                         onClick={() => void toggleTagOnNoteById(floatingModalNote.id, tag)}
-                        title={`Remover etiqueta #${tag}`}
-                        aria-label={`Remover etiqueta #${tag}`}
+                        title={t("dialogs.appModals.removeTagTitle", { tag })}
+                        aria-label={t("dialogs.appModals.removeTagTitle", { tag })}
                       >
                         <X aria-hidden="true" />
                       </button>
@@ -3958,7 +3968,7 @@ export function App() {
                           setFloatingModalTagInput("");
                         }
                       }}
-                      placeholder="+ etiqueta..."
+                      placeholder={t("dialogs.appModals.addTagPlaceholder")}
                     />
                     {floatingModalTagInput.trim() && (
                       <button
@@ -3967,7 +3977,7 @@ export function App() {
                           void toggleTagOnNoteById(floatingModalNote.id, floatingModalTagInput);
                           setFloatingModalTagInput("");
                         }}
-                        title="Adicionar etiqueta"
+                        title={t("dialogs.appModals.addTagTitle")}
                       >
                         <Check aria-hidden="true" />
                       </button>
@@ -3980,7 +3990,7 @@ export function App() {
                     key={`modal-code-${floatingModalNote.id}`}
                     value={floatingModalNote.body}
                     language={floatingModalNote.language || "plaintext"}
-                    title={floatingModalNote.title || "Protótipo"}
+                    title={floatingModalNote.title || t("dialogs.appModals.prototypeFallback")}
                     readOnly={false}
                     onChange={(text) =>
                       saveNoteById(floatingModalNote.id, { body: text, bodyText: text })

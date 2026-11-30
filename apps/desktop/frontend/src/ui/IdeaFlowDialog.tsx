@@ -12,6 +12,7 @@ import {
   Lightbulb,
 } from "lucide-react";
 import { IdeaFlowRecord, SaveIdeaFlowInput } from "./types";
+import { useI18n } from "../i18n";
 
 export type IdeaFlowDialogProps = {
   flowToEdit?: IdeaFlowRecord;
@@ -56,6 +57,7 @@ export function resolveIdeaFlowColorHex(color?: string): string {
 }
 
 export function IdeaFlowDialog({ flowToEdit, onClose, onSave }: IdeaFlowDialogProps) {
+  const { t } = useI18n();
   const [title, setTitle] = useState(flowToEdit?.title || "");
   const [description, setDescription] = useState(flowToEdit?.description || "");
   const [color, setColor] = useState<string>(() => resolveIdeaFlowColorHex(flowToEdit?.color));
@@ -69,16 +71,16 @@ export function IdeaFlowDialog({ flowToEdit, onClose, onSave }: IdeaFlowDialogPr
     event.preventDefault();
     const trimmedTitle = title.trim();
     if (!trimmedTitle) {
-      setError("Informe um título para o fluxo de ideias.");
+      setError(t("dialogs.ideaFlow.errRequired"));
       return;
     }
     if (trimmedTitle.length > 120) {
-      setError("O título deve ter no máximo 120 caracteres.");
+      setError(t("dialogs.ideaFlow.errTitleMax"));
       return;
     }
     const trimmedDesc = description.trim();
     if (trimmedDesc.length > 1000) {
-      setError("A descrição deve ter no máximo 1000 caracteres.");
+      setError(t("dialogs.ideaFlow.errDescMax"));
       return;
     }
 
@@ -95,7 +97,7 @@ export function IdeaFlowDialog({ flowToEdit, onClose, onSave }: IdeaFlowDialogPr
       });
       onClose();
     } catch (err: any) {
-      setError(err?.message || "Não foi possível salvar o fluxo de ideias.");
+      setError(err?.message || t("dialogs.ideaFlow.errSave"));
     } finally {
       setSaving(false);
     }
@@ -118,14 +120,14 @@ export function IdeaFlowDialog({ flowToEdit, onClose, onSave }: IdeaFlowDialogPr
         <header>
           <SelectedIcon size={18} style={{ color }} />
           <h2 id="idea-flow-dialog-title">
-            {flowToEdit ? "Editar Fluxo de Ideias" : "Novo Fluxo de Ideias"}
+            {flowToEdit ? t("dialogs.ideaFlow.editTitle") : t("dialogs.ideaFlow.newTitle")}
           </h2>
           <button
             type="button"
             className="icon-button"
             onClick={onClose}
-            title="Fechar"
-            aria-label="Fechar"
+            title={t("common.close")}
+            aria-label={t("common.close")}
           >
             <X aria-hidden="true" />
           </button>
@@ -133,7 +135,7 @@ export function IdeaFlowDialog({ flowToEdit, onClose, onSave }: IdeaFlowDialogPr
 
         <div className="dialog-body">
           <label>
-            Título
+            {t("dialogs.ideaFlow.titleLabel")}
             <input
               type="text"
               value={title}
@@ -141,14 +143,14 @@ export function IdeaFlowDialog({ flowToEdit, onClose, onSave }: IdeaFlowDialogPr
                 setTitle(e.target.value);
                 if (error) setError("");
               }}
-              placeholder="Ex: Arquitetura do Produto, Planejamento Q3..."
+              placeholder={t("dialogs.ideaFlow.titlePlaceholder")}
               maxLength={120}
               autoFocus
             />
           </label>
 
           <label style={{ marginTop: "14px", display: "block" }}>
-            Descrição <span className="idea-flow-optional">(opcional)</span>
+            {t("dialogs.ideaFlow.descLabel")} <span className="idea-flow-optional">{t("dialogs.ideaFlow.optional")}</span>
             <textarea
               className="idea-flow-textarea"
               value={description}
@@ -156,14 +158,14 @@ export function IdeaFlowDialog({ flowToEdit, onClose, onSave }: IdeaFlowDialogPr
                 setDescription(e.target.value);
                 if (error) setError("");
               }}
-              placeholder="Contexto, objetivo ou resumo deste mapa mental..."
+              placeholder={t("dialogs.ideaFlow.descPlaceholder")}
               maxLength={1000}
               rows={3}
             />
           </label>
 
           <label style={{ marginTop: "14px", display: "block" }}>
-            Cor de Destaque
+            {t("dialogs.ideaFlow.colorLabel")}
             <div
               style={{
                 display: "grid",
@@ -205,7 +207,7 @@ export function IdeaFlowDialog({ flowToEdit, onClose, onSave }: IdeaFlowDialogPr
           </label>
 
           <label style={{ marginTop: "14px", display: "block" }}>
-            Ícone
+            {t("dialogs.ideaFlow.iconLabel")}
             <div
               style={{
                 display: "grid",
@@ -254,10 +256,10 @@ export function IdeaFlowDialog({ flowToEdit, onClose, onSave }: IdeaFlowDialogPr
 
         <footer>
           <button type="button" className="ghost-button" onClick={onClose} disabled={saving}>
-            Cancelar
+            {t("common.cancel")}
           </button>
           <button type="submit" className="primary-button" disabled={saving}>
-            {saving ? "Salvando..." : flowToEdit ? "Salvar Alterações" : "Criar Fluxo"}
+            {saving ? t("dialogs.ideaFlow.saving") : flowToEdit ? t("dialogs.ideaFlow.saveChanges") : t("dialogs.ideaFlow.createButton")}
           </button>
         </footer>
       </form>

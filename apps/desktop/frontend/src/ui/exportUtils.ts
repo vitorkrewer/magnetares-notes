@@ -269,7 +269,7 @@ function jsonToHTML(node: JSONContent): string {
 
     case "mathBlock": {
       const latex = String(node.attrs?.latex || "");
-      const mathHtml = katex.renderToString(latex, { displayMode: true, throwOnError: false });
+      const mathHtml = katex.renderToString(latex, { displayMode: true, throwOnError: false, trust: false, strict: "ignore", maxExpand: 1000 });
       return `<div class="math-block" data-latex="${encodeURIComponent(latex)}">${mathHtml}</div>`;
     }
 
@@ -316,8 +316,8 @@ function inlineToHTML(node: JSONContent): string {
   }
   if (node.type === "mathInline") {
     const latex = String(node.attrs?.latex || "");
-    const mathHtml = katex.renderToString(latex, { displayMode: false, throwOnError: false });
-    return `<span class="math-inline" data-latex="${encodeURIComponent(latex)}">${mathHtml}</div>`.replace("</div>", "</span>");
+    const mathHtml = katex.renderToString(latex, { displayMode: false, throwOnError: false, trust: false, strict: "ignore", maxExpand: 1000 });
+    return `<span class="math-inline" data-latex="${encodeURIComponent(latex)}">${mathHtml}</span>`;
   }
   if (node.type === "noteLink") {
     const safeTitle = escapeHtml(String(node.attrs?.title || "Nota"));

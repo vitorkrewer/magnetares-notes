@@ -895,15 +895,15 @@ export function SettingsDialog({
               <Database aria-hidden="true" />
               <h2 id="db-migration-dialog-title">
                 {dbMigrationDialog.isReset
-                  ? "Restaurar local padrão do banco"
-                  : "Confirmar troca de local do banco"}
+                  ? t("dialogs.dbMigration.resetTitle")
+                  : t("dialogs.dbMigration.changeTitle")}
               </h2>
               <button
                 type="button"
                 onClick={() => !migratingDbPath && setDbMigrationDialog(null)}
                 disabled={migratingDbPath}
-                aria-label="Fechar"
-                title="Fechar"
+                aria-label={t("common.close")}
+                title={t("common.close")}
               >
                 <X aria-hidden="true" />
               </button>
@@ -912,8 +912,10 @@ export function SettingsDialog({
             <div className="db-migration-summary">
               <div className="db-migration-path-block">
                 <span className="db-migration-path-label">
-                  Origem atual ({dbMigrationDialog.info.currentNotes}{" "}
-                  {dbMigrationDialog.info.currentNotes === 1 ? "nota" : "notas"})
+                  {t("dialogs.dbMigration.currentOrigin", {
+                    count: dbMigrationDialog.info.currentNotes,
+                    unit: dbMigrationDialog.info.currentNotes === 1 ? t("dialogs.dbMigration.noteSingular") : t("dialogs.dbMigration.notePlural"),
+                  })}
                 </span>
                 <code className="db-migration-path-value" title={dbMigrationDialog.info.currentPath}>
                   {dbMigrationDialog.info.currentPath}
@@ -925,7 +927,7 @@ export function SettingsDialog({
               </div>
 
               <div className="db-migration-path-block">
-                <span className="db-migration-path-label">Novo destino</span>
+                <span className="db-migration-path-label">{t("dialogs.dbMigration.newDestination")}</span>
                 <code className="db-migration-path-value" title={dbMigrationDialog.info.resolvedPath}>
                   {dbMigrationDialog.info.resolvedPath}
                 </code>
@@ -935,7 +937,7 @@ export function SettingsDialog({
             <div className="db-migration-safety-note">
               <ShieldCheck size={16} aria-hidden="true" />
               <span>
-                Um backup automático de segurança do banco atual será criado antes de qualquer alteração.
+                {t("dialogs.dbMigration.safetyNote")}
               </span>
             </div>
 
@@ -943,17 +945,17 @@ export function SettingsDialog({
               <div className="db-migration-target-alert">
                 <AlertTriangle size={16} aria-hidden="true" />
                 <span>
-                  Já existe um arquivo <code>.db</code> no destino com{" "}
+                  {t("dialogs.dbMigration.targetExistsPrefix")} <code>.db</code> {t("dialogs.dbMigration.targetExistsMid")}{" "}
                   <strong>
                     {dbMigrationDialog.info.targetNotes}{" "}
-                    {dbMigrationDialog.info.targetNotes === 1 ? "nota" : "notas"}
+                    {dbMigrationDialog.info.targetNotes === 1 ? t("dialogs.dbMigration.noteSingular") : t("dialogs.dbMigration.notePlural")}
                   </strong>
-                  . Escolha como deseja prosseguir:
+                  {t("dialogs.dbMigration.targetExistsSuffix")}
                 </span>
               </div>
             )}
 
-            <div className="db-migration-options" role="radiogroup" aria-label="Modo de migração do banco de dados">
+            <div className="db-migration-options" role="radiogroup" aria-label={t("dialogs.dbMigration.modeAria")}>
               {dbMigrationDialog.info.targetExists ? (
                 <>
                   <label
@@ -971,13 +973,14 @@ export function SettingsDialog({
                     />
                     <div className="db-migration-option-content">
                       <div className="db-migration-option-title">
-                        <strong>Usar banco existente no destino</strong>
-                        <span className="db-migration-badge">Preserva destino</span>
+                        <strong>{t("dialogs.dbMigration.useExistingTitle")}</strong>
+                        <span className="db-migration-badge">{t("dialogs.dbMigration.useExistingBadge")}</span>
                       </div>
                       <p>
-                        Abre imediatamente o banco já existente no destino ({dbMigrationDialog.info.targetNotes}{" "}
-                        {dbMigrationDialog.info.targetNotes === 1 ? "nota" : "notas"}). Seus dados atuais
-                        continuam salvos na pasta anterior.
+                        {t("dialogs.dbMigration.useExistingDesc", {
+                          count: dbMigrationDialog.info.targetNotes,
+                          unit: dbMigrationDialog.info.targetNotes === 1 ? t("dialogs.dbMigration.noteSingular") : t("dialogs.dbMigration.notePlural"),
+                        })}
                       </p>
                     </div>
                   </label>
@@ -997,11 +1000,11 @@ export function SettingsDialog({
                     />
                     <div className="db-migration-option-content">
                       <div className="db-migration-option-title">
-                        <strong>Substituir pelos meus dados atuais</strong>
+                        <strong>{t("dialogs.dbMigration.replaceTitle")}</strong>
                       </div>
                       <p>
-                        Copia todas as suas notas atuais para o destino e preserva automaticamente uma cópia{" "}
-                        <code>.bak</code> do arquivo anterior encontrado lá.
+                        {t("dialogs.dbMigration.replaceDescPrefix")}{" "}
+                        <code>.bak</code> {t("dialogs.dbMigration.replaceDescSuffix")}
                       </p>
                     </div>
                   </label>
@@ -1023,12 +1026,11 @@ export function SettingsDialog({
                     />
                     <div className="db-migration-option-content">
                       <div className="db-migration-option-title">
-                        <strong>Copiar todos os meus dados atuais para o novo local</strong>
-                        <span className="db-migration-badge recommended">Recomendado</span>
+                        <strong>{t("dialogs.dbMigration.copyTitle")}</strong>
+                        <span className="db-migration-badge recommended">{t("dialogs.dbMigration.recommendedBadge")}</span>
                       </div>
                       <p>
-                        Cria uma cópia íntegra das suas notas, pastas, tarefas, stickers e fluxos no novo
-                        caminho selecionado.
+                        {t("dialogs.dbMigration.copyDesc")}
                       </p>
                     </div>
                   </label>
@@ -1048,11 +1050,10 @@ export function SettingsDialog({
                     />
                     <div className="db-migration-option-content">
                       <div className="db-migration-option-title">
-                        <strong>Iniciar um banco limpo no novo local</strong>
+                        <strong>{t("dialogs.dbMigration.freshTitle")}</strong>
                       </div>
                       <p>
-                        Cria um novo banco vazio no destino, mantendo o banco anterior intacto no local
-                        original.
+                        {t("dialogs.dbMigration.freshDesc")}
                       </p>
                     </div>
                   </label>
@@ -1073,7 +1074,7 @@ export function SettingsDialog({
                 onClick={() => setDbMigrationDialog(null)}
                 disabled={migratingDbPath}
               >
-                Cancelar
+                {t("common.cancel")}
               </button>
               <button
                 type="button"
@@ -1081,7 +1082,7 @@ export function SettingsDialog({
                 onClick={() => void handleConfirmDbMigration()}
                 disabled={migratingDbPath}
               >
-                {migratingDbPath ? "Migrando dados..." : "Confirmar Troca"}
+                {migratingDbPath ? t("dialogs.dbMigration.migrating") : t("dialogs.dbMigration.confirmBtn")}
               </button>
             </footer>
           </div>

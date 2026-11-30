@@ -7,6 +7,7 @@ import { MERMAID_TEMPLATES } from "./MermaidNode";
 import { editorExtensions } from "./editorExtensions";
 import { CustomSelect } from "./CustomSelect";
 import type { NoteLinkMeta, NoteLinkStorage } from "./NoteLinkNode";
+import { useI18n } from "../i18n";
 
 const PRESET_COLORS = [
   "#000000", "#434343", "#666666", "#999999", "#b7b7b7", "#cccccc", "#d9d9d9", "#efefef", "#f3f3f3", "#ffffff",
@@ -84,6 +85,7 @@ function FormattingToolbar({
   availableNotes: NoteLinkMeta[];
   onOpenConnectionsPanel?: () => void;
 }) {
+  const { t } = useI18n();
   const [calculationOpen, setCalculationOpen] = useState(false);
   const [calculationExpression, setCalculationExpression] = useState("");
   const [calculationError, setCalculationError] = useState("");
@@ -238,7 +240,7 @@ function FormattingToolbar({
       return;
     }
     if (!/^https?:\/\//i.test(value)) {
-      setLinkError("Use uma URL iniciando com http:// ou https://.");
+      setLinkError(t("editor.toolbar.linkUrlError"));
       return;
     }
     editor.chain().focus().setLink({ href: value }).run();
@@ -254,29 +256,29 @@ function FormattingToolbar({
 
   return (
     <>
-      <div className="format-toolbar" role="toolbar" aria-label="Formatação da nota">
+      <div className="format-toolbar" role="toolbar" aria-label={t("editor.toolbar.ariaLabel")}>
       <CustomSelect
         compact
         className="toolbar-style-select"
         value={headingLevel}
         options={[
-          { value: "paragraph", label: "Corpo" },
-          { value: "1", label: "Título" },
-          { value: "2", label: "Subtítulo" },
+          { value: "paragraph", label: t("editor.toolbar.bodyStyle") },
+          { value: "1", label: t("editor.toolbar.headingStyle") },
+          { value: "2", label: t("editor.toolbar.subheadingStyle") },
         ]}
         onChange={setBlockStyle}
-        ariaLabel="Estilo do texto"
-        title="Estilo do texto"
+        ariaLabel={t("editor.toolbar.textStyleAria")}
+        title={t("editor.toolbar.textStyleAria")}
       />
       <span className="toolbar-separator" />
-      <ToolButton label="Desfazer" disabled={!editor.can().chain().focus().undo().run()} onClick={() => editor.chain().focus().undo().run()}><Undo2 aria-hidden="true" /></ToolButton>
-      <ToolButton label="Refazer" disabled={!editor.can().chain().focus().redo().run()} onClick={() => editor.chain().focus().redo().run()}><Redo2 aria-hidden="true" /></ToolButton>
+      <ToolButton label={t("editor.toolbar.undo")} disabled={!editor.can().chain().focus().undo().run()} onClick={() => editor.chain().focus().undo().run()}><Undo2 aria-hidden="true" /></ToolButton>
+      <ToolButton label={t("editor.toolbar.redo")} disabled={!editor.can().chain().focus().redo().run()} onClick={() => editor.chain().focus().redo().run()}><Redo2 aria-hidden="true" /></ToolButton>
       <span className="toolbar-separator" />
-      <ToolButton label="Negrito" active={editor.isActive("bold")} disabled={!editor.can().chain().focus().toggleBold().run()} onClick={() => editor.chain().focus().toggleBold().run()}><Bold aria-hidden="true" /></ToolButton>
-      <ToolButton label="Itálico" active={editor.isActive("italic")} disabled={!editor.can().chain().focus().toggleItalic().run()} onClick={() => editor.chain().focus().toggleItalic().run()}><Italic aria-hidden="true" /></ToolButton>
-      <ToolButton label="Destaque" active={editor.isActive("highlight")} onClick={() => editor.chain().focus().toggleHighlight().run()}><Highlighter aria-hidden="true" /></ToolButton>
+      <ToolButton label={t("editor.toolbar.bold")} active={editor.isActive("bold")} disabled={!editor.can().chain().focus().toggleBold().run()} onClick={() => editor.chain().focus().toggleBold().run()}><Bold aria-hidden="true" /></ToolButton>
+      <ToolButton label={t("editor.toolbar.italic")} active={editor.isActive("italic")} disabled={!editor.can().chain().focus().toggleItalic().run()} onClick={() => editor.chain().focus().toggleItalic().run()}><Italic aria-hidden="true" /></ToolButton>
+      <ToolButton label={t("editor.toolbar.highlight")} active={editor.isActive("highlight")} onClick={() => editor.chain().focus().toggleHighlight().run()}><Highlighter aria-hidden="true" /></ToolButton>
       <div style={{ position: "relative", display: "inline-block" }}>
-        <ToolButton label="Cor do texto" active={colorOpen} onClick={() => { setColorOpen(!colorOpen); setLineHeightOpen(false); setLinkOpen(false); setCalculationOpen(false); }}>
+        <ToolButton label={t("editor.toolbar.textColor")} active={colorOpen} onClick={() => { setColorOpen(!colorOpen); setLineHeightOpen(false); setLinkOpen(false); setCalculationOpen(false); }}>
           <Palette aria-hidden="true" />
         </ToolButton>
         {colorOpen && (
@@ -296,26 +298,26 @@ function FormattingToolbar({
                 }}
               />
             ))}
-            <button type="button" onClick={() => { editor.chain().focus().unsetColor().run(); setColorOpen(false); }} style={{ gridColumn: "span 10", marginTop: "4px", background: "transparent", border: "1px solid #d8d5cc", borderRadius: "4px", padding: "4px", cursor: "pointer", fontSize: "11px", color: "inherit" }}>Automático (Remover cor)</button>
+            <button type="button" onClick={() => { editor.chain().focus().unsetColor().run(); setColorOpen(false); }} style={{ gridColumn: "span 10", marginTop: "4px", background: "transparent", border: "1px solid #d8d5cc", borderRadius: "4px", padding: "4px", cursor: "pointer", fontSize: "11px", color: "inherit" }}>{t("editor.toolbar.autoColor")}</button>
           </div>
         )}
       </div>
       <span className="toolbar-separator" />
-      <ToolButton label="Alinhar à esquerda" active={editor.isActive({ textAlign: "left" })} onClick={() => editor.chain().focus().setTextAlign("left").run()}><AlignLeft aria-hidden="true" /></ToolButton>
-      <ToolButton label="Centralizar" active={editor.isActive({ textAlign: "center" })} onClick={() => editor.chain().focus().setTextAlign("center").run()}><AlignCenter aria-hidden="true" /></ToolButton>
-      <ToolButton label="Alinhar à direita" active={editor.isActive({ textAlign: "right" })} onClick={() => editor.chain().focus().setTextAlign("right").run()}><AlignRight aria-hidden="true" /></ToolButton>
-      <ToolButton label="Justificar" active={editor.isActive({ textAlign: "justify" })} onClick={() => editor.chain().focus().setTextAlign("justify").run()}><AlignJustify aria-hidden="true" /></ToolButton>
+      <ToolButton label={t("editor.toolbar.alignLeft")} active={editor.isActive({ textAlign: "left" })} onClick={() => editor.chain().focus().setTextAlign("left").run()}><AlignLeft aria-hidden="true" /></ToolButton>
+      <ToolButton label={t("editor.toolbar.alignCenter")} active={editor.isActive({ textAlign: "center" })} onClick={() => editor.chain().focus().setTextAlign("center").run()}><AlignCenter aria-hidden="true" /></ToolButton>
+      <ToolButton label={t("editor.toolbar.alignRight")} active={editor.isActive({ textAlign: "right" })} onClick={() => editor.chain().focus().setTextAlign("right").run()}><AlignRight aria-hidden="true" /></ToolButton>
+      <ToolButton label={t("editor.toolbar.alignJustify")} active={editor.isActive({ textAlign: "justify" })} onClick={() => editor.chain().focus().setTextAlign("justify").run()}><AlignJustify aria-hidden="true" /></ToolButton>
       <div style={{ position: "relative", display: "inline-block" }}>
-        <ToolButton label="Espaçamento entre linhas" active={lineHeightOpen} onClick={() => { setLineHeightOpen(!lineHeightOpen); setColorOpen(false); setLinkOpen(false); setCalculationOpen(false); }}>
+        <ToolButton label={t("editor.toolbar.lineHeight")} active={lineHeightOpen} onClick={() => { setLineHeightOpen(!lineHeightOpen); setColorOpen(false); setLinkOpen(false); setCalculationOpen(false); }}>
           <Space aria-hidden="true" style={{ width: 16 }} />
         </ToolButton>
         {lineHeightOpen && (
           <div className="link-popover" style={{ position: "absolute", top: "100%", left: 0, marginTop: "4px", display: "flex", flexDirection: "column", padding: "4px", background: "var(--paper)", border: "1px solid #d8d5cc", borderRadius: "6px", boxShadow: "0 4px 12px rgba(0,0,0,0.15)", zIndex: 100, minWidth: "120px" }}>
             {[
-              { label: "Simples (1.0)", value: "1" },
-              { label: "1,15", value: "1.15" },
-              { label: "1,5", value: "1.5" },
-              { label: "Duplo (2.0)", value: "2" },
+              { label: t("editor.toolbar.lineHeightSingle"), value: "1" },
+              { label: "1.15", value: "1.15" },
+              { label: "1.5", value: "1.5" },
+              { label: t("editor.toolbar.lineHeightDouble"), value: "2" },
             ].map(opt => (
               <button 
                 key={opt.value} 
@@ -331,22 +333,22 @@ function FormattingToolbar({
         )}
       </div>
       <span className="toolbar-separator" />
-      <ToolButton label="Bloco de código" active={editor.isActive("codeBlock")} onClick={() => editor.chain().focus().toggleCodeBlock().run()}><Code2 aria-hidden="true" /></ToolButton>
+      <ToolButton label={t("editor.toolbar.codeBlock")} active={editor.isActive("codeBlock")} onClick={() => editor.chain().focus().toggleCodeBlock().run()}><Code2 aria-hidden="true" /></ToolButton>
       {insideCodeBlock && (
         <CustomSelect
           compact
           className="code-language-select"
-          ariaLabel="Linguagem do bloco de código"
-          title="Linguagem do bloco de código"
+          ariaLabel={t("editor.toolbar.codeLanguageAria")}
+          title={t("editor.toolbar.codeLanguageAria")}
           value={codeLanguage}
           options={codeLanguages.map((language) => ({ value: language.id, label: language.label }))}
           onChange={(val) => editor.chain().focus().updateAttributes("codeBlock", { language: val }).run()}
         />
       )}
-      <ToolButton label="Inserir ou editar link" active={editor.isActive("link") || linkOpen} onClick={openLinkEditor}><Link2 aria-hidden="true" /></ToolButton>
-      {editor.isActive("link") && <ToolButton label="Remover link" onClick={() => editor.chain().focus().unsetLink().run()}><Unlink aria-hidden="true" /></ToolButton>}
+      <ToolButton label={t("editor.toolbar.insertLink")} active={editor.isActive("link") || linkOpen} onClick={openLinkEditor}><Link2 aria-hidden="true" /></ToolButton>
+      {editor.isActive("link") && <ToolButton label={t("editor.toolbar.removeLink")} onClick={() => editor.chain().focus().unsetLink().run()}><Unlink aria-hidden="true" /></ToolButton>}
       <ToolButton
-        label="Vincular nota ou abrir painel de vínculos (ou digite [[)"
+        label={t("editor.toolbar.linkNoteToolbar")}
         active={noteLinkOpen}
         onClick={() => {
           if (onOpenConnectionsPanel) {
@@ -363,23 +365,23 @@ function FormattingToolbar({
         <Network aria-hidden="true" />
       </ToolButton>
       <span className="toolbar-separator" />
-      <ToolButton label="Lista" active={editor.isActive("bulletList")} onClick={() => editor.chain().focus().toggleBulletList().run()}><BulletList aria-hidden="true" /></ToolButton>
-      <ToolButton label="Lista numerada" active={editor.isActive("orderedList")} onClick={() => editor.chain().focus().toggleOrderedList().run()}><ListOrdered aria-hidden="true" /></ToolButton>
-      <ToolButton label="Checklist" active={editor.isActive("taskList")} onClick={() => editor.chain().focus().toggleTaskList().run()}><ListChecks aria-hidden="true" /></ToolButton>
-      <ToolButton label="Citação" active={editor.isActive("blockquote")} onClick={() => editor.chain().focus().toggleBlockquote().run()}><Quote aria-hidden="true" /></ToolButton>
-      <ToolButton label="Destaque acadêmico (Teorema, Experimento, Alerta)" active={editor.isActive("callout")} onClick={() => editor.chain().focus().insertContent({ type: "callout", attrs: { type: "info" }, content: [{ type: "paragraph", content: [{ type: "text", text: "Escreva aqui sua observação, teorema ou anotação acadêmica..." }] }] }).run()}><BookmarkCheck aria-hidden="true" /></ToolButton>
-      <ToolButton label="Bloco expansível / Toggle (Estudo Ativo)" active={editor.isActive("toggle")} onClick={insertToggle}><ListCollapse aria-hidden="true" /></ToolButton>
-      <ToolButton label="Modo Auto-teste (Ocultar/Revelar todas as respostas)" onClick={toggleAllToggles}><ChevronsUpDown aria-hidden="true" /></ToolButton>
+      <ToolButton label={t("editor.toolbar.bulletList")} active={editor.isActive("bulletList")} onClick={() => editor.chain().focus().toggleBulletList().run()}><BulletList aria-hidden="true" /></ToolButton>
+      <ToolButton label={t("editor.toolbar.orderedList")} active={editor.isActive("orderedList")} onClick={() => editor.chain().focus().toggleOrderedList().run()}><ListOrdered aria-hidden="true" /></ToolButton>
+      <ToolButton label={t("editor.toolbar.checklist")} active={editor.isActive("taskList")} onClick={() => editor.chain().focus().toggleTaskList().run()}><ListChecks aria-hidden="true" /></ToolButton>
+      <ToolButton label={t("editor.toolbar.quote")} active={editor.isActive("blockquote")} onClick={() => editor.chain().focus().toggleBlockquote().run()}><Quote aria-hidden="true" /></ToolButton>
+      <ToolButton label={t("editor.toolbar.callout")} active={editor.isActive("callout")} onClick={() => editor.chain().focus().insertContent({ type: "callout", attrs: { type: "info" }, content: [{ type: "paragraph", content: [{ type: "text", text: t("editor.toolbar.calloutDefaultText") }] }] }).run()}><BookmarkCheck aria-hidden="true" /></ToolButton>
+      <ToolButton label={t("editor.toolbar.toggle")} active={editor.isActive("toggle")} onClick={insertToggle}><ListCollapse aria-hidden="true" /></ToolButton>
+      <ToolButton label={t("editor.toolbar.toggleAll")} onClick={toggleAllToggles}><ChevronsUpDown aria-hidden="true" /></ToolButton>
       <span className="toolbar-separator" />
-      <ToolButton label="Inserir cálculo" active={editor.isActive("calculation") || calculationOpen} onClick={() => setCalculationOpen((open) => !open)}><Calculator aria-hidden="true" /></ToolButton>
-      <ToolButton label="Fórmula matemática (LaTeX)" active={editor.isActive("mathInline") || editor.isActive("mathBlock") || mathOpen} onClick={openMathEditor}><Sigma aria-hidden="true" /></ToolButton>
-      <ToolButton label="Diagrama Mermaid (Fluxogramas, Ciclos, Sequência)" active={editor.isActive("mermaid")} onClick={insertMermaid}><Workflow aria-hidden="true" /></ToolButton>
-      <ToolButton label="Inserir tabela" active={insideTable} onClick={() => editor.chain().focus().insertTable({ rows: 3, cols: 3, withHeaderRow: true }).run()}><Table2 aria-hidden="true" /></ToolButton>
-      {insideTable && <ToolButton label="Adicionar linha" onClick={() => editor.chain().focus().addRowAfter().run()}><Rows3 aria-hidden="true" /></ToolButton>}
-      {insideTable && <ToolButton label="Adicionar coluna" onClick={() => editor.chain().focus().addColumnAfter().run()}><Columns3 aria-hidden="true" /></ToolButton>}
-      {insideTable && <ToolButton label="Excluir linha" onClick={() => editor.chain().focus().deleteRow().run()}><Trash2 aria-hidden="true" /></ToolButton>}
-      {insideTable && <ToolButton label="Excluir coluna" onClick={() => editor.chain().focus().deleteColumn().run()}><Trash2 aria-hidden="true" /></ToolButton>}
-      {insideTable && <ToolButton label="Excluir tabela" onClick={() => editor.chain().focus().deleteTable().run()}><Trash2 aria-hidden="true" /></ToolButton>}
+      <ToolButton label={t("editor.toolbar.calculation")} active={editor.isActive("calculation") || calculationOpen} onClick={() => setCalculationOpen((open) => !open)}><Calculator aria-hidden="true" /></ToolButton>
+      <ToolButton label={t("editor.toolbar.mathFormula")} active={editor.isActive("mathInline") || editor.isActive("mathBlock") || mathOpen} onClick={openMathEditor}><Sigma aria-hidden="true" /></ToolButton>
+      <ToolButton label={t("editor.toolbar.mermaid")} active={editor.isActive("mermaid")} onClick={insertMermaid}><Workflow aria-hidden="true" /></ToolButton>
+      <ToolButton label={t("editor.toolbar.insertTable")} active={insideTable} onClick={() => editor.chain().focus().insertTable({ rows: 3, cols: 3, withHeaderRow: true }).run()}><Table2 aria-hidden="true" /></ToolButton>
+      {insideTable && <ToolButton label={t("editor.toolbar.addRow")} onClick={() => editor.chain().focus().addRowAfter().run()}><Rows3 aria-hidden="true" /></ToolButton>}
+      {insideTable && <ToolButton label={t("editor.toolbar.addColumn")} onClick={() => editor.chain().focus().addColumnAfter().run()}><Columns3 aria-hidden="true" /></ToolButton>}
+      {insideTable && <ToolButton label={t("editor.toolbar.deleteRow")} onClick={() => editor.chain().focus().deleteRow().run()}><Trash2 aria-hidden="true" /></ToolButton>}
+      {insideTable && <ToolButton label={t("editor.toolbar.deleteColumn")} onClick={() => editor.chain().focus().deleteColumn().run()}><Trash2 aria-hidden="true" /></ToolButton>}
+      {insideTable && <ToolButton label={t("editor.toolbar.deleteTable")} onClick={() => editor.chain().focus().deleteTable().run()}><Trash2 aria-hidden="true" /></ToolButton>}
       </div>
       {mathOpen && (
         <form className="calculation-popover math-toolbar-popover" onSubmit={insertMath}>
@@ -389,14 +391,14 @@ function FormattingToolbar({
               className={`mode-btn ${!mathIsBlock ? "active" : ""}`}
               onClick={() => setMathIsBlock(false)}
             >
-              Em Linha ($...$)
+              {t("editor.toolbar.mathInline")}
             </button>
             <button
               type="button"
               className={`mode-btn ${mathIsBlock ? "active" : ""}`}
               onClick={() => setMathIsBlock(true)}
             >
-              Bloco ($$...$$)
+              {t("editor.toolbar.mathBlock")}
             </button>
           </div>
 
@@ -406,35 +408,35 @@ function FormattingToolbar({
               className={`math-tab-btn ${mathSnippetTab === "basic" ? "active" : ""}`}
               onClick={() => setMathSnippetTab("basic")}
             >
-              Básico
+              {t("editor.toolbar.mathTabBasic")}
             </button>
             <button
               type="button"
               className={`math-tab-btn ${mathSnippetTab === "calculus" ? "active" : ""}`}
               onClick={() => setMathSnippetTab("calculus")}
             >
-              Cálculo
+              {t("editor.toolbar.mathTabCalculus")}
             </button>
             <button
               type="button"
               className={`math-tab-btn ${mathSnippetTab === "chemistry" ? "active" : ""}`}
               onClick={() => setMathSnippetTab("chemistry")}
             >
-              Química
+              {t("editor.toolbar.mathTabChemistry")}
             </button>
             <button
               type="button"
               className={`math-tab-btn ${mathSnippetTab === "greek" ? "active" : ""}`}
               onClick={() => setMathSnippetTab("greek")}
             >
-              Grego
+              {t("editor.toolbar.mathTabGreek")}
             </button>
             <button
               type="button"
               className={`math-tab-btn ${mathSnippetTab === "engineering" ? "active" : ""}`}
               onClick={() => setMathSnippetTab("engineering")}
             >
-              Engenharia
+              {t("editor.toolbar.mathTabEngineering")}
             </button>
           </div>
 
@@ -452,7 +454,7 @@ function FormattingToolbar({
             ))}
           </div>
 
-          <label htmlFor="math-toolbar-latex">Código LaTeX:</label>
+          <label htmlFor="math-toolbar-latex">{t("editor.toolbar.mathLatexLabel")}</label>
           {mathIsBlock ? (
             <textarea
               id="math-toolbar-latex"
@@ -487,39 +489,39 @@ function FormattingToolbar({
           </div>
 
           <div className="calculation-popover-actions">
-            <button type="button" onClick={() => setMathOpen(false)}>Cancelar</button>
-            <button type="submit">Inserir Fórmula</button>
+            <button type="button" onClick={() => setMathOpen(false)}>{t("common.cancel")}</button>
+            <button type="submit">{t("editor.toolbar.insertFormulaBtn")}</button>
           </div>
         </form>
       )}
       {calculationOpen && (
         <form className="calculation-popover" onSubmit={insertCalculation}>
-          <label htmlFor="calculation-expression">Expressão matemática</label>
+          <label htmlFor="calculation-expression">{t("editor.toolbar.calcLabel")}</label>
           <input id="calculation-expression" autoFocus value={calculationExpression} onChange={(event) => setCalculationExpression(event.target.value)} onKeyDown={(event) => event.key === "Escape" && setCalculationOpen(false)} placeholder="Ex.: 1250 * 1.08" aria-invalid={Boolean(calculationError)} />
           {calculationError && <p role="alert">{calculationError}</p>}
           <div className="calculation-popover-actions">
-            <button type="button" onClick={() => setCalculationOpen(false)}>Cancelar</button>
-            <button type="submit">Inserir</button>
+            <button type="button" onClick={() => setCalculationOpen(false)}>{t("common.cancel")}</button>
+            <button type="submit">{t("editor.toolbar.calcInsertBtn")}</button>
           </div>
         </form>
       )}
       {linkOpen && (
         <form className="calculation-popover link-popover" onSubmit={submitLink}>
-          <label htmlFor="link-url">Endereço do link</label>
-          <input id="link-url" autoFocus value={linkURL} onChange={(event) => setLinkURL(event.target.value)} onKeyDown={(event) => event.key === "Escape" && setLinkOpen(false)} placeholder="https://exemplo.com" aria-invalid={Boolean(linkError)} />
+          <label htmlFor="link-url">{t("editor.toolbar.linkUrlLabel")}</label>
+          <input id="link-url" autoFocus value={linkURL} onChange={(event) => setLinkURL(event.target.value)} onKeyDown={(event) => event.key === "Escape" && setLinkOpen(false)} placeholder="https://example.com" aria-invalid={Boolean(linkError)} />
           {linkError && <p role="alert">{linkError}</p>}
           <div className="calculation-popover-actions">
-            <button type="button" onClick={() => setLinkOpen(false)}>Cancelar</button>
-            <button type="submit">Aplicar link</button>
+            <button type="button" onClick={() => setLinkOpen(false)}>{t("common.cancel")}</button>
+            <button type="submit">{t("editor.toolbar.linkApplyBtn")}</button>
           </div>
         </form>
       )}
       {noteLinkOpen && (
-        <div className="note-link-toolbar-popover" role="dialog" aria-label="Vincular nota">
+        <div className="note-link-toolbar-popover" role="dialog" aria-label={t("editor.linkNoteCta")}>
           <div className="note-link-popover-head">
-            <label htmlFor="note-link-search">Vincular outra nota (ou digite [[ no texto)</label>
+            <label htmlFor="note-link-search">{t("editor.toolbar.noteLinkHeader")}</label>
             <button type="button" className="note-link-close-btn" onClick={() => setNoteLinkOpen(false)}>
-              Fechar
+              {t("common.close")}
             </button>
           </div>
           <input
@@ -528,7 +530,7 @@ function FormattingToolbar({
             value={noteLinkFilter}
             onChange={(event) => setNoteLinkFilter(event.target.value)}
             onKeyDown={(event) => event.key === "Escape" && setNoteLinkOpen(false)}
-            placeholder="Buscar nota pelo título ou pasta..."
+            placeholder={t("editor.toolbar.noteLinkSearchPlaceholder")}
           />
           <div className="note-link-picker-list">
             {availableNotes
@@ -536,7 +538,7 @@ function FormattingToolbar({
                 const needle = noteLinkFilter.trim().toLocaleLowerCase();
                 if (!needle) return true;
                 return (
-                  (item.title || "Sem título").toLocaleLowerCase().includes(needle) ||
+                  (item.title || t("editor.untitled")).toLocaleLowerCase().includes(needle) ||
                   (item.folder || "").toLocaleLowerCase().includes(needle)
                 );
               })
@@ -551,7 +553,7 @@ function FormattingToolbar({
                       .chain()
                       .focus()
                       .insertContent([
-                        { type: "noteLink", attrs: { noteId: item.id, title: item.title || "Sem título" } },
+                        { type: "noteLink", attrs: { noteId: item.id, title: item.title || t("editor.untitled") } },
                         { type: "text", text: " " },
                       ])
                       .run();
@@ -560,12 +562,12 @@ function FormattingToolbar({
                   }}
                 >
                   <FileText size={13} aria-hidden="true" />
-                  <span className="note-link-picker-title">{item.title || "Sem título"}</span>
+                  <span className="note-link-picker-title">{item.title || t("editor.untitled")}</span>
                   {item.folder && <span className="note-link-picker-folder">{item.folder}</span>}
                 </button>
               ))}
             {availableNotes.length === 0 && (
-              <p className="note-link-picker-empty">Crie mais uma nota para vincular entre si.</p>
+              <p className="note-link-picker-empty">{t("editor.toolbar.noteLinkEmpty")}</p>
             )}
           </div>
         </div>

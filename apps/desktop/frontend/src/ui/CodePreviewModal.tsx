@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { marked } from "marked";
 import DOMPurify from "dompurify";
+import { useI18n } from "../i18n";
 
 type CodePreviewModalProps = {
   isOpen: boolean;
@@ -28,8 +29,10 @@ export function CodePreviewModal({
   onClose,
   code,
   language,
-  title = "Visualização de Protótipo"
+  title
 }: CodePreviewModalProps) {
+  const { t } = useI18n();
+  const resolvedTitle = title ?? t("dialogs.codePreview.defaultTitle");
   const [viewport, setViewport] = useState<ViewportMode>("desktop");
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [reloadKey, setReloadKey] = useState(0);
@@ -167,7 +170,7 @@ export function CodePreviewModal({
   ${renderedContent}
 </body>
 </html>`
-    : (code || "<div style='font-family:sans-serif;padding:20px;color:#888;'>Protótipo vazio</div>");
+    : (code || `<div style='font-family:sans-serif;padding:20px;color:#888;'>${t("dialogs.codePreview.emptyPrototype")}</div>`);
 
   const openInNewWindow = () => {
     const dataUrl = `data:text/html;charset=utf-8,${encodeURIComponent(srcDoc)}`;
@@ -234,12 +237,12 @@ export function CodePreviewModal({
             </span>
             <div>
               <div style={{ fontSize: "14px", fontWeight: 650, color: "var(--text, #fff)", lineHeight: 1.2 }}>
-                {title}
+                {resolvedTitle}
               </div>
               <div style={{ fontSize: "11px", color: "var(--muted, #888)", display: "flex", gap: "6px" }}>
                 <span style={{ textTransform: "uppercase", fontWeight: 600 }}>{language}</span>
                 <span>•</span>
-                <span>Modo Apresentação</span>
+                <span>{t("dialogs.codePreview.presentationMode")}</span>
               </div>
             </div>
           </div>
@@ -257,7 +260,7 @@ export function CodePreviewModal({
             <button
               type="button"
               onClick={() => setViewport("desktop")}
-              title="Visualização Desktop (100%)"
+              title={t("dialogs.codePreview.desktopTitle")}
               style={{
                 background: viewport === "desktop" ? "var(--paper, #22221f)" : "transparent",
                 color: viewport === "desktop" ? "var(--accent, #f0bd3b)" : "var(--muted, #888)",
@@ -280,7 +283,7 @@ export function CodePreviewModal({
             <button
               type="button"
               onClick={() => setViewport("tablet")}
-              title="Visualização Tablet (768px)"
+              title={t("dialogs.codePreview.tabletTitle")}
               style={{
                 background: viewport === "tablet" ? "var(--paper, #22221f)" : "transparent",
                 color: viewport === "tablet" ? "var(--accent, #f0bd3b)" : "var(--muted, #888)",
@@ -303,7 +306,7 @@ export function CodePreviewModal({
             <button
               type="button"
               onClick={() => setViewport("mobile")}
-              title="Visualização Mobile (375px)"
+              title={t("dialogs.codePreview.mobileTitle")}
               style={{
                 background: viewport === "mobile" ? "var(--paper, #22221f)" : "transparent",
                 color: viewport === "mobile" ? "var(--accent, #f0bd3b)" : "var(--muted, #888)",
@@ -329,7 +332,7 @@ export function CodePreviewModal({
             <button
               type="button"
               onClick={() => setReloadKey(k => k + 1)}
-              title="Recarregar protótipo"
+              title={t("dialogs.codePreview.reload")}
               style={{
                 background: "transparent",
                 color: "var(--muted, #888)",
@@ -347,7 +350,7 @@ export function CodePreviewModal({
             <button
               type="button"
               onClick={openInNewWindow}
-              title="Abrir em nova aba"
+              title={t("dialogs.codePreview.openNewTab")}
               style={{
                 background: "transparent",
                 color: "var(--muted, #888)",
@@ -365,7 +368,7 @@ export function CodePreviewModal({
             <button
               type="button"
               onClick={() => setIsFullscreen(f => !f)}
-              title={isFullscreen ? "Restaurar janela" : "Tela cheia para apresentação"}
+              title={isFullscreen ? t("dialogs.codePreview.restoreWindow") : t("dialogs.codePreview.fullscreen")}
               style={{
                 background: isFullscreen ? "rgba(240, 189, 59, 0.15)" : "transparent",
                 color: isFullscreen ? "var(--accent, #f0bd3b)" : "var(--muted, #888)",
@@ -385,7 +388,7 @@ export function CodePreviewModal({
             <button
               type="button"
               onClick={onClose}
-              title="Fechar (Esc)"
+              title={t("dialogs.codePreview.closeEsc")}
               style={{
                 background: "transparent",
                 color: "var(--text, #fff)",

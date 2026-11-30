@@ -86,6 +86,9 @@ export function renderKaTeXToString(latex: string, displayMode: boolean): { html
     const html = katex.renderToString(trimmed, {
       displayMode,
       throwOnError: true,
+      trust: false,
+      strict: "ignore",
+      maxExpand: 1000,
       output: "htmlAndMathml"
     });
     return { html, error: null };
@@ -94,6 +97,9 @@ export function renderKaTeXToString(latex: string, displayMode: boolean): { html
     const fallbackHtml = katex.renderToString(trimmed, {
       displayMode,
       throwOnError: false,
+      trust: false,
+      strict: "ignore",
+      maxExpand: 1000,
       output: "htmlAndMathml"
     });
     const message = err instanceof Error ? err.message : "Erro na sintaxe LaTeX";

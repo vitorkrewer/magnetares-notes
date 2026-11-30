@@ -14,7 +14,13 @@ function renderTitleWithMath(text: string) {
     if (part.startsWith("$") && part.endsWith("$") && part.length > 2) {
       const latex = part.slice(1, -1);
       try {
-        const html = katex.renderToString(latex, { throwOnError: false, displayMode: false });
+        const html = katex.renderToString(latex, {
+          throwOnError: false,
+          displayMode: false,
+          trust: false,
+          strict: "ignore",
+          maxExpand: 1000,
+        });
         return <span key={index} dangerouslySetInnerHTML={{ __html: html }} />;
       } catch {
         return <span key={index}>{part}</span>;

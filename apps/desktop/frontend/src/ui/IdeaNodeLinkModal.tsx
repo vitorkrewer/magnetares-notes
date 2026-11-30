@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Check, CheckCircle2, Circle, FileText, ListTodo, Search, StickyNote, X } from "lucide-react";
 import { STICKER_PALETTE } from "./StickerBoardDialog";
+import { useI18n } from "../i18n";
 import {
   NavigationRecord,
   Note,
@@ -54,6 +55,7 @@ export function IdeaNodeLinkModal({
   onSelect,
   onClose,
 }: IdeaNodeLinkModalProps) {
+  const { t } = useI18n();
   const initialTab: LinkModalTab =
     currentKind === "taskList" || currentKind === "task"
       ? "taskList"
@@ -224,7 +226,7 @@ export function IdeaNodeLinkModal({
       className="dialog-backdrop"
       role="dialog"
       aria-modal="true"
-      aria-label="Vincular item do Magnetares"
+      aria-label={t("dialogs.ideaNodeLink.dialogAria")}
       onMouseDown={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -232,21 +234,21 @@ export function IdeaNodeLinkModal({
       <div className="idea-link-modal">
         <header className="idea-link-modal-header">
           <div>
-            <h2>Vincular Referência Magnetares</h2>
-            <p>Escolha uma nota, lista de tarefas ou quadro de stickers para conectar ao nó.</p>
+            <h2>{t("dialogs.ideaNodeLink.title")}</h2>
+            <p>{t("dialogs.ideaNodeLink.subtitle")}</p>
           </div>
           <button
             type="button"
             className="idea-link-close-btn"
             onClick={onClose}
-            aria-label="Fechar modal"
-            title="Fechar (Esc)"
+            aria-label={t("dialogs.ideaNodeLink.closeAria")}
+            title={t("dialogs.ideaNodeLink.closeTitle")}
           >
             <X size={16} aria-hidden="true" />
           </button>
         </header>
 
-        <div className="idea-link-tabs" role="tablist" aria-label="Tipo de referência">
+        <div className="idea-link-tabs" role="tablist" aria-label={t("dialogs.ideaNodeLink.tabsAria")}>
           <button
             type="button"
             role="tab"
@@ -255,7 +257,7 @@ export function IdeaNodeLinkModal({
             onClick={() => setActiveTab("note")}
           >
             <FileText size={14} aria-hidden="true" />
-            <span>Notas</span>
+            <span>{t("dialogs.ideaNodeLink.tabNotes")}</span>
             <span className="idea-link-tab-count">{notes.length}</span>
           </button>
           <button
@@ -266,7 +268,7 @@ export function IdeaNodeLinkModal({
             onClick={() => setActiveTab("taskList")}
           >
             <ListTodo size={14} aria-hidden="true" />
-            <span>Listas de Tarefas</span>
+            <span>{t("dialogs.ideaNodeLink.tabTaskLists")}</span>
             <span className="idea-link-tab-count">{taskLists.length}</span>
           </button>
           <button
@@ -277,7 +279,7 @@ export function IdeaNodeLinkModal({
             onClick={() => setActiveTab("stickerBoard")}
           >
             <StickyNote size={14} aria-hidden="true" />
-            <span>Stickers / Quadros</span>
+            <span>{t("dialogs.ideaNodeLink.tabStickers")}</span>
             <span className="idea-link-tab-count">{stickerBoards.length}</span>
           </button>
         </div>
@@ -291,18 +293,18 @@ export function IdeaNodeLinkModal({
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder={
               activeTab === "note"
-                ? "Buscar notas por título, pasta ou conteúdo..."
+                ? t("dialogs.ideaNodeLink.searchNotes")
                 : activeTab === "taskList"
-                ? "Buscar listas ou tarefas..."
-                : "Buscar quadros ou stickers..."
+                ? t("dialogs.ideaNodeLink.searchTasks")
+                : t("dialogs.ideaNodeLink.searchStickers")
             }
           />
           {searchQuery && (
             <button
               type="button"
               onClick={() => setSearchQuery("")}
-              aria-label="Limpar busca"
-              title="Limpar busca"
+              aria-label={t("dialogs.ideaNodeLink.clearSearch")}
+              title={t("dialogs.ideaNodeLink.clearSearch")}
             >
               <X size={13} aria-hidden="true" />
             </button>
@@ -313,14 +315,14 @@ export function IdeaNodeLinkModal({
           {activeTab === "note" && (
             <>
               {loadingNotes ? (
-                <div className="idea-link-empty">Carregando notas...</div>
+                <div className="idea-link-empty">{t("dialogs.ideaNodeLink.loadingNotes")}</div>
               ) : filteredNotes.length === 0 ? (
-                <div className="idea-link-empty">Nenhuma nota encontrada.</div>
+                <div className="idea-link-empty">{t("dialogs.ideaNodeLink.emptyNotes")}</div>
               ) : (
                 filteredNotes.map((note) => {
                   const isCurrent = currentKind === "note" && currentId === note.id;
                   const snippet = (note.bodyText || note.body || "").trim().slice(0, 90);
-                  const displayTitle = note.title?.trim() || "Sem título";
+                  const displayTitle = note.title?.trim() || t("dialogs.ideaNodeLink.untitled");
                   return (
                     <button
                       key={note.id}
@@ -341,7 +343,7 @@ export function IdeaNodeLinkModal({
                         <strong>{displayTitle}</strong>
                         <small>
                           {note.folder ? `${note.folder} · ` : ""}
-                          {snippet || "Nota vazia"}
+                          {snippet || t("dialogs.ideaNodeLink.emptyNote")}
                         </small>
                       </span>
                       {isCurrent && <Check size={15} className="idea-link-check" aria-hidden="true" />}
@@ -355,10 +357,10 @@ export function IdeaNodeLinkModal({
           {activeTab === "taskList" && (
             <>
               {loadingTasks && taskLists.length > 0 && (
-                <div className="idea-link-hint">Sincronizando tarefas das listas...</div>
+                <div className="idea-link-hint">{t("dialogs.ideaNodeLink.syncingTasks")}</div>
               )}
               {filteredTaskLists.length === 0 ? (
-                <div className="idea-link-empty">Nenhuma lista ou tarefa encontrada.</div>
+                <div className="idea-link-empty">{t("dialogs.ideaNodeLink.emptyTasks")}</div>
               ) : (
                 filteredTaskLists.map((list) => {
                   const isCurrentList = currentKind === "taskList" && currentId === list.id;
@@ -367,7 +369,7 @@ export function IdeaNodeLinkModal({
                   const listMatches = !q || list.name.toLocaleLowerCase().includes(q);
                   const visibleTasks = listMatches
                     ? allTasks
-                    : allTasks.filter((t) => (t.title || "").toLocaleLowerCase().includes(q));
+                    : allTasks.filter((taskItem) => (taskItem.title || "").toLocaleLowerCase().includes(q));
 
                   return (
                     <div key={list.id} className="idea-link-group">
@@ -395,10 +397,10 @@ export function IdeaNodeLinkModal({
                         <span className="idea-link-item-body">
                           <strong>{list.name}</strong>
                           <small>
-                            {list.taskCount} {list.taskCount === 1 ? "tarefa" : "tarefas"}
+                            {list.taskCount} {list.taskCount === 1 ? t("dialogs.ideaNodeLink.taskSingular") : t("dialogs.ideaNodeLink.taskPlural")}
                           </small>
                         </span>
-                        <span className="idea-link-badge task-list">Lista</span>
+                        <span className="idea-link-badge task-list">{t("dialogs.ideaNodeLink.badgeList")}</span>
                         {isCurrentList && <Check size={15} className="idea-link-check" aria-hidden="true" />}
                       </button>
 
@@ -407,7 +409,7 @@ export function IdeaNodeLinkModal({
                           {visibleTasks.map((task) => {
                             const compositeId = `${list.id}::${task.id}`;
                             const isCurrentTask = currentKind === "task" && currentId === compositeId;
-                            const taskTitle = task.title?.trim() || "Tarefa sem título";
+                            const taskTitle = task.title?.trim() || t("dialogs.ideaNodeLink.untitledTask");
                             return (
                               <button
                                 key={task.id}
@@ -427,7 +429,7 @@ export function IdeaNodeLinkModal({
                                   className={`idea-link-child-status ${
                                     task.completed ? "done" : "open"
                                   }`}
-                                  aria-label={task.completed ? "Concluída" : "Aberta"}
+                                  aria-label={task.completed ? t("dialogs.ideaNodeLink.statusDone") : t("dialogs.ideaNodeLink.statusOpen")}
                                 >
                                   {task.completed ? (
                                     <CheckCircle2 size={14} aria-hidden="true" />
@@ -438,7 +440,7 @@ export function IdeaNodeLinkModal({
                                 <span className="idea-link-item-body">
                                   <strong>{taskTitle}</strong>
                                 </span>
-                                <span className="idea-link-badge task">Tarefa</span>
+                                <span className="idea-link-badge task">{t("dialogs.ideaNodeLink.badgeTask")}</span>
                                 {isCurrentTask && (
                                   <Check size={15} className="idea-link-check" aria-hidden="true" />
                                 )}
@@ -457,10 +459,10 @@ export function IdeaNodeLinkModal({
           {activeTab === "stickerBoard" && (
             <>
               {loadingStickers && stickerBoards.length > 0 && (
-                <div className="idea-link-hint">Sincronizando stickers dos quadros...</div>
+                <div className="idea-link-hint">{t("dialogs.ideaNodeLink.syncingStickers")}</div>
               )}
               {filteredBoards.length === 0 ? (
-                <div className="idea-link-empty">Nenhum quadro ou sticker encontrado.</div>
+                <div className="idea-link-empty">{t("dialogs.ideaNodeLink.emptyStickers")}</div>
               ) : (
                 filteredBoards.map((board) => {
                   const isCurrentBoard = currentKind === "stickerBoard" && currentId === board.id;
@@ -505,7 +507,7 @@ export function IdeaNodeLinkModal({
                             {board.stickerCount === 1 ? "sticker" : "stickers"}
                           </small>
                         </span>
-                        <span className="idea-link-badge sticker-board">Quadro</span>
+                        <span className="idea-link-badge sticker-board">{t("dialogs.ideaNodeLink.badgeBoard")}</span>
                         {isCurrentBoard && <Check size={15} className="idea-link-check" aria-hidden="true" />}
                       </button>
 
@@ -518,7 +520,7 @@ export function IdeaNodeLinkModal({
                             const label =
                               sticker.title?.trim() ||
                               sticker.body?.trim().slice(0, 48) ||
-                              "Sticker";
+                              t("dialogs.ideaNodeLink.badgeSticker");
                             const preview =
                               sticker.title?.trim() && sticker.body?.trim()
                                 ? sticker.body.trim().slice(0, 64)
@@ -550,7 +552,7 @@ export function IdeaNodeLinkModal({
                                   <strong>{label}</strong>
                                   {preview && <small>{preview}</small>}
                                 </span>
-                                <span className="idea-link-badge sticker">Sticker</span>
+                                <span className="idea-link-badge sticker">{t("dialogs.ideaNodeLink.badgeSticker")}</span>
                                 {isCurrentSticker && (
                                   <Check size={15} className="idea-link-check" aria-hidden="true" />
                                 )}

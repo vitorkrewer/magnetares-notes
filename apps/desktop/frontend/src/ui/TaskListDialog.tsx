@@ -16,6 +16,7 @@ import {
   Zap,
 } from "lucide-react";
 import { TaskListRecord } from "./types";
+import { useI18n } from "../i18n";
 
 export type TaskListDialogProps = {
   listToEdit?: TaskListRecord;
@@ -57,6 +58,7 @@ export function getTaskListIconComponent(iconId: string) {
 }
 
 export function TaskListDialog({ listToEdit, onClose, onSave }: TaskListDialogProps) {
+  const { t } = useI18n();
   const [name, setName] = useState(listToEdit?.name || "");
   const [color, setColor] = useState<string>(listToEdit?.color || "blue");
   const [icon, setIcon] = useState<string>(listToEdit?.icon || "list-todo");
@@ -70,11 +72,11 @@ export function TaskListDialog({ listToEdit, onClose, onSave }: TaskListDialogPr
     event.preventDefault();
     const trimmed = name.trim();
     if (!trimmed) {
-      setError("Informe um nome para a lista.");
+      setError(t("dialogs.taskList.errRequired"));
       return;
     }
     if (trimmed.length > 80) {
-      setError("O nome deve ter no máximo 80 caracteres.");
+      setError(t("dialogs.taskList.errMaxLen"));
       return;
     }
 
@@ -92,7 +94,7 @@ export function TaskListDialog({ listToEdit, onClose, onSave }: TaskListDialogPr
       });
       onClose();
     } catch (err: any) {
-      setError(err?.message || "Não foi possível salvar a lista de tarefas.");
+      setError(err?.message || t("dialogs.taskList.errSave"));
     } finally {
       setSaving(false);
     }
@@ -114,15 +116,15 @@ export function TaskListDialog({ listToEdit, onClose, onSave }: TaskListDialogPr
       >
         <header>
           <SelectedIcon size={18} style={{ color: colorHex }} />
-          <h2 id="task-list-dialog-title">{listToEdit ? "Editar Lista de Tarefas" : "Nova Lista de Tarefas"}</h2>
-          <button type="button" className="icon-button" onClick={onClose} title="Fechar" aria-label="Fechar">
+          <h2 id="task-list-dialog-title">{listToEdit ? t("dialogs.taskList.editTitle") : t("dialogs.taskList.newTitle")}</h2>
+          <button type="button" className="icon-button" onClick={onClose} title={t("common.close")} aria-label={t("common.close")}>
             <X aria-hidden="true" />
           </button>
         </header>
 
         <div className="dialog-body">
           <label>
-            Nome da Lista
+            {t("dialogs.taskList.nameLabel")}
             <input
               type="text"
               value={name}
@@ -130,14 +132,14 @@ export function TaskListDialog({ listToEdit, onClose, onSave }: TaskListDialogPr
                 setName(e.target.value);
                 if (error) setError("");
               }}
-              placeholder="Ex: Trabalho, Compras, Viagem..."
+              placeholder={t("dialogs.taskList.namePlaceholder")}
               maxLength={80}
               autoFocus
             />
           </label>
 
           <label style={{ marginTop: "14px", display: "block" }}>
-            Cor da Lista
+            {t("dialogs.taskList.colorLabel")}
             <div
               style={{
                 display: "grid",
@@ -176,7 +178,7 @@ export function TaskListDialog({ listToEdit, onClose, onSave }: TaskListDialogPr
           </label>
 
           <label style={{ marginTop: "14px", display: "block" }}>
-            Ícone da Lista
+            {t("dialogs.taskList.iconLabel")}
             <div
               style={{
                 display: "grid",
@@ -219,10 +221,10 @@ export function TaskListDialog({ listToEdit, onClose, onSave }: TaskListDialogPr
 
         <footer>
           <button type="button" className="ghost-button" onClick={onClose} disabled={saving}>
-            Cancelar
+            {t("common.cancel")}
           </button>
           <button type="submit" className="primary-button" disabled={saving}>
-            {saving ? "Salvando..." : listToEdit ? "Salvar Alterações" : "Criar Lista"}
+            {saving ? t("dialogs.taskList.saving") : listToEdit ? t("dialogs.taskList.saveChanges") : t("dialogs.taskList.createButton")}
           </button>
         </footer>
       </form>
