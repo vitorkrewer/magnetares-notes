@@ -2,12 +2,14 @@
 
 > Aplicativo desktop gratuito (uso pessoal) e 100% local-first de anotações, construído em Go, Wails, React e SQLite. Inclui Galeria com 26 Templates em 10 áreas, grafo interativo Minhas Conexões com links [[Nota]] e backlinks, Fluxo de Ideias (mapas mentais), fórmulas LaTeX KaTeX/mhchem offline, diagramas Mermaid.js, Monaco Editor, Modo Foco Picture-in-Picture, sincronização opcional via Turso LibSQL e exportação acadêmica ABNT (.docx) e PDF.
 
-- Site oficial: https://magnetaresnotes.com.br/
+- Site oficial (Português): https://magnetaresnotes.com.br/
+- Official Website (English): https://magnetaresnotes.com.br/en/
+- Sitio Oficial (Español): https://magnetaresnotes.com.br/es/
 - Recursos: https://magnetaresnotes.com.br/recursos.html
 - Guia de Uso: https://magnetaresnotes.com.br/guia-usuario.html
 - Blog: https://magnetaresnotes.com.br/blog.html
 - Releases & Download: https://magnetaresnotes.com.br/release.html
-- Ajuda & FAQ: https://magnetaresnotes.com.br/help.html
+- Ajuda & FAQ (PT / EN / ES): https://magnetaresnotes.com.br/help.html | https://magnetaresnotes.com.br/en/help.html | https://magnetaresnotes.com.br/es/ayuda.html
 - Sitemap: https://magnetaresnotes.com.br/sitemap.xml
 
 ## Capítulos do Guia de Uso

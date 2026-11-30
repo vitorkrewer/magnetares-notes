@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <!-- Google Tag (GTM-NBW7PKCM) -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NBW7PKCM"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+  </script>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Centro de Ayuda y Preguntas Frecuentes de Magnetares Notes: instalación, edición portátil USB, SQLite local-first, sincronización Turso, vínculos [[Nota]], plantillas, KaTeX, Mermaid y exportación." />
+  <link rel="icon" type="image/png" href="../assets/img/magnetar-icon.png" />
+  <title>Ayuda y FAQ — Magnetares Notes</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&family=Space+Grotesk:wght@500;700&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="../assets/css/styles.css?v=2.1.2" />
+  <style>
+    .mobile-drawer-overlay,
+    .mobile-nav-drawer { display: none; }
+    @media (max-width: 980px) {
+      .menu-toggle-btn { display: inline-flex !important; }
+      .mobile-drawer-overlay.active { display: block !important; }
+      .mobile-nav-drawer.active { display: flex !important; }
+    }
+    .faq-list { max-width: 880px; margin: 0 auto 80px; display: grid; gap: 16px; padding: 0 20px; }
+    .faq-card { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 16px; padding: 22px 24px; }
+    .faq-card h2 { font-size: 18px; margin: 0 0 8px; color: #fff; }
+    .faq-card p { margin: 0; font-size: 14.5px; line-height: 1.65; color: #aeb6d8; }
+  </style>
+  <!-- SEO-AUTO-START -->
+  <link rel="canonical" href="https://magnetaresnotes.com.br/es/ayuda.html" />
+  <link rel="alternate" hreflang="pt-BR" href="https://magnetaresnotes.com.br/help.html" />
+  <link rel="alternate" hreflang="en" href="https://magnetaresnotes.com.br/en/help.html" />
+  <link rel="alternate" hreflang="es" href="https://magnetaresnotes.com.br/es/ayuda.html" />
+  <link rel="alternate" hreflang="x-default" href="https://magnetaresnotes.com.br/help.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:site_name" content="Magnetares Notes" />
+  <meta property="og:title" content="Ayuda y FAQ — Magnetares Notes" />
+  <meta property="og:description" content="Centro de Ayuda y Preguntas Frecuentes de Magnetares Notes: instalación, edición portátil USB, SQLite local-first, sincronización Turso, vínculos [[Nota]], plantillas, KaTeX, Mermaid y exportación." />
+  <meta property="og:url" content="https://magnetaresnotes.com.br/es/ayuda.html" />
+  <meta property="og:image" content="https://magnetaresnotes.com.br/assets/screenshots/editor.png" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "es",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿Magnetares Notes es gratuito y funciona sin conexión?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí. Magnetares Notes es gratuito para uso personal no comercial y funciona 100% sin conexión usando una base de datos SQLite local, sin telemetría ni cuentas obligatorias."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cómo funciona la sincronización opcional en la nube con Turso?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "En Preferencias -> Nube, ingresa la URL y el token de tu base Turso (libSQL). El token se guarda de forma segura en el llavero del sistema operativo y los conflictos se resuelven visualmente."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Puedo ejecutar Magnetares Notes desde una memoria USB?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí. Descarga la edición Portátil para Windows (.zip). Mantiene la base de datos SQLite y la configuración dentro de la misma carpeta sin modificar archivos del sistema."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cómo funcionan los vínculos [[Nota]] y el grafo Mis Conexiones?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Escribe [[ en cualquier nota o abre el panel lateral de vínculos para conectar notas entre sí. Todos los enlaces, backlinks y etiquetas compartidas aparecen en el grafo interactivo Mis Conexiones."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué formatos de exportación están disponibles?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Puedes exportar notas a PDF nativo, Markdown (.md), HTML (.html), texto plano (.txt) y DOCX académico (.docx), además de imágenes PNG 2.5x desde Flujo de Ideas."
+      }
+    }
+  ]
+}
+  </script>
+  <!-- SEO-AUTO-END -->
+</head>
+
+<body>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="Magnetares Notes">
+      <img src="../assets/img/magnetar-icon.png" alt="Logo Magnetares" />
+      <span>Magnetares</span>
+    </a>
+
+    <nav class="header-nav" aria-label="Navegación principal">
+      <a href="./#funciones">Funciones</a>
+      <a href="./#arquitectura">Arquitectura</a>
+      <a href="../screenshots.html">Capturas</a>
+      <a href="ayuda.html" class="active">Ayuda y FAQ</a>
+      <a href="../guia-usuario.html">Guía de Uso (PT)</a>
+      <a href="../blog.html">Blog</a>
+      <a href="../release.html">Lanzamientos</a>
+    </nav>
+
+    <div class="header-actions">
+      <div class="lang-switcher" role="navigation" aria-label="Selector de idioma">
+        <a href="../help.html" lang="pt-BR" hreflang="pt-BR">PT</a>
+        <a href="../en/help.html" lang="en" hreflang="en">EN</a>
+        <a href="ayuda.html" lang="es" hreflang="es" class="active" aria-current="page">ES</a>
+      </div>
+      <a class="header-download-btn" href="./#downloads">
+        <span>Descargar</span>
+        <span id="header-version-badge">v2.1.0</span>
+      </a>
+      <button class="menu-toggle-btn" id="mobile-menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M3 6h18v2H3V6zm0 5h18v2H3v-2zm0 5h18v2H3v-2z" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-drawer-overlay" id="mobile-drawer-overlay" aria-hidden="true"></div>
+  <aside class="mobile-nav-drawer" id="mobile-nav-drawer" aria-label="Navegación móvil" aria-hidden="true">
+    <div class="mobile-nav-links">
+      <a href="./">Inicio</a>
+      <a href="./#funciones">Funciones</a>
+      <a href="../screenshots.html">Capturas</a>
+      <a href="ayuda.html">Ayuda y FAQ</a>
+      <a href="../blog.html">Blog</a>
+      <a href="../release.html">Lanzamientos</a>
+    </div>
+    <div class="mobile-lang-switcher" aria-label="Selector de idioma">
+      <a href="../help.html" lang="pt-BR" hreflang="pt-BR">PT</a>
+      <a href="../en/help.html" lang="en" hreflang="en">EN</a>
+      <a href="ayuda.html" lang="es" hreflang="es" class="active" aria-current="page">ES</a>
+    </div>
+  </aside>
+
+  <main id="top" style="padding-top: 120px;">
+    <section class="section-head" style="margin-bottom: 48px; padding: 0 20px;">
+      <p class="kicker">Soporte y Documentación</p>
+      <h1>Ayuda y Preguntas Frecuentes</h1>
+      <p>Todo lo que necesitas saber sobre instalación, sincronización, copias de seguridad y funciones de Magnetares Notes.</p>
+    </section>
+
+    <section class="faq-list" aria-label="Preguntas Frecuentes">
+      <article class="faq-card">
+        <h2>¿Magnetares Notes es gratuito y 100% sin conexión?</h2>
+        <p>Sí. Magnetares Notes es gratuito para uso personal no comercial y funciona 100% offline con una base de datos SQLite local en modo WAL. Sin telemetría ni registro obligatorio.</p>
+      </article>
+      <article class="faq-card">
+        <h2>¿Cómo funciona la sincronización opcional en la nube con Turso?</h2>
+        <p>En <strong>Preferencias → Nube</strong>, ingresa la URL de tu base de datos Turso (libSQL) y tu token de acceso. El token se guarda cifrado en el llavero nativo de tu sistema operativo y cualquier conflicto de edición se resuelve visualmente.</p>
+      </article>
+      <article class="faq-card">
+        <h2>¿Puedo ejecutar Magnetares Notes desde una memoria USB?</h2>
+        <p>Sí. Descarga la edición <strong>Portátil para Windows (.zip)</strong> en la sección de Descargas. Descomprímela en tu memoria USB y ejecútala directamente: tu base de datos y configuración permanecen aisladas en la misma carpeta.</p>
+      </article>
+      <article class="faq-card">
+        <h2>¿Cómo funcionan los vínculos [[Nota]] y el grafo Mis Conexiones?</h2>
+        <p>Escribe <code>[[</code> en cualquier parte del editor para buscar e insertar un enlace vivo a otra nota, o abre el panel lateral de vínculos. Todos los enlaces, backlinks y etiquetas compartidas se visualizan automáticamente en el grafo <strong>Mis Conexiones</strong>.</p>
+      </article>
+      <article class="faq-card">
+        <h2>¿Qué formatos de exportación están disponibles?</h2>
+        <p>Puedes exportar tus notas a <strong>PDF (.pdf)</strong>, <strong>Markdown (.md)</strong>, <strong>HTML (.html)</strong>, <strong>Texto (.txt)</strong> y <strong>DOCX académico (.docx)</strong>. Los mapas mentales de Flujo de Ideas también se exportan en <strong>PNG 2.5x</strong>.</p>
+      </article>
+      <article class="faq-card">
+        <h2>¿Cómo hago copias de seguridad o muevo mi base de datos local?</h2>
+        <p>En <strong>Preferencias → Almacenamiento</strong> puedes crear copias de seguridad en un clic, restaurar archivos <code>.db</code>, ejecutar auditorías de integridad SQLite o cambiar la ubicación de tu base de datos con respaldo automático de seguridad.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-bottom">
+      <div class="footer-creator">
+        Desarrollado por <a href="https://www.linkedin.com/in/vitorkrewer/" target="_blank" rel="noreferrer">Vitor Krewer</a>
+      </div>
+      <div>© <span id="year"></span> Magnetares Notes · Todos los derechos reservados.</div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/script.js?v=2.1.2"></script>
+</body>
+
+</html>

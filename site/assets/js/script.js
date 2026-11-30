@@ -5,112 +5,265 @@ const LATEST_RELEASE_PAGE = `https://github.com/${REPO_OWNER}/${REPO_NAME}/relea
 let releaseFetched = false;
 let latestVersionTag = "";
 
+// Detecção do idioma da página (<html lang="...">)
+const SITE_LANG = (() => {
+  const raw = (document.documentElement.lang || "pt-BR").toLowerCase();
+  if (raw.startsWith("en")) return "en";
+  if (raw.startsWith("es")) return "es";
+  return "pt";
+})();
+
+const UI_STRINGS = {
+  pt: {
+    viewOnGithub: (shortLabel) => `Ver ${shortLabel} no GitHub Releases`,
+    unavailableMeta: (ver) => `Arquivo ainda não anexado à release ${ver} — selecione outro formato abaixo ou acesse o GitHub`,
+    currentVerFallback: "atual",
+    alsoAvailable: "Também disponível em: ",
+    latestVersion: (ver) => `Versão mais recente: ${ver}`,
+    versionPrefix: (ver) => `Versão ${ver}`,
+    portableMeta: (ver) => `Versão ${ver} · Portátil (.zip)`,
+    winSetupLabel: "Baixar Instalador Windows (Setup .exe)",
+    winSetupHero: "Baixar para Windows",
+    winSetupNote: "Instalador NSIS completo com atalhos no Menu Iniciar, Área de Trabalho e desinstalador oficial",
+    winMsiLabel: "Baixar Instalador Corporativo (.msi)",
+    winMsiHero: "Baixar MSI (.msi)",
+    winMsiNote: "Pacote Windows Installer (.msi) ideal para implantação corporativa, GPO ou instalação padrão",
+    winExeLabel: "Baixar Executável Direto (.exe)",
+    winExeHero: "Baixar Executável (.exe)",
+    winExeNote: "Executável standalone direto, sem instalador · Dados salvos no perfil do usuário",
+    winPortableShort: "Portátil (.zip)",
+    winPortableLabel: "Baixar Versão Portátil (Pendrive .zip)",
+    winPortableHero: "Baixar Portátil (.zip)",
+    winPortableNote: "Ideal para pendrives · Mantém banco e configurações na própria pasta (100% isolado)",
+    macLabel: "Baixar para macOS (Universal)",
+    macHero: "Baixar para macOS",
+    macNote: "macOS 12 Monterey ou superior · Apple Silicon e Intel (.zip)",
+    macMeta: "Versão mais recente · Binário Universal",
+    linAppLabel: "Baixar AppImage (x64)",
+    linAppHero: "Baixar AppImage",
+    linAppNote: "Universal para Ubuntu, Fedora, Arch, Debian · Executável sem instalação (.AppImage)",
+    linFlatLabel: "Baixar Pacote Flatpak (.flatpak)",
+    linFlatHero: "Baixar Flatpak",
+    linFlatNote: "Pacote universal Linux (.flatpak)",
+    linSnapLabel: "Baixar Pacote Snap (.snap)",
+    linSnapHero: "Baixar Snap",
+    linSnapNote: "Pacote Snap Linux (.snap)",
+    linDebShort: "Pacote .deb",
+    linDebLabel: "Baixar Pacote Debian (.deb)",
+    linDebHero: "Baixar .deb",
+    linDebNote: "Para Ubuntu, Debian, Linux Mint, Pop!_OS e derivados (.deb)",
+    linTarShort: "Arquivo .tar.gz",
+    linTarLabel: "Baixar Arquivo Tarball (.tar.gz)",
+    linTarHero: "Baixar .tar.gz",
+    linTarNote: "Binário puro compactado para execução manual (.tar.gz)",
+    latest64: (ext) => `Versão mais recente · 64-bit (${ext})`,
+  },
+  en: {
+    viewOnGithub: (shortLabel) => `View ${shortLabel} on GitHub Releases`,
+    unavailableMeta: (ver) => `File not yet attached to release ${ver} — choose another format below or visit GitHub`,
+    currentVerFallback: "current",
+    alsoAvailable: "Also available as: ",
+    latestVersion: (ver) => `Latest version: ${ver}`,
+    versionPrefix: (ver) => `Version ${ver}`,
+    portableMeta: (ver) => `Version ${ver} · Portable (.zip)`,
+    winSetupLabel: "Download Windows Installer (Setup .exe)",
+    winSetupHero: "Download for Windows",
+    winSetupNote: "Full NSIS installer with Start Menu, Desktop shortcuts and official uninstaller",
+    winMsiLabel: "Download Enterprise Installer (.msi)",
+    winMsiHero: "Download MSI (.msi)",
+    winMsiNote: "Windows Installer package (.msi) ideal for enterprise deployment, GPO or standard install",
+    winExeLabel: "Download Direct Executable (.exe)",
+    winExeHero: "Download Executable (.exe)",
+    winExeNote: "Standalone executable, no installer needed · Data stored in your user profile",
+    winPortableShort: "Portable (.zip)",
+    winPortableLabel: "Download Portable Edition (USB .zip)",
+    winPortableHero: "Download Portable (.zip)",
+    winPortableNote: "Ideal for USB drives · Keeps database and settings inside its own folder (100% isolated)",
+    macLabel: "Download for macOS (Universal)",
+    macHero: "Download for macOS",
+    macNote: "macOS 12 Monterey or newer · Apple Silicon and Intel (.zip)",
+    macMeta: "Latest version · Universal Binary",
+    linAppLabel: "Download AppImage (x64)",
+    linAppHero: "Download AppImage",
+    linAppNote: "Universal for Ubuntu, Fedora, Arch, Debian · Run without installing (.AppImage)",
+    linFlatLabel: "Download Flatpak Package (.flatpak)",
+    linFlatHero: "Download Flatpak",
+    linFlatNote: "Universal Linux package (.flatpak)",
+    linSnapLabel: "Download Snap Package (.snap)",
+    linSnapHero: "Download Snap",
+    linSnapNote: "Linux Snap package (.snap)",
+    linDebShort: ".deb Package",
+    linDebLabel: "Download Debian Package (.deb)",
+    linDebHero: "Download .deb",
+    linDebNote: "For Ubuntu, Debian, Linux Mint, Pop!_OS and derivatives (.deb)",
+    linTarShort: ".tar.gz Archive",
+    linTarLabel: "Download Tarball Archive (.tar.gz)",
+    linTarHero: "Download .tar.gz",
+    linTarNote: "Compressed standalone binary for manual execution (.tar.gz)",
+    latest64: (ext) => `Latest version · 64-bit (${ext})`,
+  },
+  es: {
+    viewOnGithub: (shortLabel) => `Ver ${shortLabel} en GitHub Releases`,
+    unavailableMeta: (ver) => `Archivo aún no adjuntado al lanzamiento ${ver} — elige otro formato abajo o visita GitHub`,
+    currentVerFallback: "actual",
+    alsoAvailable: "También disponible en: ",
+    latestVersion: (ver) => `Versión más reciente: ${ver}`,
+    versionPrefix: (ver) => `Versión ${ver}`,
+    portableMeta: (ver) => `Versión ${ver} · Portátil (.zip)`,
+    winSetupLabel: "Descargar Instalador Windows (Setup .exe)",
+    winSetupHero: "Descargar para Windows",
+    winSetupNote: "Instalador NSIS completo con accesos directos en Menú Inicio, Escritorio y desinstalador oficial",
+    winMsiLabel: "Descargar Instalador Corporativo (.msi)",
+    winMsiHero: "Descargar MSI (.msi)",
+    winMsiNote: "Paquete Windows Installer (.msi) ideal para despliegue corporativo, GPO o instalación estándar",
+    winExeLabel: "Descargar Ejecutable Directo (.exe)",
+    winExeHero: "Descargar Ejecutable (.exe)",
+    winExeNote: "Ejecutable independiente sin instalador · Datos guardados en el perfil de usuario",
+    winPortableShort: "Portátil (.zip)",
+    winPortableLabel: "Descargar Versión Portátil (USB .zip)",
+    winPortableHero: "Descargar Portátil (.zip)",
+    winPortableNote: "Ideal para memorias USB · Mantiene base de datos y ajustes en su propia carpeta (100% aislado)",
+    macLabel: "Descargar para macOS (Universal)",
+    macHero: "Descargar para macOS",
+    macNote: "macOS 12 Monterey o superior · Apple Silicon e Intel (.zip)",
+    macMeta: "Versión más reciente · Binario Universal",
+    linAppLabel: "Descargar AppImage (x64)",
+    linAppHero: "Descargar AppImage",
+    linAppNote: "Universal para Ubuntu, Fedora, Arch, Debian · Ejecutable sin instalación (.AppImage)",
+    linFlatLabel: "Descargar Paquete Flatpak (.flatpak)",
+    linFlatHero: "Descargar Flatpak",
+    linFlatNote: "Paquete universal Linux (.flatpak)",
+    linSnapLabel: "Descargar Paquete Snap (.snap)",
+    linSnapHero: "Descargar Snap",
+    linSnapNote: "Paquete Snap Linux (.snap)",
+    linDebShort: "Paquete .deb",
+    linDebLabel: "Descargar Paquete Debian (.deb)",
+    linDebHero: "Descargar .deb",
+    linDebNote: "Para Ubuntu, Debian, Linux Mint, Pop!_OS y derivados (.deb)",
+    linTarShort: "Archivo .tar.gz",
+    linTarLabel: "Descargar Archivo Tarball (.tar.gz)",
+    linTarHero: "Descargar .tar.gz",
+    linTarNote: "Binario comprimido para ejecución manual (.tar.gz)",
+    latest64: (ext) => `Versión más reciente · 64-bit (${ext})`,
+  },
+}[SITE_LANG];
+
+function sanitizeDownloadUrl(url) {
+  try {
+    const parsed = new URL(url);
+    if (parsed.protocol === "https:") return parsed.toString();
+  } catch {
+    // fallback
+  }
+  return LATEST_RELEASE_PAGE;
+}
+
 // Configurações padrão com fallback para a página de releases
 const DOWNLOADS = {
   windows: {
-    label: "Baixar Instalador Windows (x64)",
-    heroLabel: "Baixar para Windows",
-    note: "Windows 10 ou superior · Instalador oficial NSIS (.exe)",
-    meta: "Versão mais recente · 64-bit",
+    label: UI_STRINGS.winSetupLabel,
+    heroLabel: UI_STRINGS.winSetupHero,
+    note: UI_STRINGS.winSetupNote,
+    meta: UI_STRINGS.latest64("Setup .exe"),
     url: LATEST_RELEASE_PAGE,
     selectedFormat: "setup",
     formats: {
       setup: {
         shortLabel: "Setup (.exe)",
-        label: "Baixar Instalador Windows (Setup .exe)",
-        heroLabel: "Baixar para Windows",
-        note: "Instalador NSIS completo com atalhos no Menu Iniciar, Área de Trabalho e desinstalador oficial",
-        meta: "Versão mais recente · 64-bit (Setup .exe)",
+        label: UI_STRINGS.winSetupLabel,
+        heroLabel: UI_STRINGS.winSetupHero,
+        note: UI_STRINGS.winSetupNote,
+        meta: UI_STRINGS.latest64("Setup .exe"),
         url: LATEST_RELEASE_PAGE,
         available: false
       },
       msi: {
         shortLabel: "MSI (.msi)",
-        label: "Baixar Instalador Corporativo (.msi)",
-        heroLabel: "Baixar MSI (.msi)",
-        note: "Pacote Windows Installer (.msi) ideal para implantação corporativa, GPO ou instalação padrão",
-        meta: "Versão mais recente · 64-bit (.msi)",
+        label: UI_STRINGS.winMsiLabel,
+        heroLabel: UI_STRINGS.winMsiHero,
+        note: UI_STRINGS.winMsiNote,
+        meta: UI_STRINGS.latest64(".msi"),
         url: LATEST_RELEASE_PAGE,
         available: false
       },
       exe: {
-        shortLabel: "Executável (.exe)",
-        label: "Baixar Executável Direto (.exe)",
-        heroLabel: "Baixar Executável (.exe)",
-        note: "Executável standalone direto, sem instalador · Dados salvos no perfil do usuário",
-        meta: "Versão mais recente · 64-bit (.exe)",
+        shortLabel: "EXE (.exe)",
+        label: UI_STRINGS.winExeLabel,
+        heroLabel: UI_STRINGS.winExeHero,
+        note: UI_STRINGS.winExeNote,
+        meta: UI_STRINGS.latest64(".exe"),
         url: LATEST_RELEASE_PAGE,
         available: false
       },
       portable: {
-        shortLabel: "Portátil (.zip)",
-        label: "Baixar Versão Portátil (Pendrive .zip)",
-        heroLabel: "Baixar Portátil (.zip)",
-        note: "Ideal para pendrives · Mantém banco e configurações na própria pasta (100% isolado)",
-        meta: "Versão mais recente · 64-bit (.zip)",
+        shortLabel: UI_STRINGS.winPortableShort,
+        label: UI_STRINGS.winPortableLabel,
+        heroLabel: UI_STRINGS.winPortableHero,
+        note: UI_STRINGS.winPortableNote,
+        meta: UI_STRINGS.latest64(".zip"),
         url: LATEST_RELEASE_PAGE,
         available: false
       }
     }
   },
   macos: {
-    label: "Baixar para macOS (Universal)",
-    heroLabel: "Baixar para macOS",
-    note: "macOS 12 Monterey ou superior · Apple Silicon e Intel (.zip)",
-    meta: "Versão mais recente · Binário Universal",
+    label: UI_STRINGS.macLabel,
+    heroLabel: UI_STRINGS.macHero,
+    note: UI_STRINGS.macNote,
+    meta: UI_STRINGS.macMeta,
     url: LATEST_RELEASE_PAGE,
     available: false
   },
   linux: {
-    label: "Baixar para Linux (AppImage)",
-    heroLabel: "Baixar para Linux",
-    note: "Distribuições Linux modernas (glibc 2.31+) · Pacote universal AppImage",
-    meta: "Versão mais recente · 64-bit (.AppImage)",
+    label: UI_STRINGS.linAppLabel,
+    heroLabel: UI_STRINGS.linAppHero,
+    note: UI_STRINGS.linAppNote,
+    meta: UI_STRINGS.latest64(".AppImage"),
     url: LATEST_RELEASE_PAGE,
     selectedFormat: "appimage",
     formats: {
       appimage: {
         shortLabel: "AppImage",
-        label: "Baixar AppImage (x64)",
-        heroLabel: "Baixar AppImage",
-        note: "Universal para Ubuntu, Fedora, Arch, Debian · Executável sem instalação (.AppImage)",
-        meta: "Versão mais recente · 64-bit (.AppImage)",
+        label: UI_STRINGS.linAppLabel,
+        heroLabel: UI_STRINGS.linAppHero,
+        note: UI_STRINGS.linAppNote,
+        meta: UI_STRINGS.latest64(".AppImage"),
         url: LATEST_RELEASE_PAGE,
         available: false
       },
       flatpak: {
         shortLabel: "Flatpak",
-        label: "Baixar Pacote Flatpak (.flatpak)",
-        heroLabel: "Baixar Flatpak",
-        note: "Pacote universal Linux (.flatpak)",
-        meta: "Versão mais recente · 64-bit (.flatpak)",
+        label: UI_STRINGS.linFlatLabel,
+        heroLabel: UI_STRINGS.linFlatHero,
+        note: UI_STRINGS.linFlatNote,
+        meta: UI_STRINGS.latest64(".flatpak"),
         url: LATEST_RELEASE_PAGE,
         available: false
       },
       snap: {
         shortLabel: "Snap",
-        label: "Baixar Pacote Snap (.snap)",
-        heroLabel: "Baixar Snap",
-        note: "Pacote Snap Linux (.snap)",
-        meta: "Versão mais recente · 64-bit (.snap)",
+        label: UI_STRINGS.linSnapLabel,
+        heroLabel: UI_STRINGS.linSnapHero,
+        note: UI_STRINGS.linSnapNote,
+        meta: UI_STRINGS.latest64(".snap"),
         url: LATEST_RELEASE_PAGE,
         available: false
       },
       deb: {
-        shortLabel: "Pacote .deb",
-        label: "Baixar Pacote Debian (.deb)",
-        heroLabel: "Baixar .deb",
-        note: "Para Ubuntu, Debian, Linux Mint, Pop!_OS e derivados (.deb)",
-        meta: "Versão mais recente · 64-bit (.deb)",
+        shortLabel: UI_STRINGS.linDebShort,
+        label: UI_STRINGS.linDebLabel,
+        heroLabel: UI_STRINGS.linDebHero,
+        note: UI_STRINGS.linDebNote,
+        meta: UI_STRINGS.latest64(".deb"),
         url: LATEST_RELEASE_PAGE,
         available: false
       },
       targz: {
-        shortLabel: "Arquivo .tar.gz",
-        label: "Baixar Arquivo Tarball (.tar.gz)",
-        heroLabel: "Baixar .tar.gz",
-        note: "Binário puro compactado para execução manual (.tar.gz)",
-        meta: "Versão mais recente · 64-bit (.tar.gz)",
+        shortLabel: UI_STRINGS.linTarShort,
+        label: UI_STRINGS.linTarLabel,
+        heroLabel: UI_STRINGS.linTarHero,
+        note: UI_STRINGS.linTarNote,
+        meta: UI_STRINGS.latest64(".tar.gz"),
         url: LATEST_RELEASE_PAGE,
         available: false
       }
@@ -171,20 +324,20 @@ function updateDownloadUI(platform) {
     });
 
     const isUnavailable = releaseFetched && !fmt.available;
-    if (downloadLink) downloadLink.href = fmt.url;
+    if (downloadLink) downloadLink.href = sanitizeDownloadUrl(fmt.url);
     if (downloadLabel) {
       downloadLabel.textContent = isUnavailable
-        ? `Ver ${fmt.shortLabel} no GitHub Releases`
+        ? UI_STRINGS.viewOnGithub(fmt.shortLabel)
         : fmt.label;
     }
     if (platformNote) platformNote.textContent = fmt.note;
     if (downloadMeta) {
       downloadMeta.textContent = isUnavailable
-        ? `Arquivo ainda não anexado à release ${latestVersionTag || "atual"} — selecione outro formato abaixo ou acesse o GitHub`
+        ? UI_STRINGS.unavailableMeta(latestVersionTag || UI_STRINGS.currentVerFallback)
         : fmt.meta;
     }
 
-    if (heroDownloadBtn) heroDownloadBtn.href = fmt.url;
+    if (heroDownloadBtn) heroDownloadBtn.href = sanitizeDownloadUrl(fmt.url);
     if (heroDownloadText) heroDownloadText.textContent = fmt.heroLabel;
 
     if (downloadAltLinks) {
@@ -193,14 +346,19 @@ function updateDownloadUI(platform) {
         const item = data.formats[key];
         return releaseFetched ? item.available : true;
       });
+      downloadAltLinks.textContent = "";
       if (altKeys.length > 0) {
-        const linksHtml = altKeys.map((key) => {
+        const wrapper = document.createElement("span");
+        wrapper.appendChild(document.createTextNode(UI_STRINGS.alsoAvailable));
+        altKeys.forEach((key, idx) => {
+          if (idx > 0) wrapper.appendChild(document.createTextNode(" · "));
           const item = data.formats[key];
-          return `<a href="${item.url}">${item.shortLabel}</a>`;
+          const a = document.createElement("a");
+          a.href = sanitizeDownloadUrl(item.url);
+          a.textContent = item.shortLabel;
+          wrapper.appendChild(a);
         });
-        downloadAltLinks.innerHTML = `<span>Também disponível em: ${linksHtml.join(" · ")}</span>`;
-      } else {
-        downloadAltLinks.innerHTML = "";
+        downloadAltLinks.appendChild(wrapper);
       }
     }
   } else {
@@ -259,7 +417,7 @@ async function fetchLatestRelease() {
     }
 
     document.querySelectorAll(".drawer-version-tag").forEach((el) => {
-      el.textContent = `Versão mais recente: ${version}`;
+      el.textContent = UI_STRINGS.latestVersion(version);
     });
 
     const versionPill = document.querySelector("#hero-version-text");
@@ -269,48 +427,48 @@ async function fetchLatestRelease() {
 
     assets.forEach((asset) => {
       const name = asset.name.toLowerCase();
-      const downloadUrl = asset.browser_download_url;
+      const downloadUrl = sanitizeDownloadUrl(asset.browser_download_url);
 
       if (name.includes("portable") && name.endsWith(".zip") && name.includes("windows")) {
         DOWNLOADS.windows.formats.portable.url = downloadUrl;
-        DOWNLOADS.windows.formats.portable.meta = `Versão ${version} · Portátil (.zip)`;
+        DOWNLOADS.windows.formats.portable.meta = UI_STRINGS.portableMeta(version);
         DOWNLOADS.windows.formats.portable.available = true;
       } else if (name.includes("setup") && name.endsWith(".exe")) {
         DOWNLOADS.windows.formats.setup.url = downloadUrl;
-        DOWNLOADS.windows.formats.setup.meta = `Versão ${version} · Setup NSIS (.exe)`;
+        DOWNLOADS.windows.formats.setup.meta = `${UI_STRINGS.versionPrefix(version)} · Setup NSIS (.exe)`;
         DOWNLOADS.windows.formats.setup.available = true;
         DOWNLOADS.windows.url = downloadUrl;
       } else if (name.endsWith(".msi")) {
         DOWNLOADS.windows.formats.msi.url = downloadUrl;
-        DOWNLOADS.windows.formats.msi.meta = `Versão ${version} · Windows Installer (.msi)`;
+        DOWNLOADS.windows.formats.msi.meta = `${UI_STRINGS.versionPrefix(version)} · Windows Installer (.msi)`;
         DOWNLOADS.windows.formats.msi.available = true;
       } else if (name.includes("windows") && name.endsWith(".exe")) {
         DOWNLOADS.windows.formats.exe.url = downloadUrl;
-        DOWNLOADS.windows.formats.exe.meta = `Versão ${version} · x64 (.exe)`;
+        DOWNLOADS.windows.formats.exe.meta = `${UI_STRINGS.versionPrefix(version)} · x64 (.exe)`;
         DOWNLOADS.windows.formats.exe.available = true;
       } else if (name.includes("macos") || name.includes("darwin") || (name.endsWith(".zip") && !name.includes("portable"))) {
         DOWNLOADS.macos.url = downloadUrl;
-        DOWNLOADS.macos.meta = `Versão ${version} · Universal (.zip)`;
+        DOWNLOADS.macos.meta = `${UI_STRINGS.versionPrefix(version)} · Universal (.zip)`;
         DOWNLOADS.macos.available = true;
       } else if (name.endsWith(".appimage")) {
         DOWNLOADS.linux.formats.appimage.url = downloadUrl;
-        DOWNLOADS.linux.formats.appimage.meta = `Versão ${version} · x64 (.AppImage)`;
+        DOWNLOADS.linux.formats.appimage.meta = `${UI_STRINGS.versionPrefix(version)} · x64 (.AppImage)`;
         DOWNLOADS.linux.formats.appimage.available = true;
       } else if (name.endsWith(".flatpak")) {
         DOWNLOADS.linux.formats.flatpak.url = downloadUrl;
-        DOWNLOADS.linux.formats.flatpak.meta = `Versão ${version} · x64 (.flatpak)`;
+        DOWNLOADS.linux.formats.flatpak.meta = `${UI_STRINGS.versionPrefix(version)} · x64 (.flatpak)`;
         DOWNLOADS.linux.formats.flatpak.available = true;
       } else if (name.endsWith(".snap")) {
         DOWNLOADS.linux.formats.snap.url = downloadUrl;
-        DOWNLOADS.linux.formats.snap.meta = `Versão ${version} · x64 (.snap)`;
+        DOWNLOADS.linux.formats.snap.meta = `${UI_STRINGS.versionPrefix(version)} · x64 (.snap)`;
         DOWNLOADS.linux.formats.snap.available = true;
       } else if (name.endsWith(".deb")) {
         DOWNLOADS.linux.formats.deb.url = downloadUrl;
-        DOWNLOADS.linux.formats.deb.meta = `Versão ${version} · x64 (.deb)`;
+        DOWNLOADS.linux.formats.deb.meta = `${UI_STRINGS.versionPrefix(version)} · x64 (.deb)`;
         DOWNLOADS.linux.formats.deb.available = true;
       } else if (name.endsWith(".tar.gz")) {
         DOWNLOADS.linux.formats.targz.url = downloadUrl;
-        DOWNLOADS.linux.formats.targz.meta = `Versão ${version} · x64 (.tar.gz)`;
+        DOWNLOADS.linux.formats.targz.meta = `${UI_STRINGS.versionPrefix(version)} · x64 (.tar.gz)`;
         DOWNLOADS.linux.formats.targz.available = true;
       }
     });
