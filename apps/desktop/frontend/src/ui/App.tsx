@@ -3143,7 +3143,7 @@ export function App() {
                               type="button"
                               className="empty-note-template-chip"
                               onClick={() => void handleApplyNoteTemplate(tpl, "replace", true)}
-                              title={`Aplicar "${tpl.name}" imediatamente`}
+                              title={t("linksPanel.applyTemplateImmediately", { name: tpl.name })}
                             >
                               {tpl.name.split(" — ")[0].split(" (")[0]}
                             </button>
@@ -3177,11 +3177,11 @@ export function App() {
                   const totalConnected = activeNoteConnections.length + relatedByTag.length;
                   if (view === "deleted" || totalConnected === 0) return null;
                   return (
-                    <section className="note-connections-panel" aria-label="Conexões desta nota">
+                    <section className="note-connections-panel" aria-label={t("linksPanel.connectionsAria")}>
                       <div className="note-connections-header">
                         <div className="note-connections-title">
                           <Network size={14} aria-hidden="true" />
-                          <span>Conexões desta nota ({totalConnected})</span>
+                          <span>{t("linksPanel.connectionsHeader", { count: totalConnected })}</span>
                         </div>
                         <div style={{ display: "flex", gap: "6px" }}>
                           <button
@@ -3189,15 +3189,15 @@ export function App() {
                             className="note-connections-map-btn"
                             onClick={() => setNoteLinksPanelOpen(true)}
                           >
-                            Gerenciar vínculos
+                            {t("linksPanel.manageLinks")}
                           </button>
                           <button
                             type="button"
                             className="note-connections-map-btn"
                             onClick={() => selectQuery({ kind: "connections" })}
-                            title="Visualizar todas as conexões no mapa de grafos"
+                            title={t("linksPanel.viewOnMapTooltip")}
                           >
-                            Ver no mapa
+                            {t("linksPanel.viewOnMap")}
                           </button>
                         </div>
                       </div>
@@ -3210,14 +3210,14 @@ export function App() {
                               onClick={() => void handleOpenSeparateEditorModal(conn.noteId)}
                               title={
                                 conn.direction === "outgoing"
-                                  ? `Link citado nesta nota (${conn.folder}) · Abrir editor em janela separada`
-                                  : `Backlink recebido de "${conn.title}" (${conn.folder}) · Abrir editor em janela separada`
+                                  ? t("linksPanel.outgoingTitle", { folder: conn.folder })
+                                  : t("linksPanel.incomingTitle", { title: conn.title, folder: conn.folder })
                               }
                             >
                               <span className="dir-arrow" aria-hidden="true">
                                 {conn.direction === "outgoing" ? "→" : "←"}
                               </span>
-                              <span>{conn.title || "Sem título"}</span>
+                              <span>{conn.title || t("editor.untitled")}</span>
                             </button>
                           </div>
                         ))}
@@ -3227,10 +3227,10 @@ export function App() {
                               type="button"
                               className="note-connection-pill tag-related"
                               onClick={() => void handleOpenSeparateEditorModal(rel.id)}
-                              title={`Conectada pela etiqueta #${rel.sharedTag} (${rel.folder}) · Abrir editor em janela separada`}
+                              title={t("linksPanel.tagRelatedTitle", { tag: rel.sharedTag, folder: rel.folder })}
                             >
                               <Hash size={11} aria-hidden="true" />
-                              <span>{rel.title || "Sem título"}</span>
+                              <span>{rel.title || t("editor.untitled")}</span>
                             </button>
                           </div>
                         ))}
@@ -3240,36 +3240,36 @@ export function App() {
                 })()}
 
                 <footer className="print-footer" aria-hidden="true">
-                  <span className="print-footer-brand">Gerado via Magnetares Notes</span>
+                  <span className="print-footer-brand">{t("linksPanel.printBrand")}</span>
                   <span className="print-footer-meta">
-                    {active.title ? active.title.trim() : "Nota"} • {fullDateLabel(active.updatedAt)}
+                    {active.title ? active.title.trim() : t("linksPanel.printNoteFallback")} • {fullDateLabel(active.updatedAt)}
                   </span>
                 </footer>
               </div>
             </div>
 
             {view !== "deleted" && noteLinksPanelOpen && (
-              <aside className="note-links-side-panel" aria-label="Painel lateral de vínculos e etiquetas">
+              <aside className="note-links-side-panel" aria-label={t("linksPanel.sidePanelAria")}>
                 <div className="note-links-side-head">
                   <div className="note-links-side-title">
                     <Network size={15} aria-hidden="true" />
-                    <strong>Vínculos & Etiquetas</strong>
+                    <strong>{t("linksPanel.sidePanelTitle")}</strong>
                   </div>
                   <div className="note-links-side-head-actions">
                     <button
                       type="button"
                       className="note-connections-map-btn"
                       onClick={() => selectQuery({ kind: "connections" })}
-                      title="Abrir mapa completo de conexões"
+                      title={t("linksPanel.openFullMapTitle")}
                     >
-                      Ver Mapa
+                      {t("linksPanel.viewMapBtn")}
                     </button>
                     <button
                       type="button"
                       className="icon-button mini"
                       onClick={() => setNoteLinksPanelOpen(false)}
-                      title="Fechar painel lateral"
-                      aria-label="Fechar painel lateral"
+                      title={t("linksPanel.closeSidePanel")}
+                      aria-label={t("linksPanel.closeSidePanel")}
                     >
                       <X size={14} aria-hidden="true" />
                     </button>
@@ -3285,7 +3285,7 @@ export function App() {
                     onClick={() => setNoteLinksPanelTab("notes")}
                   >
                     <Link2 size={12} aria-hidden="true" />
-                    <span>Vincular ({Math.max(0, availableLinkNotes.length - 1)})</span>
+                    <span>{t("linksPanel.tabLink", { count: Math.max(0, availableLinkNotes.length - 1) })}</span>
                   </button>
                   <button
                     type="button"
@@ -3295,7 +3295,7 @@ export function App() {
                     onClick={() => setNoteLinksPanelTab("tags")}
                   >
                     <Hash size={12} aria-hidden="true" />
-                    <span>Etiquetas ({navigation.tags.length})</span>
+                    <span>{t("linksPanel.tabTags", { count: navigation.tags.length })}</span>
                   </button>
                   <button
                     type="button"
@@ -3306,10 +3306,11 @@ export function App() {
                   >
                     <Network size={12} aria-hidden="true" />
                     <span>
-                      Ativas (
-                      {activeNoteConnections.length +
-                        (noteConnectionsMetaMap.get(active.id)?.relatedByTag.length ?? 0)}
-                      )
+                      {t("linksPanel.tabActive", {
+                        count:
+                          activeNoteConnections.length +
+                          (noteConnectionsMetaMap.get(active.id)?.relatedByTag.length ?? 0),
+                      })}
                     </span>
                   </button>
                 </div>
@@ -3324,10 +3325,10 @@ export function App() {
                         onChange={(e) => setNoteLinksPanelSearch(e.target.value)}
                         placeholder={
                           noteLinksPanelTab === "notes"
-                            ? "Buscar nota por título ou pasta..."
-                            : "Buscar ou criar nova etiqueta..."
+                            ? t("linksPanel.searchNotesPlaceholder")
+                            : t("linksPanel.searchTagsPlaceholder")
                         }
-                        aria-label="Buscar no catálogo de vínculos"
+                        aria-label={t("linksPanel.searchCatalogAria")}
                       />
                     </div>
                     {noteLinksPanelTab === "notes" && (
@@ -3336,7 +3337,7 @@ export function App() {
                         className="note-links-folder-select"
                         value={noteLinksPanelFolder}
                         options={[
-                          { value: "", label: "Todas as pastas", icon: <Folder size={13} /> },
+                          { value: "", label: t("linksPanel.allFolders"), icon: <Folder size={13} /> },
                           ...navigation.folders.map((f) => ({
                             value: f.name,
                             label: f.name,
@@ -3344,8 +3345,8 @@ export function App() {
                           })),
                         ]}
                         onChange={(val) => setNoteLinksPanelFolder(val)}
-                        ariaLabel="Filtrar notas por pasta"
-                        title="Filtrar notas por pasta"
+                        ariaLabel={t("linksPanel.filterByFolder")}
+                        title={t("linksPanel.filterByFolder")}
                       />
                     )}
                   </div>
@@ -3363,7 +3364,7 @@ export function App() {
                         }
                         if (!needle) return true;
                         return (
-                          (item.title || "Sem título").toLocaleLowerCase().includes(needle) ||
+                          (item.title || t("editor.untitled")).toLocaleLowerCase().includes(needle) ||
                           (item.folder || "").toLocaleLowerCase().includes(needle)
                         );
                       });
@@ -3371,7 +3372,7 @@ export function App() {
                       if (candidates.length === 0) {
                         return (
                           <p className="connections-list-empty">
-                            Nenhuma nota encontrada com esse filtro.
+                            {t("linksPanel.noNotesFilter")}
                           </p>
                         );
                       }
@@ -3381,20 +3382,20 @@ export function App() {
                         return (
                           <div key={item.id} className="note-links-catalog-row">
                             <div className="note-links-catalog-info">
-                              <strong>{item.title || "Sem título"}</strong>
-                              <small>{item.folder || "Notas"}</small>
+                              <strong>{item.title || t("editor.untitled")}</strong>
+                              <small>{item.folder || t("nav.notes")}</small>
                             </div>
                             <div className="note-links-catalog-actions">
                               <button
                                 type="button"
                                 className={`note-links-insert-btn icon-only ${isAlreadyLinked ? "linked" : ""}`}
-                                onClick={() => insertNoteLinkIntoNote(item.id, item.title || "Sem título")}
+                                onClick={() => insertNoteLinkIntoNote(item.id, item.title || t("editor.untitled"))}
                                 title={
                                   isAlreadyLinked
-                                    ? "Inserir vínculo [[Nota]] novamente no texto da nota atual"
-                                    : "Inserir vínculo [[Nota]] no texto da nota atual"
+                                    ? t("linksPanel.insertAgainTitle")
+                                    : t("linksPanel.insertTitle")
                                 }
-                                aria-label={`Vincular ${item.title || "nota"}`}
+                                aria-label={t("linksPanel.linkAria", { title: item.title || t("linksPanel.noteSingular") })}
                               >
                                 <Plus size={14} aria-hidden="true" />
                               </button>
@@ -3402,8 +3403,8 @@ export function App() {
                                 type="button"
                                 className="icon-button mini"
                                 onClick={() => void handleOpenSeparateEditorModal(item.id)}
-                                title="Abrir nota em janela separada"
-                                aria-label={`Abrir ${item.title || "nota"} em janela separada`}
+                                title={t("linksPanel.openSeparateTitle")}
+                                aria-label={t("linksPanel.openSeparateAria", { title: item.title || t("linksPanel.noteSingular") })}
                               >
                                 <PictureInPicture2 size={13} aria-hidden="true" />
                               </button>
@@ -3418,13 +3419,13 @@ export function App() {
                       const needle = noteLinksPanelSearch.trim();
                       const lowerNeedle = needle.toLocaleLowerCase().replace(/^#/, "");
                       const activeTagsSet = new Set(
-                        (active.tags ?? []).map((t) => t.toLocaleLowerCase())
+                        (active.tags ?? []).map((tagName) => tagName.toLocaleLowerCase())
                       );
-                      const filteredTags = navigation.tags.filter((t) =>
-                        !lowerNeedle ? true : t.name.toLocaleLowerCase().includes(lowerNeedle)
+                      const filteredTags = navigation.tags.filter((tagItem) =>
+                        !lowerNeedle ? true : tagItem.name.toLocaleLowerCase().includes(lowerNeedle)
                       );
                       const exactExists = navigation.tags.some(
-                        (t) => t.name.toLocaleLowerCase() === lowerNeedle
+                        (tagItem) => tagItem.name.toLocaleLowerCase() === lowerNeedle
                       );
 
                       return (
@@ -3439,17 +3440,17 @@ export function App() {
                               }}
                             >
                               <Plus size={13} aria-hidden="true" />
-                              <span>Criar e associar etiqueta #{lowerNeedle}</span>
+                              <span>{t("linksPanel.createAndAttachTag", { tag: lowerNeedle })}</span>
                             </button>
                           )}
-                          {filteredTags.map((t) => {
-                            const attached = activeTagsSet.has(t.name.toLocaleLowerCase());
+                          {filteredTags.map((tagItem) => {
+                            const attached = activeTagsSet.has(tagItem.name.toLocaleLowerCase());
                             return (
-                              <div key={t.id} className="note-links-catalog-row">
+                              <div key={tagItem.id} className="note-links-catalog-row">
                                 <div className="note-links-catalog-info">
-                                  <strong>#{t.name}</strong>
+                                  <strong>#{tagItem.name}</strong>
                                   <small>
-                                    {t.noteCount ?? 0} {(t.noteCount ?? 0) === 1 ? "nota" : "notas"}
+                                    {tagItem.noteCount ?? 0} {(tagItem.noteCount ?? 0) === 1 ? t("linksPanel.noteSingular") : t("linksPanel.notePlural")}
                                   </small>
                                 </div>
                                 <button
@@ -3457,21 +3458,21 @@ export function App() {
                                   className={`note-links-insert-btn ${attached ? "linked" : ""}`}
                                   onClick={() => {
                                     if (attached) {
-                                      void removeTagFromActiveNote(t.name);
+                                      void removeTagFromActiveNote(tagItem.name);
                                     } else {
-                                      void addTagToActiveNote(t.name);
+                                      void addTagToActiveNote(tagItem.name);
                                     }
                                   }}
                                 >
                                   {attached ? (
                                     <>
                                       <Check size={12} aria-hidden="true" />
-                                      <span>Associada</span>
+                                      <span>{t("linksPanel.attachedLabel")}</span>
                                     </>
                                   ) : (
                                     <>
                                       <Plus size={12} aria-hidden="true" />
-                                      <span>Associar</span>
+                                      <span>{t("linksPanel.attachLabel")}</span>
                                     </>
                                   )}
                                 </button>
@@ -3480,7 +3481,7 @@ export function App() {
                           })}
                           {filteredTags.length === 0 && !lowerNeedle && (
                             <p className="connections-list-empty">
-                              Digite acima para criar sua primeira etiqueta.
+                              {t("linksPanel.createFirstTagHint")}
                             </p>
                           )}
                         </>
@@ -3494,7 +3495,7 @@ export function App() {
                       return (
                         <div className="connections-inspector-lists" style={{ borderTop: 0, paddingTop: 0 }}>
                           <div className="connections-list-block">
-                            <h4>Vínculos diretos ({activeNoteConnections.length})</h4>
+                            <h4>{t("linksPanel.directLinksHeader", { count: activeNoteConnections.length })}</h4>
                             {activeNoteConnections.length > 0 ? (
                               activeNoteConnections.map((conn) => (
                                 <div
@@ -3505,18 +3506,18 @@ export function App() {
                                     type="button"
                                     className="connections-neighbor-btn"
                                     onClick={() => void handleOpenSeparateEditorModal(conn.noteId)}
-                                    title="Clique para abrir no editor de janela separada"
+                                    title={t("linksPanel.openSeparateClickTitle")}
                                   >
                                     <span className="dir-arrow" aria-hidden="true">
                                       {conn.direction === "outgoing" ? "→" : "←"}
                                     </span>
-                                    <span>{conn.title || "Sem título"}</span>
+                                    <span>{conn.title || t("editor.untitled")}</span>
                                   </button>
                                   <button
                                     type="button"
                                     className="icon-button mini"
                                     onClick={() => void handleNavigateToReference("note", conn.noteId)}
-                                    title="Ir para esta nota no painel principal"
+                                    title={t("linksPanel.goToMainPanelTitle")}
                                   >
                                     <ExternalLink size={12} aria-hidden="true" />
                                   </button>
@@ -3524,14 +3525,14 @@ export function App() {
                               ))
                             ) : (
                               <p className="connections-list-empty">
-                                Nenhum vínculo direto ainda. Use a aba "Vincular" ou digite{" "}
-                                <code>[[</code> no texto.
+                                {t("linksPanel.noDirectLinksPrefix")}{" "}
+                                <code>[[</code> {t("linksPanel.noDirectLinksSuffix")}
                               </p>
                             )}
                           </div>
 
                           <div className="connections-list-block">
-                            <h4>Notas conectadas por etiquetas ({relatedByTag.length})</h4>
+                            <h4>{t("linksPanel.connectedByTagsHeader", { count: relatedByTag.length })}</h4>
                             {relatedByTag.length > 0 ? (
                               relatedByTag.map((rel) => (
                                 <div key={rel.id} className="connections-neighbor-row">
@@ -3539,16 +3540,16 @@ export function App() {
                                     type="button"
                                     className="connections-neighbor-btn"
                                     onClick={() => void handleOpenSeparateEditorModal(rel.id)}
-                                    title={`Compartilha #${rel.sharedTag} · Clique para abrir em janela separada`}
+                                    title={t("linksPanel.sharesTagTitle", { tag: rel.sharedTag })}
                                   >
                                     <Hash size={12} aria-hidden="true" />
-                                    <span>{rel.title || "Sem título"}</span>
+                                    <span>{rel.title || t("editor.untitled")}</span>
                                   </button>
                                   <button
                                     type="button"
                                     className="icon-button mini"
                                     onClick={() => void handleNavigateToReference("note", rel.id)}
-                                    title="Ir para esta nota no painel principal"
+                                    title={t("linksPanel.goToMainPanelTitle")}
                                   >
                                     <ExternalLink size={12} aria-hidden="true" />
                                   </button>
@@ -3556,7 +3557,7 @@ export function App() {
                               ))
                             ) : (
                               <p className="connections-list-empty">
-                                Nenhuma outra nota compartilha as etiquetas atuais.
+                                {t("linksPanel.noTagRelated")}
                               </p>
                             )}
                           </div>

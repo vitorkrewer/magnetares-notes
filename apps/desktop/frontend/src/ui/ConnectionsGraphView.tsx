@@ -720,7 +720,7 @@ export function ConnectionsGraphView({
         {explorerOpen && (
           <aside
             className="connections-explorer-sidebar"
-            aria-label="Catálogo lateral de notas e etiquetas"
+            aria-label={t("modules.connections.catalogAria")}
             onMouseDown={(e) => e.stopPropagation()}
             onWheel={(e) => e.stopPropagation()}
           >
@@ -733,7 +733,7 @@ export function ConnectionsGraphView({
                 onClick={() => setExplorerTab("notes")}
               >
                 <FileText size={13} aria-hidden="true" />
-                <span>Notas ({payload.notes.length})</span>
+                <span>{t("modules.connections.tabNotes", { count: payload.notes.length })}</span>
               </button>
               <button
                 type="button"
@@ -743,7 +743,7 @@ export function ConnectionsGraphView({
                 onClick={() => setExplorerTab("tags")}
               >
                 <Hash size={13} aria-hidden="true" />
-                <span>Etiquetas ({payload.tags.length})</span>
+                <span>{t("modules.connections.tabTags", { count: payload.tags.length })}</span>
               </button>
             </div>
 
@@ -755,10 +755,10 @@ export function ConnectionsGraphView({
                 onChange={(e) => setExplorerSearch(e.target.value)}
                 placeholder={
                   explorerTab === "notes"
-                    ? "Filtrar notas por título ou pasta..."
-                    : "Filtrar etiquetas..."
+                    ? t("modules.connections.filterNotesPlaceholder")
+                    : t("modules.connections.filterTagsPlaceholder")
                 }
-                aria-label="Filtrar itens no painel lateral"
+                aria-label={t("modules.connections.filterSideAria")}
               />
             </div>
 
@@ -769,15 +769,15 @@ export function ConnectionsGraphView({
                   const filteredNotes = (payload.notes || []).filter((n) => {
                     if (!needle) return true;
                     return (
-                      (n.title || "Sem título").toLocaleLowerCase().includes(needle) ||
+                      (n.title || t("editor.untitled")).toLocaleLowerCase().includes(needle) ||
                       (n.folder || "").toLocaleLowerCase().includes(needle) ||
-                      (n.tags || []).some((t) => t.toLocaleLowerCase().includes(needle))
+                      (n.tags || []).some((tagName) => tagName.toLocaleLowerCase().includes(needle))
                     );
                   });
 
                   if (filteredNotes.length === 0) {
                     return (
-                      <p className="connections-list-empty">Nenhuma nota encontrada.</p>
+                      <p className="connections-list-empty">{t("modules.connections.noNotesFound")}</p>
                     );
                   }
 
@@ -802,7 +802,7 @@ export function ConnectionsGraphView({
                             centerOnNode(nId);
                           }}
                           onDoubleClick={() => onOpenNoteSeparateWindow(n.id)}
-                          title="Clique para focar no grafo · Duplo clique para abrir editor separado"
+                          title={t("modules.connections.focusGraphTooltip")}
                         >
                           <span
                             className="connections-explorer-icon"
@@ -817,16 +817,16 @@ export function ConnectionsGraphView({
                             )}
                           </span>
                           <span className="connections-explorer-text">
-                            <strong>{n.title || "Sem título"}</strong>
+                            <strong>{n.title || t("editor.untitled")}</strong>
                             <small>
-                              {n.folder || "Notas"}
-                              {n.tags && n.tags.length > 0 ? ` · ${n.tags.length} etiq.` : ""}
+                              {n.folder || t("nav.notes")}
+                              {n.tags && n.tags.length > 0 ? ` · ${n.tags.length} ${t("modules.connections.tagsAbbrev")}` : ""}
                             </small>
                           </span>
                           {degree > 0 && (
                             <span
                               className="connections-explorer-badge"
-                              title={`${degree} ${degree === 1 ? "conexão" : "conexões"}`}
+                              title={`${degree} ${degree === 1 ? t("modules.connections.connSingular") : t("modules.connections.connPlural")}`}
                             >
                               {degree}
                             </span>
@@ -836,8 +836,8 @@ export function ConnectionsGraphView({
                           type="button"
                           className="icon-button mini"
                           onClick={() => onOpenNoteSeparateWindow(n.id)}
-                          title="Abrir editor em janela separada"
-                          aria-label={`Abrir ${n.title || "nota"} em janela separada`}
+                          title={t("modules.connections.openSeparateTitle")}
+                          aria-label={t("modules.connections.openNoteSeparateAria", { title: n.title || t("modules.connections.typeNote") })}
                         >
                           <PictureInPicture2 size={13} aria-hidden="true" />
                         </button>
@@ -848,22 +848,22 @@ export function ConnectionsGraphView({
               ) : (
                 (() => {
                   const needle = explorerSearch.trim().toLocaleLowerCase();
-                  const filteredTags = (payload.tags || []).filter((t) =>
-                    !needle ? true : t.name.toLocaleLowerCase().includes(needle)
+                  const filteredTags = (payload.tags || []).filter((tagItem) =>
+                    !needle ? true : tagItem.name.toLocaleLowerCase().includes(needle)
                   );
 
                   if (filteredTags.length === 0) {
                     return (
-                      <p className="connections-list-empty">Nenhuma etiqueta encontrada.</p>
+                      <p className="connections-list-empty">{t("modules.connections.noTagsFound")}</p>
                     );
                   }
 
-                  return filteredTags.map((t) => {
-                    const tId = tagNodeId(t.name);
+                  return filteredTags.map((tagItem) => {
+                    const tId = tagNodeId(tagItem.name);
                     const isSelected = selectedNodeId === tId;
                     return (
                       <div
-                        key={t.name}
+                        key={tagItem.name}
                         className={`connections-explorer-row ${isSelected ? "selected" : ""}`}
                       >
                         <button
@@ -882,12 +882,12 @@ export function ConnectionsGraphView({
                             <Hash size={12} aria-hidden="true" />
                           </span>
                           <span className="connections-explorer-text">
-                            <strong>#{t.name}</strong>
+                            <strong>#{tagItem.name}</strong>
                             <small>
-                              {t.noteCount} {t.noteCount === 1 ? "nota associada" : "notas associadas"}
+                              {tagItem.noteCount} {tagItem.noteCount === 1 ? t("modules.connections.associatedSingular") : t("modules.connections.associatedPlural")}
                             </small>
                           </span>
-                          <span className="connections-explorer-badge">{t.noteCount}</span>
+                          <span className="connections-explorer-badge">{tagItem.noteCount}</span>
                         </button>
                       </div>
                     );
@@ -1130,10 +1130,9 @@ export function ConnectionsGraphView({
           {visibleNodes.length === 0 && (
             <div className="connections-empty-state">
               <Network size={36} aria-hidden="true" />
-              <h3>Nenhuma conexão visível com os filtros atuais</h3>
+              <h3>{t("modules.connections.emptyTitle")}</h3>
               <p>
-                Crie vínculos digitando <code>[[</code> dentro de qualquer nota ou associe etiquetas para
-                construir sua constelação de conhecimento.
+                {t("modules.connections.emptyDescPrefix")} <code>[[</code> {t("modules.connections.emptyDescSuffix")}
               </p>
               <div className="connections-empty-actions">
                 <button
@@ -1147,7 +1146,7 @@ export function ConnectionsGraphView({
                     setFocusDepth("all");
                   }}
                 >
-                  Restaurar filtros globais
+                  {t("modules.connections.resetFilters")}
                 </button>
               </div>
             </div>
@@ -1157,18 +1156,18 @@ export function ConnectionsGraphView({
           <div className="connections-legend" aria-hidden="true">
             <span className="connections-legend-item">
               <span className="connections-dot note" />
-              Nota
+              {t("modules.connections.legendNote")}
             </span>
             <span className="connections-legend-item">
               <span className="connections-dot code" />
-              Código
+              {t("modules.connections.legendCode")}
             </span>
             <span className="connections-legend-item">
               <span className="connections-dot tag" />
-              Etiqueta
+              {t("modules.connections.legendTag")}
             </span>
             <span className="connections-legend-hint">
-              Clique: inspecionar · Duplo clique: abrir editor
+              {t("modules.connections.legendHint")}
             </span>
           </div>
 
@@ -1176,7 +1175,7 @@ export function ConnectionsGraphView({
           {selectedNode && selectedDetails && (
             <aside
               className="connections-inspector"
-              aria-label="Detalhes do nó selecionado"
+              aria-label={t("modules.connections.inspectorAria")}
               onMouseDown={(e) => e.stopPropagation()}
               onWheel={(e) => e.stopPropagation()}
             >
@@ -1188,18 +1187,18 @@ export function ConnectionsGraphView({
                   />
                   <span>
                     {selectedNode.kind === "tag"
-                      ? "Etiqueta"
+                      ? t("modules.connections.typeTag")
                       : selectedNode.noteType === "code"
-                        ? "Nota de Código"
-                        : "Nota"}
+                        ? t("modules.connections.typeCodeNote")
+                        : t("modules.connections.typeNote")}
                   </span>
                 </div>
                 <button
                   type="button"
                   className="icon-button"
                   onClick={() => setSelectedNodeId(null)}
-                  aria-label="Fechar painel do nó"
-                  title="Fechar"
+                  aria-label={t("modules.connections.closeInspectorAria")}
+                  title={t("common.close")}
                 >
                   <X size={15} aria-hidden="true" />
                 </button>
@@ -1232,8 +1231,8 @@ export function ConnectionsGraphView({
                       <PictureInPicture2 size={15} aria-hidden="true" />
                       <span>
                         {detachedFocusNoteIds.has(selectedNode.entityId)
-                          ? "Já aberta em janela separada"
-                          : "Abrir editor em janela separada"}
+                          ? t("modules.connections.alreadyOpenSeparate")
+                          : t("modules.connections.openSeparateTitle")}
                       </span>
                     </button>
                     <button
@@ -1242,7 +1241,7 @@ export function ConnectionsGraphView({
                       onClick={() => onNavigateToNote(selectedNode.entityId)}
                     >
                       <ExternalLink size={14} aria-hidden="true" />
-                      <span>Ir para a nota no painel</span>
+                      <span>{t("modules.connections.openInMainPanel")}</span>
                     </button>
                   </>
                 )}
@@ -1252,10 +1251,10 @@ export function ConnectionsGraphView({
                     type="button"
                     className="connections-secondary-btn"
                     onClick={() => handleExpandNeighbors(selectedNode.id)}
-                    title="Expandir conexões diretas deste nó"
+                    title={t("modules.connections.expandTooltip")}
                   >
                     <Expand size={14} aria-hidden="true" />
-                    <span>Expandir</span>
+                    <span>{t("modules.connections.expandLabel")}</span>
                   </button>
                   {focusDepth !== "all" ? (
                     <button
@@ -1265,10 +1264,10 @@ export function ConnectionsGraphView({
                         setFocusDepth("all");
                         setExpandedNodeIds(new Set());
                       }}
-                      title="Voltar para o grafo completo"
+                      title={t("modules.connections.backToGlobalTooltip")}
                     >
                       <Minimize2 size={14} aria-hidden="true" />
-                      <span>Visão Global</span>
+                      <span>{t("modules.connections.globalView")}</span>
                     </button>
                   ) : (
                     <button
@@ -1279,10 +1278,10 @@ export function ConnectionsGraphView({
                         setExpandedNodeIds(new Set([selectedNode.id]));
                         centerOnNode(selectedNode.id);
                       }}
-                      title="Isolar apenas este ramo e ir expandindo"
+                      title={t("modules.connections.focusBranchTooltip")}
                     >
                       <Sparkles size={14} aria-hidden="true" />
-                      <span>Focar ramo</span>
+                      <span>{t("modules.connections.focusBranchLabel")}</span>
                     </button>
                   )}
                 </div>
@@ -1293,7 +1292,7 @@ export function ConnectionsGraphView({
                 {selectedNode.kind === "note" ? (
                   <>
                     <div className="connections-list-block">
-                      <h4>Links nesta nota ({selectedDetails.outgoingNotes.length})</h4>
+                      <h4>{t("modules.connections.outgoingHeader", { count: selectedDetails.outgoingNotes.length })}</h4>
                       {selectedDetails.outgoingNotes.length > 0 ? (
                         selectedDetails.outgoingNotes.map((target) => (
                           <div key={target.id} className="connections-neighbor-row">
@@ -1316,8 +1315,8 @@ export function ConnectionsGraphView({
                               type="button"
                               className="icon-button mini"
                               onClick={() => onOpenNoteSeparateWindow(target.entityId)}
-                              title="Abrir nota na janela separada"
-                              aria-label={`Abrir ${target.label} em janela separada`}
+                              title={t("modules.connections.openSeparateTitle")}
+                              aria-label={t("modules.connections.openNoteSeparateAria", { title: target.label })}
                             >
                               <PictureInPicture2 size={12} aria-hidden="true" />
                             </button>
@@ -1325,13 +1324,13 @@ export function ConnectionsGraphView({
                         ))
                       ) : (
                         <p className="connections-list-empty">
-                          Nenhum vínculo criado ainda nesta nota (digite <code>[[</code> no texto).
+                          {t("modules.connections.noOutgoingPrefix")} <code>[[</code> {t("modules.connections.noOutgoingSuffix")}
                         </p>
                       )}
                     </div>
 
                     <div className="connections-list-block">
-                      <h4>Mencionada por ({selectedDetails.incomingNotes.length})</h4>
+                      <h4>{t("modules.connections.incomingHeader", { count: selectedDetails.incomingNotes.length })}</h4>
                       {selectedDetails.incomingNotes.length > 0 ? (
                         selectedDetails.incomingNotes.map((src) => (
                           <div key={src.id} className="connections-neighbor-row">
@@ -1350,45 +1349,45 @@ export function ConnectionsGraphView({
                               type="button"
                               className="icon-button mini"
                               onClick={() => onOpenNoteSeparateWindow(src.entityId)}
-                              title="Abrir nota na janela separada"
-                              aria-label={`Abrir ${src.label} em janela separada`}
+                              title={t("modules.connections.openSeparateTitle")}
+                              aria-label={t("modules.connections.openNoteSeparateAria", { title: src.label })}
                             >
                               <PictureInPicture2 size={12} aria-hidden="true" />
                             </button>
                           </div>
                         ))
                       ) : (
-                        <p className="connections-list-empty">Nenhuma outra nota aponta para esta.</p>
+                        <p className="connections-list-empty">{t("modules.connections.noIncoming")}</p>
                       )}
                     </div>
 
                     <div className="connections-list-block">
-                      <h4>Etiquetas vinculadas ({selectedDetails.linkedTags.length})</h4>
+                      <h4>{t("modules.connections.linkedTagsHeader", { count: selectedDetails.linkedTags.length })}</h4>
                       {selectedDetails.linkedTags.length > 0 ? (
                         <div className="connections-tag-chips">
-                          {selectedDetails.linkedTags.map((t) => (
+                          {selectedDetails.linkedTags.map((tagItem) => (
                             <button
-                              key={t.id}
+                              key={tagItem.id}
                               type="button"
                               className="connections-tag-chip"
                               onClick={() => {
                                 if (!showTags) setShowTags(true);
-                                setSelectedNodeId(t.id);
-                                centerOnNode(t.id);
+                                setSelectedNodeId(tagItem.id);
+                                centerOnNode(tagItem.id);
                               }}
                             >
-                              {t.label}
+                              {tagItem.label}
                             </button>
                           ))}
                         </div>
                       ) : (
-                        <p className="connections-list-empty">Sem etiquetas associadas.</p>
+                        <p className="connections-list-empty">{t("modules.connections.noLinkedTags")}</p>
                       )}
                     </div>
                   </>
                 ) : (
                   <div className="connections-list-block">
-                    <h4>Notas com esta etiqueta ({selectedDetails.tagConnectedNotes.length})</h4>
+                    <h4>{t("modules.connections.notesWithTagHeader", { count: selectedDetails.tagConnectedNotes.length })}</h4>
                     {selectedDetails.tagConnectedNotes.map((n) => (
                       <div key={n.id} className="connections-neighbor-row">
                         <button
@@ -1406,8 +1405,8 @@ export function ConnectionsGraphView({
                           type="button"
                           className="icon-button mini"
                           onClick={() => onOpenNoteSeparateWindow(n.entityId)}
-                          title="Abrir nota na janela separada"
-                          aria-label={`Abrir ${n.label} em janela separada`}
+                          title={t("modules.connections.openSeparateTitle")}
+                          aria-label={t("modules.connections.openNoteSeparateAria", { title: n.label })}
                         >
                           <PictureInPicture2 size={12} aria-hidden="true" />
                         </button>

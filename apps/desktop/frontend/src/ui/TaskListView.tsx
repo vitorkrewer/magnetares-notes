@@ -91,7 +91,12 @@ export function serializeTaskNotes(notes: TaskNoteRecord[]): string {
   return JSON.stringify(notes);
 }
 
-function formatDueDate(dueDateStr?: string | null): { text: string; isOverdue: boolean; isToday: boolean } {
+function formatDueDate(
+  dueDateStr: string | null | undefined,
+  locale: string,
+  todayLabel: string,
+  tomorrowLabel: string
+): { text: string; isOverdue: boolean; isToday: boolean } {
   if (!dueDateStr) return { text: "", isOverdue: false, isToday: false };
 
   const [year, month, day] = dueDateStr.split("-").map(Number);
@@ -104,19 +109,19 @@ function formatDueDate(dueDateStr?: string | null): { text: string; isOverdue: b
 
   if (diffDays < 0) {
     return {
-      text: target.toLocaleDateString("pt-BR", { day: "2-digit", month: "short" }),
+      text: target.toLocaleDateString(locale, { day: "2-digit", month: "short" }),
       isOverdue: true,
       isToday: false,
     };
   }
   if (diffDays === 0) {
-    return { text: "Hoje", isOverdue: false, isToday: true };
+    return { text: todayLabel, isOverdue: false, isToday: true };
   }
   if (diffDays === 1) {
-    return { text: "Amanhã", isOverdue: false, isToday: false };
+    return { text: tomorrowLabel, isOverdue: false, isToday: false };
   }
   return {
-    text: target.toLocaleDateString("pt-BR", { day: "2-digit", month: "short" }),
+    text: target.toLocaleDateString(locale, { day: "2-digit", month: "short" }),
     isOverdue: false,
     isToday: false,
   };
@@ -139,7 +144,13 @@ export function TaskListView({
   const [isLoading, setIsLoading] = useState(true);
   const [selectedTask, setSelectedTask] = useState<TaskRecord | null>(null);
   const [filter, setFilter] = useState<"all" | "active" | "completed">("all");
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
+  const getPriorityLabel = (val: number) => {
+    if (val === 1) return t("modules.tasks.priorityHigh");
+    if (val === 2) return t("modules.tasks.priorityMedium");
+    if (val === 3) return t("modules.tasks.priorityLow");
+    return t("modules.tasks.priorityNone");
+  };
   const [searchQuery, setSearchQuery] = useState("");
 
   // Quick-Add bar state
@@ -341,9 +352,9 @@ export function TaskListView({
     const taskTitle = taskObj?.title ? ` "${taskObj.title}"` : "";
 
     setConfirmDialog({
-      title: "Excluir tarefa",
-      message: `Tem certeza que deseja excluir permanentemente a tarefa${taskTitle}? Esta ação não pode ser desfeita.`,
-      confirmLabel: "Excluir tarefa",
+      title: t("modules.tasks.deleteTaskTitle"),
+      message: t("modules.tasks.deleteTaskMsg"),
+      confirmLabel: t("modules.tasks.deleteTaskTitle"),
       danger: true,
       onConfirm: async () => {
         try {
@@ -432,9 +443,9 @@ export function TaskListView({
   const handleDeleteNote = (noteId: string) => {
     if (!selectedTask) return;
     setConfirmDialog({
-      title: "Excluir nota",
-      message: "Tem certeza que deseja excluir esta anotação da tarefa?",
-      confirmLabel: "Excluir nota",
+      title: t("modules.tasks.deleteNoteTitle"),
+      message: t("modules.tasks.deleteNoteMsg"),
+      confirmLabel: t("modules.tasks.deleteNoteTitle"),
       danger: true,
       onConfirm: async () => {
         const nextNotes = taskNotes.filter((n) => n.id !== noteId);
@@ -655,8 +666,8 @@ export function TaskListView({
                       type="button"
                       className="icon-button"
                       onClick={() => onUnarchiveList(list)}
-                      title="Desarquivar lista"
-                      aria-label="Desarquivar lista"
+                      title={t("modules.tasks.unarchiveList")}
+                      aria-label={t("modules.tasks.unarchiveList")}
                     >
                       <ArchiveRestore size={16} />
                     </button>
@@ -667,8 +678,8 @@ export function TaskListView({
                       type="button"
                       className="icon-button"
                       onClick={() => onArchiveList(list)}
-                      title="Arquivar lista"
-                      aria-label="Arquivar lista"
+                      title={t("modules.tasks.archiveList")}
+                      aria-label={t("modules.tasks.archiveList")}
                     >
                       <Archive size={16} />
                     </button>
@@ -678,8 +689,8 @@ export function TaskListView({
                   type="button"
                   className="icon-button"
                   onClick={() => onDeleteList(list)}
-                  title="Excluir lista"
-                  aria-label="Excluir lista"
+                  title={t("modules.tasks.deleteList")}
+                  aria-label={t("modules.tasks.deleteList")}
                 >
                   <Trash2 size={16} />
                 </button>
@@ -693,7 +704,7 @@ export function TaskListView({
           <div className="task-archived-banner">
             <div className="task-archived-banner-text">
               <Archive size={16} />
-              <span>Esta lista está arquivada. Suas tarefas estão preservadas apenas para consulta.</span>
+              <span>{t("modules.tasks.archivedBanner")}</span>
             </div>
             {onUnarchiveList && (
               <button
@@ -702,7 +713,7 @@ export function TaskListView({
                 onClick={() => onUnarchiveList(list)}
               >
                 <ArchiveRestore size={14} />
-                <span>Desarquivar Lista</span>
+                <span>{t("modules.tasks.unarchiveBtn")}</span>
               </button>
             )}
           </div>
@@ -712,7 +723,7 @@ export function TaskListView({
         {Boolean(list.archivedAt) ? (
           <div className="task-archived-notice">
             <Archive size={14} />
-            <span>Lista arquivada (modo consulta). Desarquive a lista para adicionar novas tarefas.</span>
+            <span>{t("modules.tasks.archivedNotice")}</span>
           </div>
         ) : (
           <form className="task-quick-add-bar" onSubmit={handleQuickAdd}>
@@ -723,7 +734,7 @@ export function TaskListView({
                 type="text"
                 value={quickTitle}
                 onChange={(e) => setQuickTitle(e.target.value)}
-                placeholder="Adicionar uma tarefa... (pressione Enter para salvar)"
+                placeholder={t("modules.tasks.quickAddPlaceholder")}
                 maxLength={250}
                 disabled={isSubmitting}
               />
@@ -731,7 +742,7 @@ export function TaskListView({
 
             <div className="quick-add-controls">
               {/* Prioridade Rápida */}
-              <div className="quick-priority-picker" title="Definir prioridade">
+              <div className="quick-priority-picker" title={t("modules.tasks.setPriorityTitle")}>
                 {[1, 2, 3, 0].map((pVal) => {
                   const conf = PRIORITY_CONFIG[pVal as 0 | 1 | 2 | 3];
                   const isSelected = quickPriority === pVal;
@@ -747,7 +758,7 @@ export function TaskListView({
                         color: conf.color,
                         backgroundColor: isSelected ? conf.bg : "transparent",
                       }}
-                      title={`Prioridade ${conf.label}`}
+                      title={t("modules.tasks.priorityTooltip", { label: getPriorityLabel(pVal) })}
                     >
                       <PriorityIcon size={13} />
                     </button>
@@ -756,7 +767,7 @@ export function TaskListView({
               </div>
 
               {/* Prazo Rápido */}
-              <label className="quick-date-picker" title="Data de vencimento">
+              <label className="quick-date-picker" title={t("modules.tasks.dueDateTitle")}>
                 <Calendar size={14} className="quick-date-icon" />
                 <input
                   type="date"
@@ -770,9 +781,9 @@ export function TaskListView({
                 type="submit"
                 className="quick-add-submit-btn"
                 disabled={!quickTitle.trim() || isSubmitting}
-                title="Adicionar tarefa"
+                title={t("modules.tasks.addTaskTitle")}
               >
-                Adicionar
+                {t("modules.tasks.addButton")}
               </button>
             </div>
           </form>
@@ -786,7 +797,7 @@ export function TaskListView({
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Filtrar tarefas nesta lista..."
+              placeholder={t("modules.tasks.searchPlaceholder")}
             />
             {searchQuery && (
               <button type="button" className="task-search-clear" onClick={() => setSearchQuery("")}>
@@ -801,18 +812,18 @@ export function TaskListView({
           {isLoading ? (
             <div className="tasks-empty-state">
               <Clock size={32} className="tasks-spin" />
-              <p>Carregando tarefas...</p>
+              <p>{t("modules.tasks.loading")}</p>
             </div>
           ) : filteredTasks.length === 0 ? (
             <div className="tasks-empty-state">
               <CheckCircle2 size={44} style={{ color: listColorHex, opacity: 0.8 }} />
-              <h3>Tudo em dia!</h3>
+              <h3>{t("modules.tasks.allCaughtUp")}</h3>
               <p>
                 {filter === "completed"
-                  ? "Nenhuma tarefa concluída nesta lista."
+                  ? t("modules.tasks.emptyCompleted")
                   : filter === "active"
-                  ? "Nenhuma tarefa pendente. Aproveite o momento ou adicione novas tarefas acima!"
-                  : "Nenhuma tarefa cadastrada nesta lista."}
+                  ? t("modules.tasks.emptyActive")
+                  : t("modules.tasks.emptyAll")}
               </p>
               {filter === "completed" && activeCount > 0 && (
                 <button
@@ -829,7 +840,7 @@ export function TaskListView({
                     textDecoration: "underline",
                   }}
                 >
-                  Ver tarefas em aberto ({activeCount})
+                  {t("modules.tasks.viewOpenTasks", { count: activeCount })}
                 </button>
               )}
             </div>
@@ -838,7 +849,7 @@ export function TaskListView({
               {filteredTasks.map((task) => {
                 const isSelected = selectedTask?.id === task.id;
                 const priorityConf = PRIORITY_CONFIG[task.priority as 0 | 1 | 2 | 3] || PRIORITY_CONFIG[0];
-                const dueInfo = formatDueDate(task.dueDate);
+                const dueInfo = formatDueDate(task.dueDate, locale, t("modules.tasks.dueToday"), t("modules.tasks.dueTomorrow"));
                 const notesList = parseTaskNotes(task.notes);
 
                 return (
@@ -857,8 +868,8 @@ export function TaskListView({
                       type="button"
                       className="task-checkbox-btn"
                       onClick={(e) => handleToggleCompleted(task, e)}
-                      title={task.completed ? "Marcar como não concluída" : "Concluir tarefa"}
-                      aria-label={task.completed ? "Concluída" : "Pendente"}
+                      title={task.completed ? t("modules.tasks.markIncomplete") : t("modules.tasks.completeTask")}
+                      aria-label={task.completed ? t("modules.tasks.statusDone") : t("modules.tasks.statusPending")}
                     >
                       {task.completed ? (
                         <CheckCircle2 size={19} className="task-check-icon-done" />
@@ -896,10 +907,10 @@ export function TaskListView({
                         {notesList.length > 0 && (
                           <span
                             className="task-meta-tag task-notes-tag"
-                            title={`${notesList.length} ${notesList.length === 1 ? "anotação" : "anotações"}`}
+                            title={`${notesList.length} ${notesList.length === 1 ? t("modules.tasks.noteSingular") : t("modules.tasks.notePlural")}`}
                           >
                             <FileText size={11} />
-                            {notesList.length === 1 ? "1 nota" : `${notesList.length} notas`}
+                            {notesList.length === 1 ? t("modules.tasks.oneNoteShort") : t("modules.tasks.manyNotesShort", { count: notesList.length })}
                           </span>
                         )}
 
@@ -916,7 +927,7 @@ export function TaskListView({
                               }}
                             >
                               <PriorityIcon size={11} />
-                              {priorityConf.label}
+                              {getPriorityLabel(task.priority)}
                             </span>
                           );
                         })()}
@@ -929,7 +940,7 @@ export function TaskListView({
                         type="button"
                         className="task-action-btn delete"
                         onClick={(e) => handleDeleteTask(task.id, e)}
-                        title="Excluir tarefa"
+                        title={t("modules.tasks.deleteTaskTitle")}
                       >
                         <Trash2 size={14} />
                       </button>
@@ -944,7 +955,7 @@ export function TaskListView({
 
       {/* Painel Lateral de Detalhes da Tarefa (Inspector Drawer) */}
       {selectedTask && (
-        <aside className="task-inspector-pane" aria-label="Detalhes da tarefa">
+        <aside className="task-inspector-pane" aria-label={t("modules.tasks.inspectorAria")}>
           <header className="inspector-header">
             <div className="inspector-header-title">
               <button
@@ -955,12 +966,12 @@ export function TaskListView({
                 {selectedTask.completed ? (
                   <>
                     <CheckCircle2 size={16} className="text-emerald-500" />
-                    <span>Concluída</span>
+                    <span>{t("modules.tasks.statusDone")}</span>
                   </>
                 ) : (
                   <>
                     <Circle size={16} />
-                    <span>Marcar concluída</span>
+                    <span>{t("modules.tasks.markDoneBtn")}</span>
                   </>
                 )}
               </button>
@@ -969,8 +980,8 @@ export function TaskListView({
               type="button"
               className="icon-button"
               onClick={() => setSelectedTask(null)}
-              title="Fechar painel de detalhes"
-              aria-label="Fechar"
+              title={t("modules.tasks.closeInspector")}
+              aria-label={t("common.close")}
             >
               <X size={16} />
             </button>
@@ -1000,19 +1011,19 @@ export function TaskListView({
                   }}
                   autoFocus
                   maxLength={250}
-                  placeholder="Nome da tarefa"
+                  placeholder={t("modules.tasks.taskNamePlaceholder")}
                 />
               ) : (
                 <div
                   className="inspector-title-display"
                   onClick={() => setIsEditingTitle(true)}
-                  title="Clique para renomear esta tarefa"
+                  title={t("modules.tasks.clickToRename")}
                 >
-                  <h3 className="inspector-task-heading">{selectedTask.title || "Sem título"}</h3>
+                  <h3 className="inspector-task-heading">{selectedTask.title || t("editor.untitled")}</h3>
                   <button
                     type="button"
                     className="inspector-title-edit-btn"
-                    aria-label="Editar título"
+                    aria-label={t("modules.tasks.editTitleAria")}
                     onClick={(e) => {
                       e.stopPropagation();
                       setIsEditingTitle(true);
@@ -1029,7 +1040,7 @@ export function TaskListView({
               {/* Mover para Lista */}
               <div className="inspector-property-row">
                 <span className="inspector-prop-label">
-                  <ListTodo size={14} /> Lista
+                  <ListTodo size={14} /> {t("modules.tasks.listLabel")}
                 </span>
                 <CustomSelect
                   value={editListId}
@@ -1039,7 +1050,7 @@ export function TaskListView({
                     void saveTaskDetails({ listId: nextListId });
                   }}
                   className="inspector-select"
-                  ariaLabel="Lista da tarefa"
+                  ariaLabel={t("modules.tasks.taskListAria")}
                 />
               </div>
 
@@ -1051,15 +1062,15 @@ export function TaskListView({
                     const CurrentIcon = currentConf.icon;
                     return <CurrentIcon size={14} style={{ color: currentConf.color }} />;
                   })()}
-                  <span>Prioridade</span>
+                  <span>{t("modules.tasks.priorityLabel")}</span>
                 </span>
                 <CustomSelect
                   value={String(editPriority)}
                   options={[
-                    { value: "0", label: "— Nenhuma" },
-                    { value: "1", label: "🔥 Alta (Vermelho)" },
-                    { value: "2", label: "⚠️ Média (Laranja)" },
-                    { value: "3", label: "⬇️ Baixa (Azul)" },
+                    { value: "0", label: t("modules.tasks.optNone") },
+                    { value: "1", label: t("modules.tasks.optHigh") },
+                    { value: "2", label: t("modules.tasks.optMedium") },
+                    { value: "3", label: t("modules.tasks.optLow") },
                   ]}
                   onChange={(val) => {
                     const pVal = Number(val);
@@ -1067,14 +1078,14 @@ export function TaskListView({
                     void saveTaskDetails({ priority: pVal });
                   }}
                   className="inspector-select"
-                  ariaLabel="Prioridade da tarefa"
+                  ariaLabel={t("modules.tasks.taskPriorityAria")}
                 />
               </div>
 
               {/* Data de Vencimento */}
               <div className="inspector-property-row">
                 <span className="inspector-prop-label">
-                  <Calendar size={14} /> Vencimento
+                  <Calendar size={14} /> {t("modules.tasks.dueLabel")}
                 </span>
                 <input
                   type="date"
@@ -1092,7 +1103,7 @@ export function TaskListView({
             {/* Seção de Subtarefas (Checklist anexo) */}
             <div className="inspector-section">
               <div className="inspector-section-header">
-                <h4>Subtarefas</h4>
+                <h4>{t("modules.tasks.subtasksTitle")}</h4>
                 {selectedTask.subtasks && selectedTask.subtasks.length > 0 && (
                   <span className="subtasks-counter">
                     {selectedTask.subtasks.filter((s) => s.completed).length}/{selectedTask.subtasks.length}
@@ -1123,7 +1134,7 @@ export function TaskListView({
                       type="button"
                       className="subtask-checkbox"
                       onClick={() => handleToggleSubtask(sub)}
-                      title={sub.completed ? "Reabrir subtarefa" : "Concluir subtarefa"}
+                      title={sub.completed ? t("modules.tasks.reopenSubtask") : t("modules.tasks.completeSubtask")}
                     >
                       {sub.completed ? (
                         <CheckCircle2 size={15} className="text-emerald-500" />
@@ -1136,7 +1147,7 @@ export function TaskListView({
                       type="button"
                       className="subtask-delete-btn"
                       onClick={() => handleDeleteSubtask(sub.id)}
-                      title="Excluir subtarefa"
+                      title={t("modules.tasks.deleteSubtask")}
                     >
                       <X size={13} />
                     </button>
@@ -1150,14 +1161,14 @@ export function TaskListView({
                   type="text"
                   value={newSubtaskTitle}
                   onChange={(e) => setNewSubtaskTitle(e.target.value)}
-                  placeholder="Adicionar um passo ou subtarefa..."
+                  placeholder={t("modules.tasks.addSubtaskPlaceholder")}
                   maxLength={200}
                 />
                 <button
                   type="submit"
                   disabled={!newSubtaskTitle.trim()}
                   className="add-subtask-btn"
-                  title="Adicionar subtarefa"
+                  title={t("modules.tasks.addSubtaskTitle")}
                 >
                   <Plus size={14} />
                 </button>
@@ -1169,7 +1180,7 @@ export function TaskListView({
               <div className="inspector-section-header">
                 <h4>
                   <FileText size={14} style={{ display: "inline", marginRight: "6px" }} />
-                  Notas ({taskNotes.length})
+                  {t("modules.tasks.notesHeader", { count: taskNotes.length })}
                 </h4>
                 {!isAddingNote && (
                   <button
@@ -1179,10 +1190,10 @@ export function TaskListView({
                       setIsAddingNote(true);
                       setNewNoteContent("");
                     }}
-                    title="Adicionar nova anotação"
+                    title={t("modules.tasks.addNoteTitle")}
                   >
                     <Plus size={13} />
-                    <span>Adicionar nota</span>
+                    <span>{t("modules.tasks.addNoteBtn")}</span>
                   </button>
                 )}
               </div>
@@ -1193,7 +1204,7 @@ export function TaskListView({
                   <textarea
                     value={newNoteContent}
                     onChange={(e) => setNewNoteContent(e.target.value)}
-                    placeholder="Escreva sua anotação..."
+                    placeholder={t("modules.tasks.notePlaceholder")}
                     rows={3}
                     autoFocus
                     className="task-note-textarea"
@@ -1207,7 +1218,7 @@ export function TaskListView({
                         setNewNoteContent("");
                       }}
                     >
-                      Cancelar
+                      {t("common.cancel")}
                     </button>
                     <button
                       type="button"
@@ -1215,7 +1226,7 @@ export function TaskListView({
                       onClick={() => void handleAddNote()}
                       disabled={!newNoteContent.trim()}
                     >
-                      Salvar nota
+                      {t("modules.tasks.saveNoteBtn")}
                     </button>
                   </div>
                 </div>
@@ -1228,9 +1239,9 @@ export function TaskListView({
                   onClick={() => setIsAddingNote(true)}
                   role="button"
                   tabIndex={0}
-                  title="Clique para adicionar uma anotação"
+                  title={t("modules.tasks.clickToAddNote")}
                 >
-                  <p>Nenhuma nota anexada a esta tarefa.</p>
+                  <p>{t("modules.tasks.emptyNotes")}</p>
                 </div>
               ) : (
                 <div className="task-notes-list">
@@ -1253,7 +1264,7 @@ export function TaskListView({
                                 className="ghost-button mini"
                                 onClick={() => setEditingNoteId(null)}
                               >
-                                Cancelar
+                                {t("common.cancel")}
                               </button>
                               <button
                                 type="button"
@@ -1261,7 +1272,7 @@ export function TaskListView({
                                 onClick={() => void handleSaveEditNote(note.id)}
                                 disabled={!editingNoteContent.trim()}
                               >
-                                Salvar
+                                {t("common.save")}
                               </button>
                             </div>
                           </div>
@@ -1272,7 +1283,7 @@ export function TaskListView({
                             </div>
                             <div className="task-note-card-footer">
                               <span className="task-note-date">
-                                {new Date(note.updatedAt || note.createdAt).toLocaleDateString("pt-BR", {
+                                {new Date(note.updatedAt || note.createdAt).toLocaleDateString(locale, {
                                   day: "2-digit",
                                   month: "short",
                                   hour: "2-digit",
@@ -1287,7 +1298,7 @@ export function TaskListView({
                                     setEditingNoteId(note.id);
                                     setEditingNoteContent(note.content);
                                   }}
-                                  title="Editar nota"
+                                  title={t("modules.tasks.editNoteTitle")}
                                 >
                                   <Edit2 size={13} />
                                 </button>
@@ -1295,7 +1306,7 @@ export function TaskListView({
                                   type="button"
                                   className="task-note-tool-btn delete"
                                   onClick={() => void handleDeleteNote(note.id)}
-                                  title="Excluir nota"
+                                  title={t("modules.tasks.deleteNoteTitle")}
                                 >
                                   <Trash2 size={13} />
                                 </button>
@@ -1318,7 +1329,7 @@ export function TaskListView({
               onClick={() => handleDeleteTask(selectedTask.id)}
             >
               <Trash2 size={14} />
-              <span>Excluir tarefa</span>
+              <span>{t("modules.tasks.deleteTaskTitle")}</span>
             </button>
           </footer>
         </aside>
@@ -1343,8 +1354,8 @@ export function TaskListView({
               <button
                 type="button"
                 onClick={() => setConfirmDialog(null)}
-                aria-label="Fechar"
-                title="Fechar"
+                aria-label={t("common.close")}
+                title={t("common.close")}
               >
                 <X aria-hidden="true" />
               </button>
@@ -1354,7 +1365,7 @@ export function TaskListView({
             </p>
             <footer>
               <button type="button" className="ghost" onClick={() => setConfirmDialog(null)}>
-                Cancelar
+                {t("common.cancel")}
               </button>
               <button
                 type="button"
