@@ -15,6 +15,7 @@ import type { TemplateApplyMode } from "./NoteTemplatesModal";
 import { BUILTIN_NOTE_TEMPLATES, appendTemplateToNoteBody, buildTemplateApplication } from "./noteTemplates";
 import { AppInfoRecord, ConnectionsGraphPayload, DatabaseMigrationMode, FolderRecord, IdeaFlowGraphRecord, IdeaFlowRecord, NavigationRecord, Note, NoteConnectionSummary, NoteQuery, NoteTemplateCategory, NoteTemplateRecord, SaveIdeaFlowGraphInput, SaveIdeaFlowInput, SmartFolderRecord, StickerBoardRecord, SyncConfiguration, SyncConflict, SyncResult, TagRecord, TaskListRecord, UpdateCheckResultRecord } from "./types";
 import { downloadBlob, downloadFile, exportToHTML, exportToMarkdown, parseImportedFile } from "./exportUtils";
+import { useI18n } from "../i18n";
 
 const CodeEditor = lazy(() => import("./CodeEditor").then((m) => ({ default: m.CodeEditor })));
 const SettingsDialog = lazy(() => import("./SettingsDialog").then((m) => ({ default: m.SettingsDialog })));
@@ -109,6 +110,7 @@ const fullDateLabel = (value: string) => new Intl.DateTimeFormat("pt-BR", {
 }).format(new Date(value));
 
 export function App() {
+  const { t } = useI18n();
   const [notes, setNotes] = useState<Note[]>(demo);
   const [deletedNotes, setDeletedNotes] = useState<Note[]>([]);
   const [navigation, setNavigation] = useState<NavigationRecord>({ folders: [], tags: [], smartFolders: [], stickerBoards: [], taskLists: [] });
@@ -2207,13 +2209,13 @@ export function App() {
       <TitleBar
         title={
           view === "stickers"
-            ? `${(navigation.stickerBoards || []).find((b) => b.id === selectedQuery.id)?.name ?? "Stickers"} — Magnetares`
+            ? `${(navigation.stickerBoards || []).find((b) => b.id === selectedQuery.id)?.name ?? t("nav.stickers")} — Magnetares`
             : view === "tasks"
-            ? `${(navigation.taskLists || []).find((l) => l.id === selectedQuery.id)?.name ?? "Tarefas"} — Magnetares`
+            ? `${(navigation.taskLists || []).find((l) => l.id === selectedQuery.id)?.name ?? t("nav.tasks")} — Magnetares`
             : view === "ideas"
-            ? `${(selectedIdeaFlowId ? ideaFlows.find((f) => f.id === selectedIdeaFlowId)?.title : null) ?? "Fluxo de Ideias"} — Magnetares`
+            ? `${(selectedIdeaFlowId ? ideaFlows.find((f) => f.id === selectedIdeaFlowId)?.title : null) ?? t("nav.ideaFlows")} — Magnetares`
             : view === "connections"
-            ? "Minhas Conexões — Magnetares"
+            ? `${t("nav.myConnections")} — Magnetares`
             : active?.title
             ? `${active.title} — Magnetares`
             : "Magnetares Notes"
@@ -2222,13 +2224,13 @@ export function App() {
       {syncNotification && !conflictsOpen && (
         <div className={`app-toast ${syncNotification.type}`} role="status">
           <span>{syncNotification.message}</span>
-          <button type="button" onClick={() => setSyncNotification(null)} aria-label="Fechar notificação">
+          <button type="button" onClick={() => setSyncNotification(null)} aria-label={t("nav.closeNotification")}>
             <X aria-hidden="true" />
           </button>
         </div>
       )}
       <main className={`shell ${sidebarOpen ? "" : "sidebar-closed"} ${view === "stickers" ? "stickers-view" : ""} ${view === "tasks" ? "tasks-view" : ""} ${view === "ideas" ? "ideas-view" : ""} ${view === "connections" ? "connections-view" : ""}`}>
-      <aside className="sidebar" aria-label="Pastas">
+      <aside className="sidebar" aria-label={t("nav.folders")}>
         <div className="sidebar-heading">
           <img
             src="/icon.png"
@@ -2237,24 +2239,24 @@ export function App() {
             aria-hidden="true"
           />
           <strong>Magnetares</strong>
-          <button className="icon-button" onClick={() => setSidebarOpen(false)} title="Ocultar barra lateral" aria-label="Ocultar barra lateral"><ChevronLeft aria-hidden="true" /></button>
+          <button className="icon-button" onClick={() => setSidebarOpen(false)} title={t("nav.hideSidebar")} aria-label={t("nav.hideSidebar")}><ChevronLeft aria-hidden="true" /></button>
         </div>
         <div className="sidebar-content">
-        <nav aria-label="Biblioteca">
+        <nav aria-label={t("nav.library")}>
           <button className={`nav-item ${selectedQuery.kind === "all" ? "selected" : ""}`} onClick={() => selectQuery({ kind: "all" })}>
-            <span><List aria-hidden="true" /><span className="nav-item-title">Todas as notas</span></span>
+            <span><List aria-hidden="true" /><span className="nav-item-title">{t("nav.allNotes")}</span></span>
             <small>{notes.length}</small>
           </button>
         </nav>
 
         <div className="sidebar-section-header">
-          <span className="folder-label">PASTAS</span>
-          <button className="icon-button mini-add" onClick={() => setDialogMode({ kind: "folder" })} title="Nova pasta" aria-label="Nova pasta"><Plus aria-hidden="true" /></button>
+          <span className="folder-label">{t("nav.foldersUpper")}</span>
+          <button className="icon-button mini-add" onClick={() => setDialogMode({ kind: "folder" })} title={t("nav.newFolder")} aria-label={t("nav.newFolder")}><Plus aria-hidden="true" /></button>
         </div>
         <div className="folder-tree">
           {navigation.folders.length === 0 ? (
             <button className={`nav-item folder-item ${selectedQuery.kind === "all" ? "selected-folder" : ""}`} onClick={() => selectQuery({ kind: "all" })}>
-              <span><Folder className="folder-icon" aria-hidden="true" /><span className="nav-item-title">Notas</span></span>
+              <span><Folder className="folder-icon" aria-hidden="true" /><span className="nav-item-title">{t("nav.notes")}</span></span>
               <small>{notes.length}</small>
             </button>
           ) : (
@@ -2265,8 +2267,8 @@ export function App() {
         {navigation.smartFolders.length > 0 && (
           <>
             <div className="sidebar-section-header">
-              <span className="folder-label">PASTAS INTELIGENTES</span>
-              <button className="icon-button mini-add" onClick={() => setDialogMode({ kind: "smart" })} title="Nova Pasta Inteligente" aria-label="Nova Pasta Inteligente"><Plus aria-hidden="true" /></button>
+              <span className="folder-label">{t("nav.smartFoldersUpper")}</span>
+              <button className="icon-button mini-add" onClick={() => setDialogMode({ kind: "smart" })} title={t("nav.newSmartFolder")} aria-label={t("nav.newSmartFolder")}><Plus aria-hidden="true" /></button>
             </div>
             <div className="folder-tree">
               {navigation.smartFolders.map((smart) => (
@@ -2280,15 +2282,15 @@ export function App() {
 
         <>
           <div className="sidebar-section-header">
-            <span className="folder-label">STICKERS</span>
+            <span className="folder-label">{t("nav.stickersUpper")}</span>
             <button
               className="icon-button mini-add"
               onClick={() => {
                 setBoardToEdit(undefined);
                 setStickerBoardDialogOpen(true);
               }}
-              title="Novo quadro de stickers"
-              aria-label="Novo quadro de stickers"
+              title={t("nav.newStickerBoard")}
+              aria-label={t("nav.newStickerBoard")}
             >
               <Plus aria-hidden="true" />
             </button>
@@ -2373,15 +2375,15 @@ export function App() {
 
         <>
           <div className="sidebar-section-header">
-            <span className="folder-label">FLUXO DE IDEIAS</span>
+            <span className="folder-label">{t("nav.ideaFlowsUpper")}</span>
             <button
               className="icon-button mini-add"
               onClick={() => {
                 setIdeaFlowToEdit(undefined);
                 setIdeaFlowDialogOpen(true);
               }}
-              title="Novo fluxo de ideias"
-              aria-label="Novo fluxo de ideias"
+              title={t("nav.newIdeaFlow")}
+              aria-label={t("nav.newIdeaFlow")}
             >
               <Plus aria-hidden="true" />
             </button>
@@ -2391,11 +2393,11 @@ export function App() {
               type="button"
               className={`nav-item idea-flow-nav-item ${view === "ideas" ? "selected" : ""}`}
               onClick={() => selectQuery({ kind: "ideaFlows" })}
-              title="Abrir Meus Fluxos"
+              title={t("nav.openMyFlows")}
             >
               <span>
                 <GitBranch className="idea-flow-nav-icon" size={14} aria-hidden="true" />
-                <span className="nav-item-title">Meus Fluxos</span>
+                <span className="nav-item-title">{t("nav.myFlows")}</span>
               </span>
               <small>{ideaFlows.length}</small>
             </button>
@@ -2404,18 +2406,18 @@ export function App() {
 
         <>
           <div className="sidebar-section-header">
-            <span className="folder-label">CONEXÕES</span>
+            <span className="folder-label">{t("nav.connectionsUpper")}</span>
           </div>
           <div className="folder-tree">
             <button
               type="button"
               className={`nav-item idea-flow-nav-item ${view === "connections" ? "selected" : ""}`}
               onClick={() => selectQuery({ kind: "connections" })}
-              title="Abrir mapa de conexões entre notas e etiquetas"
+              title={t("nav.openConnections")}
             >
               <span>
                 <Network className="idea-flow-nav-icon" size={14} aria-hidden="true" />
-                <span className="nav-item-title">Minhas Conexões</span>
+                <span className="nav-item-title">{t("nav.myConnections")}</span>
               </span>
               <small>
                 {connectionsGraph.links.length +
@@ -2427,15 +2429,15 @@ export function App() {
 
         <>
           <div className="sidebar-section-header">
-            <span className="folder-label">LISTAS</span>
+            <span className="folder-label">{t("nav.listsUpper")}</span>
             <button
               className="icon-button mini-add"
               onClick={() => {
                 setListToEdit(undefined);
                 setTaskListDialogOpen(true);
               }}
-              title="Nova lista de tarefas"
-              aria-label="Nova lista de tarefas"
+              title={t("nav.newTaskList")}
+              aria-label={t("nav.newTaskList")}
             >
               <Plus aria-hidden="true" />
             </button>
@@ -2595,13 +2597,13 @@ export function App() {
             className="sidebar-section-header" 
             style={{ cursor: "pointer", userSelect: "none" }} 
             onClick={() => setTagsExpanded(prev => !prev)}
-            title={tagsExpanded ? "Recolher Etiquetas" : "Expandir Etiquetas"}
+            title={tagsExpanded ? t("nav.collapseTags") : t("nav.expandTags")}
           >
             <span className="folder-label" style={{ display: "flex", alignItems: "center", gap: "2px" }}>
               <ChevronRight aria-hidden="true" style={{ width: 14, height: 14, transform: tagsExpanded ? "rotate(90deg)" : "none", transition: "transform 0.15s ease", opacity: 0.7 }} />
-              ETIQUETAS
+              {t("nav.tagsUpper")}
             </span>
-            <button className="icon-button mini-add" onClick={(e) => { e.stopPropagation(); setDialogMode({ kind: "tag" }); }} title="Nova etiqueta" aria-label="Nova etiqueta"><Plus aria-hidden="true" /></button>
+            <button className="icon-button mini-add" onClick={(e) => { e.stopPropagation(); setDialogMode({ kind: "tag" }); }} title={t("nav.newTag")} aria-label={t("nav.newTag")}><Plus aria-hidden="true" /></button>
           </div>
           {tagsExpanded && (
             <div className="folder-tree">
@@ -2613,8 +2615,8 @@ export function App() {
                     <div className="folder-item-actions">
                       <small className="folder-note-count">{tag.noteCount}</small>
                       <div className="folder-hover-btns">
-                        <span className="folder-action-btn" role="button" tabIndex={0} title="Editar etiqueta" aria-label={`Editar etiqueta ${tag.name}`} onClick={(event) => { event.stopPropagation(); setDialogMode({ kind: "tag", tagToEdit: tag }); }}><FilePenLine size={13} aria-hidden="true" /></span>
-                        <span className="folder-action-btn danger" role="button" tabIndex={0} title="Excluir etiqueta" aria-label={`Excluir etiqueta ${tag.name}`} onClick={(event) => { event.stopPropagation(); setDeleteTagTarget(tag); }}><Trash2 size={13} aria-hidden="true" /></span>
+                        <span className="folder-action-btn" role="button" tabIndex={0} title={t("nav.editTag")} aria-label={`${t("nav.editTag")} ${tag.name}`} onClick={(event) => { event.stopPropagation(); setDialogMode({ kind: "tag", tagToEdit: tag }); }}><FilePenLine size={13} aria-hidden="true" /></span>
+                        <span className="folder-action-btn danger" role="button" tabIndex={0} title={t("nav.deleteTag")} aria-label={`${t("nav.deleteTag")} ${tag.name}`} onClick={(event) => { event.stopPropagation(); setDeleteTagTarget(tag); }}><Trash2 size={13} aria-hidden="true" /></span>
                       </div>
                     </div>
                   </button>
@@ -2626,8 +2628,8 @@ export function App() {
         </div>
 
         <div className="sidebar-footer-group">
-          <button className={`nav-item trash-item ${view === "deleted" ? "selected" : ""}`} onClick={() => selectQuery({ kind: "deleted" })} title="Lixeira">
-            <span><Trash2 aria-hidden="true" /><span className="nav-item-title">Lixeira</span></span>
+          <button className={`nav-item trash-item ${view === "deleted" ? "selected" : ""}`} onClick={() => selectQuery({ kind: "deleted" })} title={t("nav.trash")}>
+            <span><Trash2 aria-hidden="true" /><span className="nav-item-title">{t("nav.trash")}</span></span>
             <small>{deletedNotes.length}</small>
           </button>
           <footer>
@@ -2640,12 +2642,12 @@ export function App() {
               style={{ cursor: "pointer" }}
               title={
                 syncing
-                  ? "Sincronizando com a nuvem..."
+                  ? t("nav.syncingTooltip")
                   : syncConfiguration.configured
                   ? syncConfiguration.autoSyncIntervalMinutes > 0 && nextSyncCountdown
-                    ? `Nuvem Ativa — Próxima sincronização automática em ${nextSyncCountdown}`
-                    : "Nuvem Ativa — clique para ver configurações"
-                  : "Armazenamento local — clique para conectar nuvem"
+                    ? t("nav.cloudActiveNextSync", { countdown: nextSyncCountdown })
+                    : t("nav.cloudActiveTooltip")
+                  : t("nav.localStorageTooltip")
               }
             >
               <div className="footer-cloud-wrapper">
@@ -2656,10 +2658,10 @@ export function App() {
                 <span className={`sync-dot ${syncing ? "pulse-dot" : syncConfiguration.configured ? "cloud-active" : ""}`} />
               </div>
               <span className="footer-status-text">
-                {syncing ? "Sincronizando..." : syncConfiguration.configured ? "Nuvem Ativa" : "Armazenamento local"}
+                {syncing ? t("nav.syncingStatus") : syncConfiguration.configured ? t("nav.cloudActive") : t("nav.localStorageStatus")}
               </span>
               {syncConfiguration.configured && syncConfiguration.autoSyncIntervalMinutes > 0 && !syncing && nextSyncCountdown && (
-                <span className="footer-sync-countdown" title={`Próxima sincronização automática em ${nextSyncCountdown}`}>
+                <span className="footer-sync-countdown" title={t("nav.nextAutoSyncTooltip", { countdown: nextSyncCountdown })}>
                   {nextSyncCountdown}
                 </span>
               )}
@@ -2669,8 +2671,8 @@ export function App() {
                 type="button"
                 className="icon-button theme-toggle-btn"
                 onClick={() => setTheme(isDark ? "light" : "dark")}
-                title={isDark ? "Alternar para tema claro" : "Alternar para tema escuro"}
-                aria-label={isDark ? "Alternar para tema claro" : "Alternar para tema escuro"}
+                title={isDark ? t("nav.switchToLight") : t("nav.switchToDark")}
+                aria-label={isDark ? t("nav.switchToLight") : t("nav.switchToDark")}
               >
                 {isDark ? <Sun aria-hidden="true" /> : <Moon aria-hidden="true" />}
               </button>
@@ -2681,8 +2683,8 @@ export function App() {
                   setSettingsInitialTab("general");
                   setSettingsOpen(true);
                 }}
-                title="Preferências & Configurações"
-                aria-label="Preferências"
+                title={t("nav.settings")}
+                aria-label={t("nav.preferencesAria")}
               >
                 <Settings aria-hidden="true" />
               </button>

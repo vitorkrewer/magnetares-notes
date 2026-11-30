@@ -55,7 +55,10 @@ function resolveKey(dict: TranslationDictionary, key: string): string {
   const parts = key.split(".");
   let cursor: unknown = dict;
   for (const part of parts) {
-    if (cursor && typeof cursor === "object" && part in (cursor as Record<string, unknown>)) {
+    if (part === "__proto__" || part === "prototype" || part === "constructor") {
+      return key;
+    }
+    if (cursor && typeof cursor === "object" && Object.prototype.hasOwnProperty.call(cursor, part)) {
       cursor = (cursor as Record<string, unknown>)[part];
     } else {
       return key;
@@ -67,7 +70,9 @@ function resolveKey(dict: TranslationDictionary, key: string): string {
 export function interpolate(template: string, params?: Record<string, string | number>): string {
   if (!params) return template;
   return template.replace(/\{\{(\w+)\}\}/g, (_, k: string) =>
-    params[k] !== undefined ? String(params[k]) : `{{${k}}}`
+    Object.prototype.hasOwnProperty.call(params, k) && params[k] !== undefined
+      ? String(params[k])
+      : `{{${k}}}`
   );
 }
 

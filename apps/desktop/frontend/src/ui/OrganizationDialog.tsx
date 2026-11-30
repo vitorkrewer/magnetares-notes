@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { FolderPlus, Sparkles, X, Folder, Briefcase, Code, BookOpen, Star, Heart, Archive, User, Check, Edit2, Tag as TagIcon, Hash, Bookmark, Flag, Zap, CircleDot } from "lucide-react";
 import { FolderRecord, NavigationRecord, SmartFolderRecord, TagRecord } from "./types";
 import { CustomSelect } from "./CustomSelect";
+import { useI18n } from "../i18n";
 
 export type { FolderRecord, NavigationRecord, SmartFolderRecord, TagRecord };
 
@@ -58,6 +59,7 @@ export function getTagIconComponent(iconId?: string) {
 }
 
 export function OrganizationDialog({ mode, navigation, onClose, onSaveFolder, onSaveTag, onSaveSmartFolder }: OrganizationDialogProps) {
+  const { t } = useI18n();
   const folderToEdit = mode.kind === "folder" ? mode.folderToEdit : undefined;
   const tagToEdit = mode.kind === "tag" ? mode.tagToEdit : undefined;
   const [name, setName] = useState(folderToEdit?.name || tagToEdit?.name || "");
@@ -81,7 +83,7 @@ export function OrganizationDialog({ mode, navigation, onClose, onSaveFolder, on
   const submit = async (event: FormEvent) => {
     event.preventDefault();
     if (!name.trim()) {
-      setError("Informe um nome.");
+      setError(t("organization.nameRequired"));
       return;
     }
     setSaving(true);
@@ -116,7 +118,7 @@ export function OrganizationDialog({ mode, navigation, onClose, onSaveFolder, on
       }
       onClose();
     } catch {
-      setError("Não foi possível salvar. Verifique o nome e a regra.");
+      setError(t("organization.saveError"));
     } finally {
       setSaving(false);
     }
@@ -133,39 +135,39 @@ export function OrganizationDialog({ mode, navigation, onClose, onSaveFolder, on
               : <Sparkles aria-hidden="true" />}
           <h2 id="organization-dialog-title">
             {mode.kind === "folder"
-                ? (folderToEdit ? "Editar pasta" : (mode.parentId ? "Nova subpasta" : "Nova pasta"))
+                ? (folderToEdit ? t("organization.editFolderTitle") : (mode.parentId ? t("organization.newSubfolderTitle") : t("organization.newFolderTitle")))
                 : mode.kind === "tag"
-                  ? (tagToEdit ? "Editar etiqueta" : "Nova etiqueta")
-                  : "Nova Pasta Inteligente"}
+                  ? (tagToEdit ? t("organization.editTagTitle") : t("organization.newTagTitle"))
+                  : t("organization.newSmartFolderTitle")}
           </h2>
-          <button type="button" onClick={onClose} aria-label="Fechar" title="Fechar"><X aria-hidden="true" /></button>
+          <button type="button" onClick={onClose} aria-label={t("common.close")} title={t("common.close")}><X aria-hidden="true" /></button>
         </header>
 
         <label>
-          {mode.kind === "folder" ? "Nome da pasta" : mode.kind === "tag" ? "Nome da etiqueta" : "Nome"}
-          <input autoFocus value={name} onChange={(event) => setName(event.target.value)} placeholder="Ex: Projetos 2026" />
+          {mode.kind === "folder" ? t("organization.folderNameLabel") : mode.kind === "tag" ? t("organization.tagNameLabel") : t("organization.nameLabel")}
+          <input autoFocus value={name} onChange={(event) => setName(event.target.value)} placeholder={t("organization.namePlaceholder")} />
         </label>
 
         {mode.kind === "folder" ? (
           <>
             <label>
-              Pasta superior
+              {t("organization.parentFolderLabel")}
               <CustomSelect
                 value={parentId}
                 options={[
-                  { value: "", label: "Nenhuma (Pasta Raiz)" },
+                  { value: "", label: t("organization.noParentFolder") },
                   ...navigation.folders
                     .filter((f) => !folderToEdit || f.id !== folderToEdit.id)
                     .map((folder) => ({ value: folder.id, label: folder.name })),
                 ]}
                 onChange={setParentId}
-                ariaLabel="Pasta superior"
+                ariaLabel={t("organization.parentFolderLabel")}
               />
             </label>
 
             <div className="picker-section">
-              <span className="picker-label">Ícone da pasta</span>
-              <div className="icon-grid" role="radiogroup" aria-label="Ícone da pasta">
+              <span className="picker-label">{t("organization.folderIconLabel")}</span>
+              <div className="icon-grid" role="radiogroup" aria-label={t("organization.folderIconLabel")}>
                 {FOLDER_ICONS.map(({ id, label, Icon }) => {
                   const isSelected = selectedIcon === id;
                   return (
@@ -186,8 +188,8 @@ export function OrganizationDialog({ mode, navigation, onClose, onSaveFolder, on
             </div>
 
             <div className="picker-section">
-              <span className="picker-label">Cor da pasta</span>
-              <div className="color-grid" role="radiogroup" aria-label="Cor da pasta">
+              <span className="picker-label">{t("organization.folderColorLabel")}</span>
+              <div className="color-grid" role="radiogroup" aria-label={t("organization.folderColorLabel")}>
                 {FOLDER_COLORS.map(({ id, name: colorName }) => {
                   const isSelected = selectedColor === id;
                   return (
@@ -210,8 +212,8 @@ export function OrganizationDialog({ mode, navigation, onClose, onSaveFolder, on
           </>
         ) : mode.kind === "tag" ? (
           <div className="picker-section">
-            <span className="picker-label">Ícone da etiqueta</span>
-            <div className="icon-grid" role="radiogroup" aria-label="Ícone da etiqueta">
+            <span className="picker-label">{t("organization.tagIconLabel")}</span>
+            <div className="icon-grid" role="radiogroup" aria-label={t("organization.tagIconLabel")}>
               {TAG_ICONS.map(({ id, label, Icon }) => {
                 const isSelected = selectedTagIcon === id;
                 return (
@@ -233,71 +235,71 @@ export function OrganizationDialog({ mode, navigation, onClose, onSaveFolder, on
         ) : (
           <>
             <label>
-              Agrupar por
+              {t("organization.groupByLabel")}
               <CustomSelect
                 value={ruleKind}
                 options={[
-                  { value: "tag", label: "Etiqueta" },
-                  { value: "date", label: "Data" },
-                  { value: "checklist", label: "Checklist" },
+                  { value: "tag", label: t("organization.ruleTag") },
+                  { value: "date", label: t("organization.ruleDate") },
+                  { value: "checklist", label: t("organization.ruleChecklist") },
                 ]}
                 onChange={(val) => setRuleKind(val as SmartFolderRecord["ruleKind"])}
-                ariaLabel="Agrupar por"
+                ariaLabel={t("organization.groupByLabel")}
               />
             </label>
             {ruleKind === "tag" && (
               <label>
-                Etiqueta
+                {t("organization.ruleTag")}
                 <CustomSelect
                   value={tagId}
                   options={navigation.tags.map((tag) => ({ value: tag.id, label: `#${tag.name}` }))}
                   onChange={setTagId}
-                  placeholder="Nenhuma etiqueta"
-                  ariaLabel="Etiqueta"
+                  placeholder={t("organization.noTagPlaceholder")}
+                  ariaLabel={t("organization.ruleTag")}
                 />
               </label>
             )}
             {ruleKind === "date" && (
               <div className="dialog-fields-row">
                 <label>
-                  Data
+                  {t("organization.dateFieldLabel")}
                   <CustomSelect
                     value={dateField}
                     options={[
-                      { value: "updated_at", label: "Modificação" },
-                      { value: "created_at", label: "Criação" },
+                      { value: "updated_at", label: t("organization.dateModified") },
+                      { value: "created_at", label: t("organization.dateCreated") },
                     ]}
                     onChange={(val) => setDateField(val as typeof dateField)}
-                    ariaLabel="Data"
+                    ariaLabel={t("organization.dateFieldLabel")}
                   />
                 </label>
                 <label>
-                  Período
+                  {t("organization.periodLabel")}
                   <CustomSelect
                     value={dateRange}
                     options={[
-                      { value: "today", label: "Hoje" },
-                      { value: "last_7_days", label: "Últimos 7 dias" },
-                      { value: "last_30_days", label: "Últimos 30 dias" },
+                      { value: "today", label: t("organization.periodToday") },
+                      { value: "last_7_days", label: t("organization.periodLast7Days") },
+                      { value: "last_30_days", label: t("organization.periodLast30Days") },
                     ]}
                     onChange={(val) => setDateRange(val as typeof dateRange)}
-                    ariaLabel="Período"
+                    ariaLabel={t("organization.periodLabel")}
                   />
                 </label>
               </div>
             )}
             {ruleKind === "checklist" && (
               <label>
-                Estado
+                {t("organization.checklistStateLabel")}
                 <CustomSelect
                   value={checklistState}
                   options={[
-                    { value: "open", label: "Com itens pendentes" },
-                    { value: "completed", label: "Todos concluídos" },
-                    { value: "any", label: "Qualquer checklist" },
+                    { value: "open", label: t("organization.checklistOpen") },
+                    { value: "completed", label: t("organization.checklistCompleted") },
+                    { value: "any", label: t("organization.checklistAny") },
                   ]}
                   onChange={(val) => setChecklistState(val as typeof checklistState)}
-                  ariaLabel="Estado"
+                  ariaLabel={t("organization.checklistStateLabel")}
                 />
               </label>
             )}
@@ -306,9 +308,9 @@ export function OrganizationDialog({ mode, navigation, onClose, onSaveFolder, on
 
         {error && <p className="dialog-error" role="alert">{error}</p>}
         <footer>
-          <button type="button" onClick={onClose}>Cancelar</button>
+          <button type="button" onClick={onClose}>{t("common.cancel")}</button>
           <button type="submit" disabled={saving || (mode.kind === "smart" && ruleKind === "tag" && !tagId)}>
-            {saving ? "Salvando…" : (folderToEdit || tagToEdit ? "Salvar alterações" : "Criar")}
+            {saving ? t("common.saving") : (folderToEdit || tagToEdit ? t("organization.saveChanges") : t("common.create"))}
           </button>
         </footer>
       </form>
