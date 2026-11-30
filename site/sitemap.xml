@@ -30,10 +30,68 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://magnetaresnotes.com.br/es/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://magnetaresnotes.com.br/" />
   </url>
-  <url><loc>https://magnetaresnotes.com.br/recursos.html</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url>
+    <loc>https://magnetaresnotes.com.br/recursos.html</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://magnetaresnotes.com.br/recursos.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://magnetaresnotes.com.br/en/features.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://magnetaresnotes.com.br/es/funciones.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://magnetaresnotes.com.br/recursos.html" />
+  </url>
+  <url>
+    <loc>https://magnetaresnotes.com.br/en/features.html</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://magnetaresnotes.com.br/recursos.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://magnetaresnotes.com.br/en/features.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://magnetaresnotes.com.br/es/funciones.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://magnetaresnotes.com.br/recursos.html" />
+  </url>
+  <url>
+    <loc>https://magnetaresnotes.com.br/es/funciones.html</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://magnetaresnotes.com.br/recursos.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://magnetaresnotes.com.br/en/features.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://magnetaresnotes.com.br/es/funciones.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://magnetaresnotes.com.br/recursos.html" />
+  </url>
   <url><loc>https://magnetaresnotes.com.br/guia-usuario.html</loc><lastmod>2026-11-30</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://magnetaresnotes.com.br/blog.html</loc><lastmod>2026-11-30</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://magnetaresnotes.com.br/screenshots.html</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url>
+    <loc>https://magnetaresnotes.com.br/screenshots.html</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://magnetaresnotes.com.br/screenshots.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://magnetaresnotes.com.br/en/screenshots.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://magnetaresnotes.com.br/es/capturas.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://magnetaresnotes.com.br/screenshots.html" />
+  </url>
+  <url>
+    <loc>https://magnetaresnotes.com.br/en/screenshots.html</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://magnetaresnotes.com.br/screenshots.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://magnetaresnotes.com.br/en/screenshots.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://magnetaresnotes.com.br/es/capturas.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://magnetaresnotes.com.br/screenshots.html" />
+  </url>
+  <url>
+    <loc>https://magnetaresnotes.com.br/es/capturas.html</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://magnetaresnotes.com.br/screenshots.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://magnetaresnotes.com.br/en/screenshots.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://magnetaresnotes.com.br/es/capturas.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://magnetaresnotes.com.br/screenshots.html" />
+  </url>
   <url>
     <loc>https://magnetaresnotes.com.br/help.html</loc>
     <lastmod>2026-11-30</lastmod>

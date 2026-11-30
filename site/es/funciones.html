@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <!-- Google Tag (GTM-NBW7PKCM) -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NBW7PKCM"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+  </script>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Catálogo completo de funciones de Magnetares Notes: Galería de 26 Plantillas, grafo Mis Conexiones [[Nota]], Flujo de Ideas, KaTeX y mhchem, Mermaid.js, Monaco Editor, Modo Foco, Tareas, Stickers, SQLite WAL y Turso Sync." />
+  <link rel="icon" type="image/png" href="../assets/img/magnetar-icon.png" />
+  <title>Funciones y Capacidades — Magnetares Notes</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&family=Space+Grotesk:wght@500;700&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="../assets/css/styles.css?v=2.1.2" />
+  <style>
+    .mobile-drawer-overlay,
+    .mobile-nav-drawer { display: none; }
+    @media (max-width: 980px) {
+      .menu-toggle-btn { display: inline-flex !important; }
+      .mobile-drawer-overlay.active { display: block !important; }
+      .mobile-nav-drawer.active { display: flex !important; }
+    }
+    .feat-catalog { max-width: 1120px; margin: 0 auto 88px; padding: 0 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 20px; }
+    .feat-card { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 10px; }
+    .feat-badge { display: inline-block; width: fit-content; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; padding: 4px 10px; border-radius: 999px; background: rgba(240, 189, 59, 0.14); color: #f0bd3b; border: 1px solid rgba(240, 189, 59, 0.3); }
+    .feat-card h2 { font-size: 19px; margin: 4px 0 0; color: #fff; }
+    .feat-card p { margin: 0; font-size: 14px; line-height: 1.65; color: #aeb6d8; }
+    .feat-card ul { margin: 6px 0 0; padding-left: 18px; color: #cbd2f0; font-size: 13.5px; line-height: 1.65; }
+  </style>
+  <!-- SEO-AUTO-START -->
+  <link rel="canonical" href="https://magnetaresnotes.com.br/es/funciones.html" />
+  <link rel="alternate" hreflang="pt-BR" href="https://magnetaresnotes.com.br/recursos.html" />
+  <link rel="alternate" hreflang="en" href="https://magnetaresnotes.com.br/en/features.html" />
+  <link rel="alternate" hreflang="es" href="https://magnetaresnotes.com.br/es/funciones.html" />
+  <link rel="alternate" hreflang="x-default" href="https://magnetaresnotes.com.br/recursos.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:site_name" content="Magnetares Notes" />
+  <meta property="og:title" content="Funciones y Capacidades — Magnetares Notes" />
+  <meta property="og:description" content="Catálogo completo de funciones de Magnetares Notes: Galería de 26 Plantillas, grafo Mis Conexiones [[Nota]], Flujo de Ideas, KaTeX y mhchem, Mermaid.js, Monaco Editor, Modo Foco, Tareas, Stickers, SQLite WAL y Turso Sync." />
+  <meta property="og:url" content="https://magnetaresnotes.com.br/es/funciones.html" />
+  <meta property="og:image" content="https://magnetaresnotes.com.br/assets/screenshots/galeria-templates.jpg" />
+  <!-- SEO-AUTO-END -->
+</head>
+
+<body>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="Magnetares Notes">
+      <img src="../assets/img/magnetar-icon.png" alt="Logo Magnetares" />
+      <span>Magnetares</span>
+    </a>
+
+    <nav class="header-nav" aria-label="Navegación principal">
+      <a href="funciones.html" class="active">Funciones</a>
+      <a href="./#arquitectura">Arquitectura</a>
+      <a href="capturas.html">Capturas</a>
+      <a href="ayuda.html">Ayuda y FAQ</a>
+      <a href="../guia-usuario.html">Guía de Uso (PT)</a>
+      <a href="../blog.html">Blog</a>
+      <a href="../release.html">Lanzamientos</a>
+    </nav>
+
+    <div class="header-actions">
+      <div class="lang-switcher" role="navigation" aria-label="Selector de idioma">
+        <a href="../recursos.html" lang="pt-BR" hreflang="pt-BR">PT</a>
+        <a href="../en/features.html" lang="en" hreflang="en">EN</a>
+        <a href="funciones.html" lang="es" hreflang="es" class="active" aria-current="page">ES</a>
+      </div>
+      <a class="header-download-btn" href="./#downloads">
+        <span>Descargar</span>
+        <span id="header-version-badge">v2.1.0</span>
+      </a>
+      <button class="menu-toggle-btn" id="mobile-menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M3 6h18v2H3V6zm0 5h18v2H3v-2zm0 5h18v2H3v-2z" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-drawer-overlay" id="mobile-drawer-overlay" aria-hidden="true"></div>
+  <aside class="mobile-nav-drawer" id="mobile-nav-drawer" aria-label="Navegación móvil" aria-hidden="true">
+    <div class="mobile-nav-links">
+      <a href="./">Inicio</a>
+      <a href="funciones.html" class="active">Funciones</a>
+      <a href="capturas.html">Capturas</a>
+      <a href="ayuda.html">Ayuda y FAQ</a>
+      <a href="../blog.html">Blog</a>
+      <a href="../release.html">Lanzamientos</a>
+    </div>
+    <div class="mobile-lang-switcher" aria-label="Selector de idioma">
+      <a href="../recursos.html" lang="pt-BR" hreflang="pt-BR">PT</a>
+      <a href="../en/features.html" lang="en" hreflang="en">EN</a>
+      <a href="funciones.html" lang="es" hreflang="es" class="active" aria-current="page">ES</a>
+    </div>
+  </aside>
+
+  <main id="top" style="padding-top: 120px;">
+    <section class="section-head" style="margin-bottom: 52px; padding: 0 20px;">
+      <p class="kicker">Especificación Completa</p>
+      <h1>Todas las herramientas para pensar con claridad, en una sola app nativa.</h1>
+      <p>Sin plugins que mantener ni dependencia de la nube. Magnetares Notes incluye todo lo esencial para ingenieros, investigadores, estudiantes y creadores.</p>
+    </section>
+
+    <section class="feat-catalog" aria-label="Catálogo de Funciones">
+      <article class="feat-card">
+        <span class="feat-badge">v2.1.0 · Conocimiento</span>
+        <h2>Galería de Plantillas (26 Modelos)</h2>
+        <p>Inicia documentos estructurados en un clic en 10 áreas del conocimiento con vista previa en 3 columnas.</p>
+        <ul>
+          <li>Corporativo, Producto/PO, Briefings, Clínica SOAP, Ingeniería, Legal, Educación, Académico y Personal</li>
+          <li>Variables dinámicas de fecha (<code>{{hoy}}</code>, <code>{{month_year}}</code>)</li>
+          <li>Guarda cualquier nota en tu biblioteca <strong>Mis Plantillas</strong></li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <span class="feat-badge">v2.1.0 · Grafo</span>
+        <h2>Mis Conexiones y Vínculos [[Nota]]</h2>
+        <p>Construye una constelación viva de notas interconectadas, fragmentos de código y etiquetas.</p>
+        <ul>
+          <li>Escribe <code>[[</code> en el editor o usa el panel lateral de vínculos</li>
+          <li>Grafo interactivo con expansión por niveles (1 a 3 saltos)</li>
+          <li>Haz clic en cualquier nodo para editar en ventana separada</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <span class="feat-badge">v2.0.0 · Visual</span>
+        <h2>Flujo de Ideas (Mapas Mentales)</h2>
+        <p>Lienzo vectorial HD infinito para lluvias de ideas, arquitectura de sistemas y planificación.</p>
+        <ul>
+          <li>Tópicos, Ideas, Decisiones, Notas, Grupos y Referencias vivas</li>
+          <li>Zoom de 15% a 350%, ajuste a cuadrícula, deshacer/rehacer y minimapa</li>
+          <li>Exportación PNG en alta definición 2.5x en un clic</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <span class="feat-badge">Ciencias y STEM</span>
+        <h2>KaTeX, mhchem y Mermaid.js</h2>
+        <p>Tipografía científica offline y diagramas vectoriales integrados en el editor enriquecido.</p>
+        <ul>
+          <li>Ecuaciones LaTeX en línea y en bloque con paleta visual</li>
+          <li>Reacciones químicas balanceadas mediante <code>mhchem</code></li>
+          <li>Diagramas Mermaid.js (flujo, secuencia, ER y estados) sanitizados</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <span class="feat-badge">Desarrolladores</span>
+        <h2>Notas de Código Monaco y Live Preview</h2>
+        <p>Notas dedicadas con el editor Monaco de VS Code y más de 28 lenguajes.</p>
+        <ul>
+          <li>Resaltado de sintaxis, numeración de líneas y copia rápida</li>
+          <li>Vista previa aislada (sandbox) de prototipos HTML y Markdown</li>
+          <li>Simulador responsivo de Escritorio, Tablet y Móvil</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <span class="feat-badge">Productividad</span>
+        <h2>Modo Foco, Tareas y Stickers</h2>
+        <p>Mantén tu concentración con espacios dedicados sincronizados a la misma base local.</p>
+        <ul>
+          <li>Ventana independiente Always-on-Top (Picture-in-Picture)</li>
+          <li>Listas de tareas con subtareas, vencimientos, prioridades y notas</li>
+          <li>Tableros de Stickers a pantalla completa con 8 colores y Drag &amp; Drop</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <span class="feat-badge">Publicación</span>
+        <h2>Exportación a PDF, DOCX, MD y HTML</h2>
+        <p>Sin formatos cerrados: exporta tus documentos limpiamente cuando quieras.</p>
+        <ul>
+          <li>Generación nativa de PDF con KaTeX y bloques de código</li>
+          <li>Exportación académica DOCX (.docx) lista para Word y LibreOffice</li>
+          <li>Markdown (.md), HTML (.html), Texto (.txt) e importación Markdown</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <span class="feat-badge">Local-First y Nube</span>
+        <h2>SQLite WAL + Turso Cloud Opcional</h2>
+        <p>Diseñado para privacidad total, resiliencia y propiedad absoluta de tus datos.</p>
+        <ul>
+          <li>SQLite 100% offline con copias manuales y auditoría de integridad</li>
+          <li>Edición Portátil USB para Windows (.zip)</li>
+          <li>Sincronización opcional Turso libSQL con llavero del sistema y fusión de conflictos</li>
+        </ul>
+      </article>
+    </section>
+
+    <div style="text-align: center; margin-bottom: 80px;">
+      <a class="cta-primary" href="./#downloads">
+        <span>Descargar Magnetares Notes</span>
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-bottom">
+      <div class="footer-creator">
+        Desarrollado por <a href="https://www.linkedin.com/in/vitorkrewer/" target="_blank" rel="noreferrer">Vitor Krewer</a>
+      </div>
+      <div>© <span id="year"></span> Magnetares Notes · Todos los derechos reservados.</div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/script.js?v=2.1.2"></script>
+</body>
+
+</html>

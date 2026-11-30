@@ -5,7 +5,8 @@
 - Site oficial (Português): https://magnetaresnotes.com.br/
 - Official Website (English): https://magnetaresnotes.com.br/en/
 - Sitio Oficial (Español): https://magnetaresnotes.com.br/es/
-- Recursos: https://magnetaresnotes.com.br/recursos.html
+- Recursos / Features / Funciones: https://magnetaresnotes.com.br/recursos.html | https://magnetaresnotes.com.br/en/features.html | https://magnetaresnotes.com.br/es/funciones.html
+- Screenshots / Capturas: https://magnetaresnotes.com.br/screenshots.html | https://magnetaresnotes.com.br/en/screenshots.html | https://magnetaresnotes.com.br/es/capturas.html
 - Guia de Uso: https://magnetaresnotes.com.br/guia-usuario.html
 - Blog: https://magnetaresnotes.com.br/blog.html
 - Releases & Download: https://magnetaresnotes.com.br/release.html
