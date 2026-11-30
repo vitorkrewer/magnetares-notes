@@ -27,6 +27,7 @@ import {
 import { TaskListRecord, TaskRecord, SubtaskRecord, TaskNoteRecord } from "./types";
 import { getTaskListIconComponent, TASK_LIST_PALETTE } from "./TaskListDialog";
 import { CustomSelect } from "./CustomSelect";
+import { useI18n } from "../i18n";
 
 export type TaskListViewProps = {
   list: TaskListRecord;
@@ -138,6 +139,7 @@ export function TaskListView({
   const [isLoading, setIsLoading] = useState(true);
   const [selectedTask, setSelectedTask] = useState<TaskRecord | null>(null);
   const [filter, setFilter] = useState<"all" | "active" | "completed">("all");
+  const { t } = useI18n();
   const [searchQuery, setSearchQuery] = useState("");
 
   // Quick-Add bar state
@@ -591,8 +593,8 @@ export function TaskListView({
                 type="button"
                 className="icon-button"
                 onClick={onOpenSidebar}
-                title="Mostrar barra lateral"
-                aria-label="Mostrar barra lateral"
+                title={t("noteList.showSidebar")}
+                aria-label={t("noteList.showSidebar")}
               >
                 <ChevronRight aria-hidden="true" />
               </button>
@@ -603,9 +605,9 @@ export function TaskListView({
               </span>
               <h2>{list.name}</h2>
               {Boolean(list.archivedAt) && (
-                <span className="task-archived-badge">Arquivada</span>
+                <span className="task-archived-badge">{t("modules.tasks.archivedBadge")}</span>
               )}
-              <span className="task-count-pill">{activeCount} abertas</span>
+              <span className="task-count-pill">{t("modules.tasks.openCount", { count: activeCount })}</span>
             </div>
           </div>
 
@@ -617,21 +619,21 @@ export function TaskListView({
                 className={`task-filter-btn ${filter === "all" ? "active" : ""}`}
                 onClick={() => setFilter("all")}
               >
-                Todas ({tasks.length})
+                {t("modules.tasks.filterAll", { count: tasks.length })}
               </button>
               <button
                 type="button"
                 className={`task-filter-btn ${filter === "active" ? "active" : ""}`}
                 onClick={() => setFilter("active")}
               >
-                Incompletas ({activeCount})
+                {t("modules.tasks.filterActive", { count: activeCount })}
               </button>
               <button
                 type="button"
                 className={`task-filter-btn ${filter === "completed" ? "active" : ""}`}
                 onClick={() => setFilter("completed")}
               >
-                Concluídas ({completedCount})
+                {t("modules.tasks.filterDone", { count: completedCount })}
               </button>
             </div>
 
@@ -640,8 +642,8 @@ export function TaskListView({
               type="button"
               className="icon-button"
               onClick={() => onEditList(list)}
-              title="Configurar lista"
-              aria-label="Configurar lista"
+              title={t("nav.editList")}
+              aria-label={t("nav.editList")}
             >
               <Edit2 size={16} />
             </button>

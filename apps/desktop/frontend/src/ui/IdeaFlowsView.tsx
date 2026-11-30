@@ -1,5 +1,6 @@
 import { IdeaReferenceKind } from "./IdeaNodeLinkModal";
 import { useMemo, useState } from "react";
+import { useI18n } from "../i18n";
 import {
   ChevronRight,
   Copy,
@@ -86,6 +87,7 @@ export function IdeaFlowsView({
   demoGraphs,
   onSaveDemoGraph,
 }: IdeaFlowsViewProps) {
+  const { t } = useI18n();
   const [searchQuery, setSearchQuery] = useState("");
   const [viewMode, setViewMode] = useState<HubViewMode>(() => {
     const saved = localStorage.getItem(VIEW_MODE_STORAGE_KEY);
@@ -149,34 +151,34 @@ export function IdeaFlowsView({
               <GitBranch size={20} aria-hidden="true" />
             </div>
             <div>
-              <h1>Fluxo de Ideias</h1>
+              <h1>{t("modules.ideas.title")}</h1>
               <p>
-                Mapas mentais e diagramas conectados às suas notas, listas de tarefas e stickers.
+                {t("modules.ideas.subtitle")}
               </p>
             </div>
           </div>
 
           <div className="idea-hub-actions">
-            <div className="idea-view-toggle" role="group" aria-label="Modo de visualização">
+            <div className="idea-view-toggle" role="group" aria-label={t("modules.ideas.viewModeAria")}>
               <button
                 type="button"
                 className={viewMode === "cards" ? "active" : ""}
                 onClick={() => handleSetViewMode("cards")}
-                title="Visualização em Cards"
+                title={t("modules.ideas.cardsTitle")}
                 aria-pressed={viewMode === "cards"}
               >
                 <LayoutGrid size={15} aria-hidden="true" />
-                <span>Cards</span>
+                <span>{t("modules.ideas.cardsLabel")}</span>
               </button>
               <button
                 type="button"
                 className={viewMode === "list" ? "active" : ""}
                 onClick={() => handleSetViewMode("list")}
-                title="Visualização em Lista"
+                title={t("modules.ideas.listTitle")}
                 aria-pressed={viewMode === "list"}
               >
                 <ListIcon size={15} aria-hidden="true" />
-                <span>Lista</span>
+                <span>{t("modules.ideas.listLabel")}</span>
               </button>
             </div>
 
@@ -186,7 +188,7 @@ export function IdeaFlowsView({
               onClick={onNewFlow}
             >
               <Plus size={16} aria-hidden="true" />
-              <span>Novo Fluxo de Ideias</span>
+              <span>{t("modules.ideas.newFlowButton")}</span>
             </button>
           </div>
         </div>
@@ -199,22 +201,22 @@ export function IdeaFlowsView({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               onKeyDown={(e) => e.key === "Escape" && setSearchQuery("")}
-              placeholder="Buscar fluxos por título ou descrição..."
-              aria-label="Buscar fluxos de ideias"
+              placeholder={t("modules.ideas.searchPlaceholder")}
+              aria-label={t("modules.ideas.searchAria")}
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery("")}
-                title="Limpar busca"
-                aria-label="Limpar busca"
+                title={t("noteList.clearSearch")}
+                aria-label={t("noteList.clearSearch")}
               >
                 <X size={14} aria-hidden="true" />
               </button>
             )}
           </label>
           <span className="idea-hub-count">
-            {filteredFlows.length} {filteredFlows.length === 1 ? "fluxo" : "fluxos"}
+            {filteredFlows.length} {filteredFlows.length === 1 ? t("modules.ideas.flowSingular") : t("modules.ideas.flowPlural")}
           </span>
         </div>
       </header>
@@ -225,14 +227,13 @@ export function IdeaFlowsView({
             <div className="idea-hub-empty-icon">
               <Sparkles size={28} aria-hidden="true" />
             </div>
-            <h2>Crie seu primeiro Fluxo de Ideias</h2>
+            <h2>{t("modules.ideas.emptyTitle")}</h2>
             <p>
-              Visualize arquiteturas, brainstormings e conexões entre seus projetos em um espaço
-              vetorial interativo.
+              {t("modules.ideas.emptyDesc")}
             </p>
             <button type="button" className="idea-primary-btn" onClick={onNewFlow}>
               <Plus size={16} aria-hidden="true" />
-              <span>Criar Primeiro Mapa Mental</span>
+              <span>{t("modules.ideas.createFirstButton")}</span>
             </button>
           </div>
         ) : filteredFlows.length === 0 ? (
@@ -240,14 +241,14 @@ export function IdeaFlowsView({
             <div className="idea-hub-empty-icon">
               <Search size={24} aria-hidden="true" />
             </div>
-            <h2>Nenhum fluxo encontrado</h2>
-            <p>Nenhum mapa mental corresponde a "{searchQuery}".</p>
+            <h2>{t("modules.ideas.notFoundTitle")}</h2>
+            <p>{t("modules.ideas.notFoundDesc", { query: searchQuery })}</p>
             <button
               type="button"
               className="idea-back-button"
               onClick={() => setSearchQuery("")}
             >
-              Limpar filtro
+              {t("modules.ideas.clearFilter")}
             </button>
           </div>
         ) : viewMode === "cards" ? (

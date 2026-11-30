@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useI18n } from "../i18n";
 import {
   Pin,
   Trash2,
@@ -43,6 +44,7 @@ export function StickerBoardView({
 
   // Debounced auto-save timers per sticker
   const pendingUpdates = useRef<Map<string, Partial<StickerRecord>>>(new Map());
+  const { t } = useI18n();
   const debounceTimers = useRef<Map<string, number>>(new Map());
   const stickerCardRefs = useRef<Record<string, HTMLElement | null>>({});
   const lastAppliedFocusRef = useRef<string | null>(null);
@@ -292,7 +294,7 @@ export function StickerBoardView({
   const isDefaultBoard = board.id === "board-default";
 
   return (
-    <section className="sticker-board-container" aria-label={`Quadro de Stickers ${board.name}`}>
+    <section className="sticker-board-container" aria-label={t("modules.stickers.boardAria", { name: board.name })}>
       {/* Board Top Toolbar */}
       <header className="sticker-board-header">
         <div className="sticker-board-title-group">
@@ -300,8 +302,8 @@ export function StickerBoardView({
             <button
               className="icon-button"
               onClick={onOpenSidebar}
-              title="Mostrar barra lateral"
-              aria-label="Mostrar barra lateral"
+              title={t("noteList.showSidebar")}
+              aria-label={t("noteList.showSidebar")}
             >
               <ChevronRight aria-hidden="true" />
             </button>
@@ -324,11 +326,11 @@ export function StickerBoardView({
               value={filterQuery}
               onChange={(e) => setFilterQuery(e.target.value)}
               onKeyDown={(e) => e.key === "Escape" && setFilterQuery("")}
-              placeholder="Buscar stickers..."
-              aria-label="Buscar stickers neste quadro"
+              placeholder={t("modules.stickers.searchPlaceholder")}
+              aria-label={t("modules.stickers.searchAria")}
             />
             {filterQuery && (
-              <button onClick={() => setFilterQuery("")} title="Limpar busca" aria-label="Limpar busca">
+              <button onClick={() => setFilterQuery("")} title={t("noteList.clearSearch")} aria-label={t("noteList.clearSearch")}>
                 <X aria-hidden="true" />
               </button>
             )}
@@ -338,10 +340,10 @@ export function StickerBoardView({
             type="button"
             className="btn-create-sticker"
             onClick={() => handleCreateSticker()}
-            title="Criar novo sticker"
+            title={t("modules.stickers.newStickerTitle")}
           >
             <Plus size={16} aria-hidden="true" />
-            <span>Novo Sticker</span>
+            <span>{t("modules.stickers.newStickerButton")}</span>
           </button>
 
           <div className="sticker-board-manage-buttons">
@@ -349,8 +351,8 @@ export function StickerBoardView({
               type="button"
               className="icon-button"
               onClick={() => onEditBoard(board)}
-              title="Editar quadro"
-              aria-label={`Editar quadro ${board.name}`}
+              title={t("nav.editBoard")}
+              aria-label={`${t("nav.editBoard")} ${board.name}`}
             >
               <FilePenLine size={16} aria-hidden="true" />
             </button>
@@ -359,8 +361,8 @@ export function StickerBoardView({
                 type="button"
                 className="icon-button danger-button"
                 onClick={() => onDeleteBoard(board)}
-                title="Excluir quadro"
-                aria-label={`Excluir quadro ${board.name}`}
+                title={t("nav.deleteBoard")}
+                aria-label={`${t("nav.deleteBoard")} ${board.name}`}
               >
                 <Trash2 size={16} aria-hidden="true" />
               </button>
@@ -400,7 +402,7 @@ export function StickerBoardView({
         }}
       >
         {isLoading && (
-          <div className="sticker-board-loading">Carregando stickers…</div>
+          <div className="sticker-board-loading">{t("modules.stickers.loading")}</div>
         )}
 
         {!isLoading && filteredStickers.length === 0 && (
@@ -408,11 +410,11 @@ export function StickerBoardView({
             <div className="empty-sticker-icon">
               <Sparkles size={36} aria-hidden="true" />
             </div>
-            <strong>{filterQuery ? "Nenhum sticker encontrado" : "Nenhum sticker neste quadro"}</strong>
+            <strong>{filterQuery ? t("modules.stickers.emptySearchTitle") : t("modules.stickers.emptyBoardTitle")}</strong>
             <p>
               {filterQuery
-                ? "Tente buscar por outro termo."
-                : "Clique em 'Novo sticker' para adicionar sua primeira nota adesiva."}
+                ? t("modules.stickers.emptySearchDesc")
+                : t("modules.stickers.emptyBoardDesc")}
             </p>
             {!filterQuery && (
               <button

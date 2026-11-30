@@ -6,6 +6,7 @@ import {
   useState,
   type MouseEvent as ReactMouseEvent,
 } from "react";
+import { useI18n } from "../i18n";
 import {
   ChevronRight,
   Code2,
@@ -93,6 +94,7 @@ export function ConnectionsGraphView({
   onNavigateToNote,
   detachedFocusNoteIds,
 }: ConnectionsGraphViewProps) {
+  const { t } = useI18n();
   const stageRef = useRef<HTMLDivElement>(null);
   const pinnedPositionsRef = useRef<Map<string, { x: number; y: number }>>(new Map());
   const pinnedIdsRef = useRef<Set<string>>(new Set());
@@ -562,8 +564,8 @@ export function ConnectionsGraphView({
               className="connections-search-input"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Localizar nó no mapa..."
-              aria-label="Localizar nó no mapa de conexões"
+              placeholder={t("modules.connections.searchPlaceholder")}
+              aria-label={t("modules.connections.searchAria")}
             />
             {searchMatches.length > 0 && (
               <div className="connections-search-dropdown" role="listbox">
@@ -598,8 +600,8 @@ export function ConnectionsGraphView({
               setFolderFilter(val);
               hasAutoFittedRef.current = false;
             }}
-            ariaLabel="Filtrar por pasta"
-            title="Filtrar grafo por pasta"
+            ariaLabel={t("modules.connections.filterFolderAria")}
+            title={t("modules.connections.filterFolderTitle")}
           />
 
           <CustomSelect
@@ -610,38 +612,38 @@ export function ConnectionsGraphView({
               setTagFilter(val);
               hasAutoFittedRef.current = false;
             }}
-            ariaLabel="Filtrar por etiqueta"
-            title="Filtrar grafo por etiqueta"
+            ariaLabel={t("modules.connections.filterTagAria")}
+            title={t("modules.connections.filterTagTitle")}
           />
 
           <button
             type="button"
             className={`connections-pill-btn ${showTags ? "active" : ""}`}
             onClick={() => setShowTags((v) => !v)}
-            title="Exibir ou ocultar nós de etiquetas no grafo"
+            title={t("modules.connections.toggleTagsTitle")}
           >
             <Hash size={13} aria-hidden="true" />
-            <span>Etiquetas</span>
+            <span>{t("modules.connections.tagsLabel")}</span>
           </button>
 
           <button
             type="button"
             className={`connections-pill-btn ${showIsolated ? "active" : ""}`}
             onClick={() => setShowIsolated((v) => !v)}
-            title="Exibir ou ocultar notas sem conexões ou etiquetas"
+            title={t("modules.connections.toggleIsolatedTitle")}
           >
             {showIsolated ? <Eye size={13} aria-hidden="true" /> : <EyeOff size={13} aria-hidden="true" />}
-            <span>Isoladas</span>
+            <span>{t("modules.connections.isolatedLabel")}</span>
           </button>
 
           <CustomSelect
             compact
             value={String(focusDepth)}
             options={[
-              { value: "all", label: "Visão Global" },
-              { value: "1", label: "Expandir: 1 nível" },
-              { value: "2", label: "Expandir: 2 níveis" },
-              { value: "3", label: "Expandir: 3 níveis" },
+              { value: "all", label: t("modules.connections.globalView") },
+              { value: "1", label: t("modules.connections.expand1") },
+              { value: "2", label: t("modules.connections.expand2") },
+              { value: "3", label: t("modules.connections.expand3") },
             ]}
             onChange={(val) => {
               const nextDepth = val === "all" ? "all" : (Number(val) as 1 | 2 | 3);
@@ -650,8 +652,8 @@ export function ConnectionsGraphView({
                 setSelectedNodeId(nodes[0].id);
               }
             }}
-            ariaLabel="Profundidade de expansão"
-            title="Profundidade de expansão ao selecionar um nó"
+            ariaLabel={t("modules.connections.depthAria")}
+            title={t("modules.connections.depthTitle")}
           />
         </div>
 
@@ -663,8 +665,8 @@ export function ConnectionsGraphView({
               onClick={() =>
                 setViewport((p) => ({ ...p, zoom: Math.max(MIN_ZOOM, p.zoom / 1.18) }))
               }
-              title="Diminuir zoom"
-              aria-label="Diminuir zoom"
+              title={t("modules.connections.zoomOut")}
+              aria-label={t("modules.connections.zoomOut")}
             >
               <Minus size={14} aria-hidden="true" />
             </button>
@@ -675,8 +677,8 @@ export function ConnectionsGraphView({
               onClick={() =>
                 setViewport((p) => ({ ...p, zoom: Math.min(MAX_ZOOM, p.zoom * 1.18) }))
               }
-              title="Aumentar zoom"
-              aria-label="Aumentar zoom"
+              title={t("modules.connections.zoomIn")}
+              aria-label={t("modules.connections.zoomIn")}
             >
               <Plus size={14} aria-hidden="true" />
             </button>
@@ -686,8 +688,8 @@ export function ConnectionsGraphView({
             type="button"
             className="icon-button"
             onClick={() => fitToScreen()}
-            title="Ajustar grafo à tela"
-            aria-label="Ajustar grafo à tela"
+            title={t("modules.connections.fitScreen")}
+            aria-label={t("modules.connections.fitScreen")}
           >
             <Maximize2 size={15} aria-hidden="true" />
           </button>
