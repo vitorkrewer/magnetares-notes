@@ -30,13 +30,36 @@ export function detectInitialLocale(): AppLocale {
   } catch {
     // ignore storage errors
   }
+
+  const candidates: string[] = [];
   if (typeof navigator !== "undefined") {
-    const navLang = (navigator.language || "").toLowerCase();
-    if (navLang.startsWith("en")) {
+    if (Array.isArray(navigator.languages) && navigator.languages.length > 0) {
+      candidates.push(...navigator.languages);
+    } else if (navigator.language) {
+      candidates.push(navigator.language);
+    }
+  }
+  try {
+    const intlLocale = Intl.DateTimeFormat().resolvedOptions().locale;
+    if (intlLocale) {
+      candidates.push(intlLocale);
+    }
+  } catch {
+    // ignore Intl errors
+  }
+
+  for (const raw of candidates) {
+    const lang = String(raw || "").toLowerCase();
+    if (lang.startsWith("pt")) {
+      return "pt-BR";
+    }
+    if (lang.startsWith("en")) {
       return "en";
     }
   }
-  return "pt-BR";
+
+  // Fallback internacional para idiomas fora de PT (ex.: FR, DE, JA) -> Inglês
+  return candidates.length > 0 ? "en" : "pt-BR";
 }
 
 export function getActiveLocale(): AppLocale {

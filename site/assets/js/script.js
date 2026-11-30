@@ -684,3 +684,19 @@ if (document.readyState === "loading") {
     });
   }
 })();
+
+// Persiste preferência manual de idioma ao clicar no seletor PT | EN | ES
+(function () {
+  document.addEventListener("click", (e) => {
+    const link = e.target && e.target.closest ? e.target.closest(".lang-switcher a, .mobile-lang-switcher a") : null;
+    if (!link) return;
+    const chosen = (link.getAttribute("lang") || link.getAttribute("hreflang") || "").trim();
+    if (chosen) {
+      try {
+        window.localStorage.setItem("magnetares:site-lang", chosen);
+      } catch {
+        // ignore storage errors
+      }
+    }
+  }, true);
+})();

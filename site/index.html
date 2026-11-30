@@ -13,6 +13,45 @@
 
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Detecção automática de idioma no 1º acesso (client-side, zero rastreamento, amigável a SEO) -->
+  <script>
+    (function () {
+      try {
+        var ua = (navigator.userAgent || "").toLowerCase();
+        if (/bot|crawler|spider|slurp|bingpreview|duckduckbot|yandex|baidu|facebookexternalhit|twitterbot|whatsapp|linkedinbot/.test(ua)) {
+          return;
+        }
+        var params = new URLSearchParams(window.location.search);
+        if (params.get("lang")) {
+          window.localStorage.setItem("magnetares:site-lang", params.get("lang"));
+          return;
+        }
+        if (window.localStorage.getItem("magnetares:site-lang")) {
+          return;
+        }
+        var langs = (Array.isArray(navigator.languages) && navigator.languages.length > 0)
+          ? navigator.languages
+          : [navigator.language || ""];
+        var target = null;
+        for (var i = 0; i < langs.length; i++) {
+          var l = String(langs[i] || "").toLowerCase();
+          if (l.indexOf("pt") === 0) { target = "pt"; break; }
+          if (l.indexOf("es") === 0) { target = "es"; break; }
+          if (l.indexOf("en") === 0) { target = "en"; break; }
+        }
+        if (!target && langs.length > 0 && langs[0]) {
+          target = "en";
+        }
+        if (target === "es") {
+          window.location.replace("es/" + (window.location.hash || ""));
+        } else if (target === "en") {
+          window.location.replace("en/" + (window.location.hash || ""));
+        }
+      } catch (e) {
+        // Silencioso em ambientes com storage restrito
+      }
+    })();
+  </script>
   <meta name="description" content="Magnetares Notes v2.1.0: aplicativo desktop 100% local-first com SQLite, Galeria de 26 Templates, grafo Minhas Conexões [[Nota]], Fluxo de Ideias, KaTeX, Mermaid e exportação ABNT (.docx) e PDF." />
   <link rel="icon" type="image/png" href="assets/img/magnetar-icon.png" />
   <title>Magnetares Notes — App de Notas Offline, Markdown, ABNT, KaTeX e Mapas Mentais</title>
