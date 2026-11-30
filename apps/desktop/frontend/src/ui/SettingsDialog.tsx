@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { AlertTriangle, ArrowRight, Calendar, CheckCircle2, Cloud, Code2, Database, Download, ExternalLink, Eye, EyeOff, FolderOpen, Globe, HardDrive, Info, Moon, RefreshCw, RotateCcw, Scale, Settings, ShieldCheck, Sparkles, Sun, Trash2, User, X, XCircle } from "lucide-react";
 import { SyncProfilePanel } from "./SyncProfilePanel";
 import { CustomSelect } from "./CustomSelect";
+import { useI18n } from "../i18n";
 import type { AppInfoRecord, DatabaseMigrationMode, DatabaseTargetInfoRecord, UpdateCheckResultRecord } from "./types";
 
 export type ThemeOption = "light" | "dark" | "system";
@@ -58,6 +59,7 @@ export function SettingsDialog({
   onOpenExternalURL,
   onClose
 }: SettingsDialogProps) {
+  const { locale, setLocale, t } = useI18n();
   const [activeTab, setActiveTab] = useState<SettingsTab>(initialTab);
   const [currentDbPath, setCurrentDbPath] = useState(dbPath);
   const [dbPathMessage, setDbPathMessage] = useState("");
@@ -411,8 +413,8 @@ export function SettingsDialog({
       <div className="settings-dialog" role="dialog" aria-modal="true" aria-labelledby="settings-dialog-title">
         <header className="settings-dialog-header">
           <Settings aria-hidden="true" />
-          <h2 id="settings-dialog-title">Preferências & Configurações</h2>
-          <button type="button" onClick={onClose} aria-label="Fechar" title="Fechar">
+          <h2 id="settings-dialog-title">{t("settings.title")}</h2>
+          <button type="button" onClick={onClose} aria-label={t("common.close")} title={t("common.close")}>
             <X aria-hidden="true" />
           </button>
         </header>
@@ -423,36 +425,36 @@ export function SettingsDialog({
             className={`settings-tab ${activeTab === "general" ? "active" : ""}`}
             onClick={() => setActiveTab("general")}
           >
-            <Sun aria-hidden="true" /> Geral
+            <Sun aria-hidden="true" /> {t("settings.tabs.general")}
           </button>
           <button
             type="button"
             className={`settings-tab ${activeTab === "storage" ? "active" : ""}`}
             onClick={() => setActiveTab("storage")}
           >
-            <HardDrive aria-hidden="true" /> Armazenamento
+            <HardDrive aria-hidden="true" /> {t("settings.tabs.storage")}
           </button>
           <button
             type="button"
             className={`settings-tab ${activeTab === "cloud" ? "active" : ""}`}
             onClick={() => setActiveTab("cloud")}
           >
-            <Cloud aria-hidden="true" /> Sincronização
+            <Cloud aria-hidden="true" /> {t("settings.tabs.cloud")}
           </button>
           <button
             type="button"
             className={`settings-tab ${activeTab === "about" ? "active" : ""}`}
             onClick={() => setActiveTab("about")}
           >
-            <Info aria-hidden="true" /> Sobre
+            <Info aria-hidden="true" /> {t("settings.tabs.about")}
           </button>
         </div>
 
         <div className="settings-content">
           {activeTab === "general" && (
             <div className="settings-section">
-              <h3>Aparência do aplicativo</h3>
-              <p className="settings-desc">Escolha o tema visual da interface do Magnetares Notes.</p>
+              <h3>{t("settings.appearance.title")}</h3>
+              <p className="settings-desc">{t("settings.appearance.description")}</p>
               <div className="theme-options">
                 <button
                   type="button"
@@ -460,8 +462,8 @@ export function SettingsDialog({
                   onClick={() => onThemeChange("light")}
                 >
                   <Sun aria-hidden="true" />
-                  <strong>Claro</strong>
-                  <span>Aparência limpa e clara</span>
+                  <strong>{t("settings.appearance.lightTitle")}</strong>
+                  <span>{t("settings.appearance.lightDesc")}</span>
                 </button>
                 <button
                   type="button"
@@ -469,10 +471,36 @@ export function SettingsDialog({
                   onClick={() => onThemeChange("dark")}
                 >
                   <Moon aria-hidden="true" />
-                  <strong>Escuro</strong>
-                  <span>Modo noturno para conforto visual</span>
+                  <strong>{t("settings.appearance.darkTitle")}</strong>
+                  <span>{t("settings.appearance.darkDesc")}</span>
                 </button>
               </div>
+
+              <h3 style={{ marginTop: 24 }}>{t("settings.language.title")}</h3>
+              <p className="settings-desc">{t("settings.language.description")}</p>
+              <div className="theme-options">
+                <button
+                  type="button"
+                  className={`theme-card ${locale === "pt-BR" ? "selected" : ""}`}
+                  onClick={() => setLocale("pt-BR")}
+                >
+                  <Globe aria-hidden="true" />
+                  <strong>{t("settings.language.ptBRTitle")}</strong>
+                  <span>{t("settings.language.ptBRDesc")}</span>
+                </button>
+                <button
+                  type="button"
+                  className={`theme-card ${locale === "en" ? "selected" : ""}`}
+                  onClick={() => setLocale("en")}
+                >
+                  <Globe aria-hidden="true" />
+                  <strong>{t("settings.language.enTitle")}</strong>
+                  <span>{t("settings.language.enDesc")}</span>
+                </button>
+              </div>
+              <p className="settings-desc" style={{ marginTop: 10, fontSize: 12, opacity: 0.8 }}>
+                {t("settings.language.comingSoonNote")}
+              </p>
             </div>
           )}
 
@@ -756,7 +784,7 @@ export function SettingsDialog({
                       disabled={checkingUpdates || !onCheckForUpdates}
                     >
                       <RefreshCw className={checkingUpdates ? "spinning" : ""} aria-hidden="true" />
-                      {checkingUpdates ? "Verificando..." : "Verificar atualizações"}
+                      {checkingUpdates ? t("settings.about.checkingUpdates") : t("settings.about.checkUpdates")}
                     </button>
                   </div>
 
@@ -770,9 +798,9 @@ export function SettingsDialog({
                       <div className="about-update-available-info">
                         <Sparkles aria-hidden="true" />
                         <div>
-                          <strong>Nova versão disponível: v{updateInfo.latestVersion}</strong>
+                          <strong>{t("settings.about.newVersionAvailable", { version: updateInfo.latestVersion })}</strong>
                           <span>
-                            Versão atual: v{updateInfo.currentVersion}
+                            {t("settings.about.currentVersion", { version: updateInfo.currentVersion })}
                             {updateInfo.releaseName ? ` · ${updateInfo.releaseName}` : ""}
                           </span>
                         </div>
@@ -782,33 +810,33 @@ export function SettingsDialog({
                         className="about-download-btn"
                         onClick={() => openExternal(updateInfo.websiteUrl || updateInfo.downloadUrl || website)}
                       >
-                        <Download aria-hidden="true" /> Baixar atualização
+                        <Download aria-hidden="true" /> {t("settings.about.downloadUpdate")}
                       </button>
                     </div>
                   ) : updateInfo ? (
                     <div className="status-feedback-box success">
                       <CheckCircle2 aria-hidden="true" />
-                      <span>Você está na versão mais recente (v{updateInfo.currentVersion}).</span>
+                      <span>{t("settings.about.upToDate", { version: updateInfo.currentVersion })}</span>
                     </div>
                   ) : (
                     <p className="about-update-hint">
-                      Clique em &ldquo;Verificar atualizações&rdquo; para consultar a versão mais recente.
+                      {t("settings.about.checkHint")}
                     </p>
                   )}
                 </div>
 
                 <div className="about-dev-section">
-                  <h4>Desenvolvedor &amp; Informações</h4>
+                  <h4>{t("settings.about.devSection")}</h4>
                   <div className="about-meta-grid">
                     <div className="about-meta-item">
                       <span className="about-meta-label">
-                        <User aria-hidden="true" /> Desenvolvedor
+                        <User aria-hidden="true" /> {t("settings.about.developer")}
                       </span>
                       <strong>{author}</strong>
                     </div>
                     <div className="about-meta-item">
                       <span className="about-meta-label">
-                        <Scale aria-hidden="true" /> Licença
+                        <Scale aria-hidden="true" /> {t("settings.about.license")}
                       </span>
                       <strong>{license}</strong>
                     </div>
@@ -816,16 +844,16 @@ export function SettingsDialog({
 
                   <div className="about-links-row">
                     <button type="button" className="about-link-btn" onClick={() => openExternal(website)}>
-                      <Globe aria-hidden="true" /> Site Oficial
+                      <Globe aria-hidden="true" /> {t("settings.about.officialWebsite")}
                     </button>
                     <button type="button" className="about-link-btn" onClick={() => openExternal(repository)}>
-                      <Code2 aria-hidden="true" /> GitHub
+                      <Code2 aria-hidden="true" /> {t("settings.about.github")}
                     </button>
                     <button type="button" className="about-link-btn" onClick={() => openExternal(authorUrl)}>
-                      <ExternalLink aria-hidden="true" /> LinkedIn
+                      <ExternalLink aria-hidden="true" /> {t("settings.about.linkedin")}
                     </button>
                     <button type="button" className="about-link-btn" onClick={() => openExternal(changelogUrl)}>
-                      <Sparkles aria-hidden="true" /> Changelog / Releases
+                      <Sparkles aria-hidden="true" /> {t("settings.about.changelog")}
                     </button>
                   </div>
                 </div>
@@ -1053,20 +1081,20 @@ export function SettingsDialog({
           <div className="organization-dialog" role="dialog" aria-modal="true" aria-labelledby="restore-confirm-dialog-title" style={{ maxWidth: 440 }}>
             <header>
               <Trash2 aria-hidden="true" style={{ color: "#ef4444" }} />
-              <h2 id="restore-confirm-dialog-title">Restaurar da Nuvem</h2>
-              <button type="button" onClick={() => setConfirmRestoreOpen(false)} aria-label="Fechar" title="Fechar"><X aria-hidden="true" /></button>
+              <h2 id="restore-confirm-dialog-title">{t("settings.cloud.restoreModalTitle")}</h2>
+              <button type="button" onClick={() => setConfirmRestoreOpen(false)} aria-label={t("common.close")} title={t("common.close")}><X aria-hidden="true" /></button>
             </header>
             <p style={{ marginTop: 12, marginBottom: 20, color: "var(--muted)", fontSize: 13, lineHeight: 1.5 }}>
-              Isso apagará o banco local atual e fará o download completo da nuvem. Um backup de segurança será gerado automaticamente. Deseja continuar?
+              {t("settings.cloud.restoreModalDesc")}
             </p>
             <footer>
-              <button type="button" className="ghost" onClick={() => setConfirmRestoreOpen(false)}>Cancelar</button>
+              <button type="button" className="ghost" onClick={() => setConfirmRestoreOpen(false)}>{t("common.cancel")}</button>
               <button
                 type="button"
                 style={{ background: "#dc2626", color: "#ffffff", borderColor: "#b91c1c" }}
                 onClick={() => void executeRestoreFromCloud()}
               >
-                Apagar e Restaurar
+                {t("settings.cloud.restoreModalConfirm")}
               </button>
             </footer>
           </div>

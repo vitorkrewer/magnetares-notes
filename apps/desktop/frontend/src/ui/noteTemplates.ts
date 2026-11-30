@@ -1,5 +1,6 @@
 import type { JSONContent } from "@tiptap/react";
 import type { NoteTemplateCategory, NoteTemplateRecord } from "./types";
+import { getActiveLocale, type AppLocale } from "../i18n";
 
 export type TemplateCategoryMeta = {
   id: "all" | NoteTemplateCategory;
@@ -37,23 +38,32 @@ export const TEMPLATE_CATEGORY_LABELS: Record<string, string> = {
   custom: "Meus Templates",
 };
 
-export function formatTodayBR(date = new Date()): string {
+export function formatTodayBR(date = new Date(), locale: AppLocale = getActiveLocale()): string {
+  if (locale === "en") {
+    return date.toLocaleDateString("en-US", { month: "2-digit", day: "2-digit", year: "numeric" });
+  }
   const dd = String(date.getDate()).padStart(2, "0");
   const mm = String(date.getMonth() + 1).padStart(2, "0");
   const yyyy = date.getFullYear();
   return `${dd}/${mm}/${yyyy}`;
 }
 
-export function formatMonthYearBR(date = new Date()): string {
-  const label = date.toLocaleDateString("pt-BR", { month: "long", year: "numeric" });
+export function formatMonthYearBR(date = new Date(), locale: AppLocale = getActiveLocale()): string {
+  const label = date.toLocaleDateString(locale, { month: "long", year: "numeric" });
   return label.charAt(0).toUpperCase() + label.slice(1);
 }
 
-export function interpolateTemplatePlaceholders(text: string, date = new Date()): string {
+export function interpolateTemplatePlaceholders(
+  text: string,
+  date = new Date(),
+  locale: AppLocale = getActiveLocale()
+): string {
   if (!text) return "";
+  const formattedToday = formatTodayBR(date, locale);
+  const formattedMonthYear = formatMonthYearBR(date, locale);
   return text
-    .replace(/\{\{hoje\}\}/gi, formatTodayBR(date))
-    .replace(/\{\{mes_ano\}\}/gi, formatMonthYearBR(date));
+    .replace(/\{\{(hoje|today|hoy)\}\}/gi, formattedToday)
+    .replace(/\{\{(mes_ano|month_year)\}\}/gi, formattedMonthYear);
 }
 
 function interpolateJSONContent(node: JSONContent, date: Date): JSONContent {

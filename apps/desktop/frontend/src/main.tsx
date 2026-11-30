@@ -2,6 +2,7 @@ import { lazy, StrictMode, Suspense, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import "katex/dist/katex.min.css";
 import "./styles.css";
+import { I18nProvider } from "./i18n";
 
 const App = lazy(() => import("./ui/App").then((m) => ({ default: m.App })));
 const FocusStandaloneWindow = lazy(() =>
@@ -62,6 +63,8 @@ function Root() {
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <Root />
+    <I18nProvider>
+      <Root />
+    </I18nProvider>
   </StrictMode>
 );
