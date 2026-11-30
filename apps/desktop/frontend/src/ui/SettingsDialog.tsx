@@ -130,13 +130,13 @@ export function SettingsDialog({
       } else {
         setComplianceReport({
           passed: true,
-          details: ["Modo web: banco simulado em conformidade total."]
+          details: [t("dialogs.appModals.complianceWebMock")]
         });
       }
     } catch (err: any) {
       setComplianceReport({
         passed: false,
-        details: [err?.message || "Erro ao executar auditoria."]
+        details: [err?.message || t("dialogs.appModals.complianceError")]
       });
     } finally {
       setRunningCompliance(false);
@@ -149,10 +149,10 @@ export function SettingsDialog({
     try {
       const path = await bridge.CreateDatabaseBackup();
       if (path) {
-        setDbPathMessage(`Backup criado com sucesso em: ${path}`);
+        setDbPathMessage(t("dialogs.appModals.backupCreated", { path }));
       }
     } catch (err: any) {
-      setDbPathMessage(`Erro ao criar backup: ${err?.message || err}`);
+      setDbPathMessage(t("dialogs.appModals.backupError", { err: err?.message || String(err) }));
     }
   };
 
@@ -162,11 +162,11 @@ export function SettingsDialog({
     try {
       const path = await bridge.RestoreDatabaseBackup();
       if (path) {
-        setDbPathMessage(`Backup restaurado com sucesso! A aplicação será recarregada.`);
+        setDbPathMessage(t("dialogs.appModals.backupRestored"));
         setTimeout(() => window.location.reload(), 2000);
       }
     } catch (err: any) {
-      setDbPathMessage(`Erro ao restaurar backup: ${err?.message || err}`);
+      setDbPathMessage(t("dialogs.appModals.backupRestoreError", { err: err?.message || String(err) }));
     }
   };
 
@@ -181,14 +181,14 @@ export function SettingsDialog({
     try {
       setSyncing(true);
       setSyncStatus("syncing");
-      setSyncMessage("Restaurando banco da nuvem...");
+      setSyncMessage(t("dialogs.appModals.restoringCloud"));
       const result = await bridge.RestoreFromCloud();
       setSyncStatus("success");
       setSyncMessage(result.message || "");
       setTimeout(() => window.location.reload(), 3000);
     } catch (err: any) {
       setSyncStatus("error");
-      setSyncMessage(`Erro ao restaurar da nuvem: ${err?.message || err}`);
+      setSyncMessage(t("dialogs.appModals.restoreCloudError", { err: err?.message || String(err) }));
     } finally {
       setSyncing(false);
     }
@@ -198,7 +198,7 @@ export function SettingsDialog({
     const bridge = window.go?.main?.App;
     if (!bridge?.BrowseDatabaseDirectory) {
       setDbPathError(true);
-      setDbPathMessage("Seleção nativa de pasta disponível apenas no aplicativo desktop.");
+      setDbPathMessage(t("dialogs.appModals.browseDesktopOnly"));
       return;
     }
     setBrowsingDbDir(true);
@@ -211,7 +211,7 @@ export function SettingsDialog({
       }
     } catch (err: any) {
       setDbPathError(true);
-      setDbPathMessage(`Erro ao selecionar pasta: ${err?.message || err}`);
+      setDbPathMessage(t("dialogs.appModals.browseError", { err: err?.message || String(err) }));
     } finally {
       setBrowsingDbDir(false);
     }
@@ -222,8 +222,8 @@ export function SettingsDialog({
       setDbPathError(false);
       setDbPathMessage(
         isReset
-          ? "O banco de dados já está utilizando o local padrão."
-          : "O banco de dados já está utilizando esse local."
+          ? t("dialogs.appModals.sameDefaultLocation")
+          : t("dialogs.appModals.sameLocation")
       );
       return;
     }
@@ -236,7 +236,7 @@ export function SettingsDialog({
     const trimmed = currentDbPath.trim();
     if (!trimmed) {
       setDbPathError(true);
-      setDbPathMessage("Informe um caminho válido para o banco de dados.");
+      setDbPathMessage(t("dialogs.appModals.invalidDbPath"));
       return;
     }
     const bridge = window.go?.main?.App;
@@ -246,10 +246,10 @@ export function SettingsDialog({
     if (!bridge?.InspectDatabasePathTarget) {
       try {
         await onDbPathChange?.(trimmed, "copy", false);
-        setDbPathMessage("Caminho do banco de dados atualizado com sucesso!");
+        setDbPathMessage(t("dialogs.appModals.dbPathUpdated"));
       } catch (err: any) {
         setDbPathError(true);
-        setDbPathMessage(`Erro ao alterar o caminho do banco: ${err?.message || err}`);
+        setDbPathMessage(t("dialogs.appModals.dbPathChangeError", { err: err?.message || String(err) }));
       }
       return;
     }
@@ -260,7 +260,7 @@ export function SettingsDialog({
       openDbMigrationDialog(info, false);
     } catch (err: any) {
       setDbPathError(true);
-      setDbPathMessage(`Não foi possível validar o destino: ${err?.message || err}`);
+      setDbPathMessage(t("dialogs.appModals.dbPathValidateError", { err: err?.message || String(err) }));
     } finally {
       setInspectingDbPath(false);
     }
@@ -274,10 +274,10 @@ export function SettingsDialog({
     if (!bridge?.InspectDatabasePathTarget) {
       try {
         await onDbPathChange?.("", "copy", true);
-        setDbPathMessage("Local padrão restaurado com sucesso!");
+        setDbPathMessage(t("dialogs.appModals.defaultRestored"));
       } catch (err: any) {
         setDbPathError(true);
-        setDbPathMessage(`Erro ao restaurar local padrão: ${err?.message || err}`);
+        setDbPathMessage(t("dialogs.appModals.defaultRestoreError", { err: err?.message || String(err) }));
       }
       return;
     }
@@ -293,7 +293,7 @@ export function SettingsDialog({
       openDbMigrationDialog(defaultInfo, true);
     } catch (err: any) {
       setDbPathError(true);
-      setDbPathMessage(`Não foi possível inspecionar o local padrão: ${err?.message || err}`);
+      setDbPathMessage(t("dialogs.appModals.defaultInspectError", { err: err?.message || String(err) }));
     } finally {
       setInspectingDbPath(false);
     }
@@ -312,12 +312,12 @@ export function SettingsDialog({
       setDbPathError(false);
       setDbPathMessage(
         dbMigrationDialog.isReset
-          ? "Banco restaurado para o local padrão com sucesso!"
-          : "Local do banco de dados atualizado com sucesso!"
+          ? t("dialogs.appModals.dbMigratedReset")
+          : t("dialogs.appModals.dbMigratedOk")
       );
     } catch (err: any) {
       setDbPathError(true);
-      setDbPathMessage(`Erro ao migrar banco de dados: ${err?.message || err}`);
+      setDbPathMessage(t("dialogs.appModals.dbMigrateError", { err: err?.message || String(err) }));
     } finally {
       setMigratingDbPath(false);
     }
@@ -327,31 +327,31 @@ export function SettingsDialog({
     const bridge = window.go?.main?.App;
     if (!currentTursoURL.trim()) {
       setTestStatus("error");
-      setTestMessage("Informe a URL do banco de dados na nuvem para testar a conexão.");
+      setTestMessage(t("settings.cloud.missingUrl"));
       return;
     }
     if (!currentTursoToken.trim() && !syncConfigured) {
       setTestStatus("error");
-      setTestMessage("Informe o token de acesso da nuvem para testar.");
+      setTestMessage(t("settings.cloud.missingToken"));
       return;
     }
 
     setTesting(true);
     setTestStatus("testing");
-    setTestMessage("Testando conexão com a nuvem...");
+    setTestMessage(t("settings.cloud.testing"));
 
     try {
       if (bridge?.TestTursoConnection) {
         const msg = await bridge.TestTursoConnection(currentTursoURL.trim(), currentTursoToken.trim());
         setTestStatus("success");
-        setTestMessage(msg || "Conexão estabelecida com sucesso!");
+        setTestMessage(msg || t("settings.cloud.testSuccess"));
       } else {
         setTestStatus("success");
-        setTestMessage("Modo web: conexão simulada com sucesso.");
+        setTestMessage(t("settings.cloud.testWebMock"));
       }
     } catch (err: any) {
       setTestStatus("error");
-      setTestMessage(err?.message || err?.toString() || "Falha ao conectar com a nuvem.");
+      setTestMessage(err?.message || err?.toString() || t("settings.cloud.testError"));
     } finally {
       setTesting(false);
     }

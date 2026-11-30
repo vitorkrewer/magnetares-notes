@@ -253,7 +253,7 @@ export function App() {
     const bridge = window.go?.main?.App;
     if (!bridge?.CheckForUpdates) {
       if (!silent) {
-        setUpdateCheckError("Verificação de atualizações disponível apenas no aplicativo desktop.");
+        setUpdateCheckError(t("dialogs.appModals.errUpdateDesktopOnly"));
       }
       return;
     }
@@ -273,7 +273,7 @@ export function App() {
       }
     } catch (error) {
       if (!silent) {
-        setUpdateCheckError(error instanceof Error ? error.message : "Não foi possível verificar atualizações.");
+        setUpdateCheckError(error instanceof Error ? error.message : t("dialogs.appModals.errUpdateCheck"));
       }
     } finally {
       setCheckingUpdates(false);
@@ -934,7 +934,7 @@ export function App() {
 
   const handleSyncWithCloud = async () => {
     if (syncingRef.current) {
-      throw new Error("Uma sincronização já está em andamento.");
+      throw new Error(t("dialogs.appModals.errSyncRunning"));
     }
     syncingRef.current = true;
     setSyncing(true);
@@ -942,10 +942,10 @@ export function App() {
     try {
     const bridge = window.go?.main?.App;
     if (!bridge?.SyncNow) {
-      throw new Error("Sincronização em nuvem está disponível apenas no aplicativo desktop.");
+      throw new Error(t("dialogs.appModals.errSyncDesktopOnly"));
     }
     if (!syncConfiguration.configured) {
-      throw new Error("Conecte a Nuvem em Preferências antes de sincronizar.");
+      throw new Error(t("dialogs.appModals.errSyncConnectFirst"));
     }
     await flushAllPendingNotes();
     const result = await bridge.SyncNow(syncServiceURL);
@@ -1002,12 +1002,12 @@ export function App() {
           void syncRunnerRef.current()
             .then((result) => {
               if (result.conflictNotes?.length) {
-                setSyncNotification({ type: "warning", message: result.message || "Há conflitos preservados para revisar." });
+                setSyncNotification({ type: "warning", message: result.message || t("dialogs.appModals.syncConflictsWarning") });
                 setTimeout(() => setSyncNotification(null), 7000);
               }
             })
             .catch((error: any) => {
-              setSyncNotification({ type: "error", message: error?.message || "Falha na sincronização automática." });
+              setSyncNotification({ type: "error", message: error?.message || t("dialogs.appModals.syncAutoError") });
               setTimeout(() => setSyncNotification(null), 7000);
             });
         }
@@ -1044,10 +1044,10 @@ export function App() {
     setConflicts(currentConflicts);
     setConflictsOpen(currentConflicts.length > 0);
     const message = resolution === "local"
-      ? "Sua versão foi mantida e será enviada à nuvem."
+      ? t("dialogs.appModals.conflictKeptLocal")
       : resolution === "remote"
-        ? "A versão da nuvem foi restaurada nesta máquina."
-        : "As versões local e da nuvem foram mescladas em uma única nota e serão sincronizadas.";
+        ? t("dialogs.appModals.conflictUsedRemote")
+        : t("dialogs.appModals.conflictMerged");
     setSyncNotification({ type: "success", message });
     setTimeout(() => setSyncNotification(null), 5000);
   };
@@ -1055,7 +1055,7 @@ export function App() {
   const handleSaveSyncConfiguration = async (databaseURL: string, authToken: string) => {
     const bridge = window.go?.main?.App;
     if (!bridge?.SaveSyncConfiguration) {
-      throw new Error("Configuração de nuvem está disponível apenas no aplicativo desktop.");
+      throw new Error(t("dialogs.appModals.errCloudDesktopOnly"));
     }
     const configuration = await bridge.SaveSyncConfiguration(databaseURL, authToken);
     setSyncConfiguration(configuration);
@@ -1064,7 +1064,7 @@ export function App() {
   const handleSaveAutoSyncInterval = async (minutes: number) => {
     const bridge = window.go?.main?.App;
     if (!bridge?.SaveAutoSyncInterval) {
-      throw new Error("Configuração automática disponível apenas no aplicativo desktop.");
+      throw new Error(t("dialogs.appModals.errAutoSyncDesktopOnly"));
     }
     const configuration = await bridge.SaveAutoSyncInterval(minutes);
     setSyncConfiguration(configuration);
@@ -1072,16 +1072,16 @@ export function App() {
 
   const handleQuickSync = async () => {
     if (syncingRef.current) return;
-    setSyncNotification({ type: "info", message: "Sincronizando notas com a nuvem..." });
+    setSyncNotification({ type: "info", message: t("settings.cloud.syncing") });
     try {
       const result = await handleSyncWithCloud();
       const msg = result?.message || (result?.uploaded !== undefined
-        ? `Sincronização concluída: ${result.uploaded} enviadas, ${result.downloaded} recebidas, ${result.conflicts} conflitos.`
-        : "Sincronização concluída com sucesso!");
+        ? t("settings.cloud.syncSummary", { uploaded: result.uploaded, downloaded: result.downloaded, conflicts: result.conflicts })
+        : t("settings.cloud.syncSuccess"));
       setSyncNotification({ type: result?.conflictNotes?.length ? "warning" : "success", message: msg });
       setTimeout(() => setSyncNotification(null), 5000);
     } catch (err: any) {
-      const errorMsg = err?.message || err?.toString() || "Falha ao sincronizar com a nuvem.";
+      const errorMsg = err?.message || err?.toString() || t("settings.cloud.syncError");
       setSyncNotification({ type: "error", message: errorMsg });
       setTimeout(() => setSyncNotification(null), 7000);
     }
@@ -1687,11 +1687,11 @@ export function App() {
   }, []);
 
   const emptyTitle = query
-    ? "Nenhuma nota encontrada"
-    : view === "deleted" ? "Nenhuma nota apagada" : "Nenhuma nota ainda";
+    ? t("modules.connections.noNotesFound")
+    : view === "deleted" ? t("dialogs.appModals.noDeletedNotes") : t("dialogs.appModals.noNoteSelected");
   const emptyDescription = query
-    ? "Tente buscar outro termo."
-    : view === "deleted" ? "As notas movidas para a lixeira aparecerão aqui." : "Crie uma nota para começar.";
+    ? t("modules.stickers.emptySearchDesc")
+    : view === "deleted" ? t("dialogs.appModals.emptyTrashHint") : t("dialogs.appModals.createNoteHint");
 
   const handleDeleteFolder = async (folder: FolderRecord) => {
     if (folder.id === "folder-default") return;
@@ -3125,14 +3125,14 @@ export function App() {
                 ) : (
                   <>
                     {view !== "deleted" && !(active.bodyText ?? "").trim() && (
-                      <div className="empty-note-template-bar" role="region" aria-label="Sugestões rápidas de templates">
+                      <div className="empty-note-template-bar" role="region" aria-label={t("dialogs.appModals.quickTemplatesAria")}>
                         <button
                           type="button"
                           className="empty-note-template-trigger"
                           onClick={() => setTemplatesModalOpen(true)}
                         >
                           <LayoutTemplate size={14} aria-hidden="true" />
-                          <span>Usar um template</span>
+                          <span>{t("dialogs.appModals.useTemplateBtn")}</span>
                         </button>
                         <div className="empty-note-template-quick-chips">
                           {BUILTIN_NOTE_TEMPLATES.filter((t) =>

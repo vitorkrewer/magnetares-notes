@@ -376,7 +376,7 @@ export function NoteTemplatesModal({
 
   const openSaveCurrentForm = () => {
     if (!activeNote) return;
-    setTplName(activeNote.title?.trim() ? `Modelo: ${activeNote.title.trim()}` : "");
+    setTplName(activeNote.title?.trim() ? t("templates.modal.defaultNamePrefix", { title: activeNote.title.trim() }) : "");
     setTplDefaultTitle(activeNote.title?.trim() || "");
     setTplDescription("");
     setTplCategory("corporate");
@@ -388,7 +388,7 @@ export function NoteTemplatesModal({
     event.preventDefault();
     if (!activeNote) return;
     if (!tplName.trim()) {
-      setTplError("Informe um nome para o template.");
+      setTplError(t("templates.modal.errNameRequired"));
       return;
     }
     setTplSaving(true);
@@ -397,7 +397,7 @@ export function NoteTemplatesModal({
       const saved = await onSaveCustomTemplate({
         name: tplName.trim(),
         description:
-          tplDescription.trim() || "Modelo personalizado salvo a partir de uma nota.",
+          tplDescription.trim() || t("templates.modal.defaultCustomDesc"),
         category: tplCategory,
         defaultTitle: tplDefaultTitle.trim() || tplName.trim(),
         body: activeNote.body || "",
@@ -410,7 +410,7 @@ export function NoteTemplatesModal({
       }
     } catch (err) {
       setTplError(
-        err instanceof Error ? err.message : "Não foi possível salvar o template."
+        err instanceof Error ? err.message : t("templates.modal.errSave")
       );
     } finally {
       setTplSaving(false);
@@ -437,7 +437,7 @@ export function NoteTemplatesModal({
         className="templates-modal"
         role="dialog"
         aria-modal="true"
-        aria-label="Galeria de Templates de Notas"
+        aria-label={t("templates.modal.dialogAria")}
       >
         <header className="templates-modal-header">
           <div className="templates-modal-title-group">
@@ -445,9 +445,9 @@ export function NoteTemplatesModal({
               <LayoutTemplate size={18} aria-hidden="true" />
             </div>
             <div>
-              <h2>Galeria de Templates</h2>
+              <h2>{t("templates.modal.title")}</h2>
               <p>
-                {BUILTIN_NOTE_TEMPLATES.length} modelos prontos em 10 áreas do conhecimento + biblioteca pessoal
+                {t("templates.modal.subtitle", { count: BUILTIN_NOTE_TEMPLATES.length })}
               </p>
             </div>
           </div>
@@ -458,18 +458,18 @@ export function NoteTemplatesModal({
                 type="button"
                 className="templates-save-current-btn"
                 onClick={openSaveCurrentForm}
-                title="Salvar o conteúdo desta nota como um novo template reutilizável"
+                title={t("templates.modal.saveCurrentTitle")}
               >
                 <Plus size={14} aria-hidden="true" />
-                <span>Salvar nota como template</span>
+                <span>{t("templates.modal.saveCurrentBtn")}</span>
               </button>
             )}
             <button
               type="button"
               className="icon-button"
               onClick={onClose}
-              title="Fechar galeria (Esc)"
-              aria-label="Fechar galeria de templates"
+              title={t("templates.modal.closeEsc")}
+              aria-label={t("templates.modal.closeAria")}
             >
               <X size={16} aria-hidden="true" />
             </button>
@@ -481,64 +481,64 @@ export function NoteTemplatesModal({
             <div className="templates-create-intro">
               <Sparkles size={16} aria-hidden="true" />
               <div>
-                <strong>Salvar nota atual como template personalizado</strong>
+                <strong>{t("templates.modal.createTitle")}</strong>
                 <p>
-                  Toda a formatação TipTap (tabelas, checklists, callouts, diagramas e fórmulas) será preservada em <em>Meus Templates</em>.
+                  {t("templates.modal.createDescPrefix")} <em>{t("templates.categories.custom")}</em>.
                 </p>
               </div>
             </div>
 
             <div className="templates-form-grid">
               <label className="templates-form-field">
-                <span>Nome do template *</span>
+                <span>{t("templates.modal.nameLabel")}</span>
                 <input
                   type="text"
                   value={tplName}
                   onChange={(e) => setTplName(e.target.value)}
-                  placeholder="Ex.: Pauta Semanal do Comitê"
+                  placeholder={t("templates.modal.namePlaceholder")}
                   autoFocus
                 />
               </label>
 
               <label className="templates-form-field">
-                <span>Área do conhecimento / Categoria</span>
+                <span>{t("templates.modal.categoryLabel")}</span>
                 <CustomSelect
                   value={tplCategory}
                   options={[
-                    { value: "corporate", label: "Corporativo & Reuniões" },
-                    { value: "product", label: "Produto & PO" },
-                    { value: "briefings", label: "Briefings & Projetos" },
-                    { value: "health", label: "Saúde & Clínica" },
-                    { value: "engineering", label: "Exatas & Engenharia" },
-                    { value: "legal", label: "Jurídico & Negócios" },
-                    { value: "education", label: "Educação & Ensino" },
-                    { value: "creative", label: "Criativo & Mídia" },
-                    { value: "academic", label: "Acadêmico & Pesquisa" },
-                    { value: "personal", label: "Pessoal & Diário" },
-                    { value: "custom", label: "Meus Templates" },
+                    { value: "corporate", label: t("templates.categories.corporate") },
+                    { value: "product", label: t("templates.categories.product") },
+                    { value: "briefings", label: t("templates.categories.briefings") },
+                    { value: "health", label: t("templates.categories.health") },
+                    { value: "engineering", label: t("templates.categories.engineering") },
+                    { value: "legal", label: t("templates.categories.legal") },
+                    { value: "education", label: t("templates.categories.education") },
+                    { value: "creative", label: t("templates.categories.creative") },
+                    { value: "academic", label: t("templates.categories.academic") },
+                    { value: "personal", label: t("templates.categories.personal") },
+                    { value: "custom", label: t("templates.categories.custom") },
                   ]}
                   onChange={(val) => setTplCategory(val as NoteTemplateCategory)}
-                  ariaLabel="Categoria do template"
+                  ariaLabel={t("templates.modal.categoryAria")}
                 />
               </label>
 
               <label className="templates-form-field full">
-                <span>Título padrão ao criar nota (opcional — aceita {"{{hoje}}"})</span>
+                <span>{t("templates.modal.defaultTitleLabel")}</span>
                 <input
                   type="text"
                   value={tplDefaultTitle}
                   onChange={(e) => setTplDefaultTitle(e.target.value)}
-                  placeholder="Ex.: Reunião Comitê — {{hoje}}"
+                  placeholder={t("templates.modal.defaultTitlePlaceholder")}
                 />
               </label>
 
               <label className="templates-form-field full">
-                <span>Descrição curta</span>
+                <span>{t("templates.modal.descLabel")}</span>
                 <input
                   type="text"
                   value={tplDescription}
                   onChange={(e) => setTplDescription(e.target.value)}
-                  placeholder="Para que serve este modelo e quando usá-lo..."
+                  placeholder={t("templates.modal.descPlaceholder")}
                 />
               </label>
             </div>
