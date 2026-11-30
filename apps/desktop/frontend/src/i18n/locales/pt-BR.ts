@@ -148,7 +148,9 @@ export const ptBR = {
       ptBRDesc: "Idioma nativo completo",
       enTitle: "English",
       enDesc: "Interface, settings & dates in English",
-      comingSoonNote: "Espanhol (ES) será adicionado na próxima etapa usando a mesma estrutura.",
+      esTitle: "Español",
+      esDesc: "Interfaz, configuración y fechas en Español",
+      comingSoonNote: "Idioma detectado automaticamente pelo sistema na primeira abertura. Você pode alternar a qualquer momento.",
     },
     storage: {
       title: "Local do banco de dados SQLite",

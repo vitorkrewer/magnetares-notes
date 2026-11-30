@@ -28,10 +28,10 @@ A diferencia de las aplicaciones exclusivamente en la nube que encierran tus dat
 
 ## 3. Cambio de Idioma (Novedad en v2.2.0)
 
-A partir de la versión **v2.2.0**, Magnetares Notes incluye soporte nativo de interfaz en **Portugués (Brasil)** e **Inglés** dentro de la aplicación de escritorio (con expansión a Español planificada para el próximo ciclo):
+A partir de la versión **v2.2.0**, Magnetares Notes incluye soporte nativo de interfaz en **Portugués (Brasil)**, **Inglés** y **Español** dentro de la aplicación de escritorio, con detección automática según el idioma del sistema operativo:
 
 1. Abre **Configuración** (ícono de engranaje en la esquina inferior izquierda).
-2. En **Idioma / Language**, elige **Português (Brasil)** o **English**.
+2. En **Idioma**, elige **Português (Brasil)**, **English** o **Español**.
 3. Toda la interfaz —barra lateral, barra de herramientas, panel de elementos vinculados, diálogos y galería de plantillas— se actualiza al instante sin reiniciar la app.
 
 > [!NOTE]

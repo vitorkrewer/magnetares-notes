@@ -719,8 +719,8 @@
               <span class="badge-latest">🚀 Próxima Versão (Em Preparação)</span>
             </div>
             <p class="release-headline">
-              Internacionalização Nativa do App Desktop (PT-BR + Inglês), Portal Oficial e Guias de Uso em 3 Idiomas
-              (PT / EN / ES) e Ciclo de Endurecimento de Segurança (KaTeX, URLs, Prototype Pollution e DOMPurify)
+              Internacionalização Nativa do App Desktop (PT-BR, Inglês e Espanhol) com Detecção Automática de Idioma,
+              Portal Oficial e Guias de Uso em 3 Idiomas (PT / EN / ES) e Ciclo de Endurecimento de Segurança
             </p>
             <div class="release-date">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -740,10 +740,10 @@
         <div class="highlights-grid">
           <div class="highlight-card">
             <span class="highlight-icon">🌐</span>
-            <h4>App Desktop Bilíngue (PT-BR + EN)</h4>
-            <p>Motor i18n próprio, tipado e sem dependências com troca instantânea em Configurações, carregamento sob
-              demanda do pacote inglês (~14,8 kB gzip) e 100% da interface traduzida (incluindo Itens Vinculados,
-              Grafo, Fluxo de Ideias, Monaco, Templates e Modais).</p>
+            <h4>App Desktop Trilíngue (PT-BR / EN / ES)</h4>
+            <p>Motor i18n próprio, tipado e sem dependências com detecção automática pelo idioma do sistema, troca
+              instantânea em Configurações, carregamento sob demanda de inglês (~14,8 kB gzip) e espanhol (~16,6 kB
+              gzip) e 100% da interface traduzida.</p>
           </div>
           <div class="highlight-card">
             <span class="highlight-icon">📚</span>
@@ -775,9 +775,10 @@
           </div>
           <div class="highlight-card">
             <span class="highlight-icon">🧭</span>
-            <h4>Próxima Etapa: Espanhol no App</h4>
-            <p>Com a fundação i18n e os guias trilíngues concluídos, o próximo passo antes do empacotamento final da
-              v2.2.0 é adicionar o pacote de idioma Espanhol (<code>es.ts</code>) ao aplicativo desktop.</p>
+            <h4>Detecção Automática Sem Rastreamento</h4>
+            <p>Tanto o App Desktop quanto o Portal Oficial iniciam automaticamente no idioma do sistema/navegador no
+              primeiro acesso (com fallback internacional para Inglês), preservando 100% a escolha manual e zero
+              telemetria.</p>
           </div>
         </div>
       </article>

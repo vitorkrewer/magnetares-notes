@@ -150,7 +150,9 @@ export const en: TranslationDictionary = {
       ptBRDesc: "Complete native Portuguese",
       enTitle: "English",
       enDesc: "Interface, settings & dates in English",
-      comingSoonNote: "Spanish (ES) will be added in the next milestone using the same i18n architecture.",
+      esTitle: "Español",
+      esDesc: "Interfaz, configuración y fechas en Español",
+      comingSoonNote: "Language is automatically detected from your OS on first launch. You can switch anytime.",
     },
     storage: {
       title: "SQLite database location",

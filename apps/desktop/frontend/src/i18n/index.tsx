@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
 import { ptBR, type TranslationDictionary } from "./locales/pt-BR";
 
-export type AppLocale = "pt-BR" | "en";
+export type AppLocale = "pt-BR" | "en" | "es";
 
 const LOCALE_STORAGE_KEY = "magnetares:locale";
 
@@ -18,13 +18,18 @@ async function loadLocaleDictionary(locale: AppLocale): Promise<TranslationDicti
     localeCache.en = mod.en;
     return mod.en;
   }
+  if (locale === "es") {
+    const mod = await import("./locales/es");
+    localeCache.es = mod.es;
+    return mod.es;
+  }
   return ptBR;
 }
 
 export function detectInitialLocale(): AppLocale {
   try {
     const saved = window.localStorage.getItem(LOCALE_STORAGE_KEY);
-    if (saved === "pt-BR" || saved === "en") {
+    if (saved === "pt-BR" || saved === "en" || saved === "es") {
       return saved;
     }
   } catch {
@@ -53,12 +58,15 @@ export function detectInitialLocale(): AppLocale {
     if (lang.startsWith("pt")) {
       return "pt-BR";
     }
+    if (lang.startsWith("es")) {
+      return "es";
+    }
     if (lang.startsWith("en")) {
       return "en";
     }
   }
 
-  // Fallback internacional para idiomas fora de PT (ex.: FR, DE, JA) -> Inglês
+  // Fallback internacional para idiomas fora de PT/ES (ex.: FR, DE, JA) -> Inglês
   return candidates.length > 0 ? "en" : "pt-BR";
 }
 

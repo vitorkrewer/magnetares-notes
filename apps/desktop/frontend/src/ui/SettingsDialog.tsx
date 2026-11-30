@@ -505,6 +505,15 @@ export function SettingsDialog({
                   <strong>{t("settings.language.enTitle")}</strong>
                   <span>{t("settings.language.enDesc")}</span>
                 </button>
+                <button
+                  type="button"
+                  className={`theme-card ${locale === "es" ? "selected" : ""}`}
+                  onClick={() => setLocale("es")}
+                >
+                  <Globe aria-hidden="true" />
+                  <strong>{t("settings.language.esTitle")}</strong>
+                  <span>{t("settings.language.esDesc")}</span>
+                </button>
               </div>
               <p className="settings-desc" style={{ marginTop: 10, fontSize: 12, opacity: 0.8 }}>
                 {t("settings.language.comingSoonNote")}
