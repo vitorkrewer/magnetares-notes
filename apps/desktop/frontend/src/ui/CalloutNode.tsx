@@ -2,6 +2,7 @@ import { useState } from "react";
 import { mergeAttributes, Node } from "@tiptap/core";
 import { NodeViewWrapper, NodeViewContent, ReactNodeViewRenderer, type NodeViewProps } from "@tiptap/react";
 import { Lightbulb, GraduationCap, FlaskConical, AlertTriangle, Zap, Trash2, ChevronDown } from "lucide-react";
+import { useI18n } from "../i18n";
 
 export type CalloutType = "info" | "theorem" | "experiment" | "warning" | "example";
 
@@ -44,10 +45,12 @@ export const CALLOUT_CONFIG: Record<CalloutType, { label: string; icon: typeof L
 };
 
 function CalloutView({ node, updateAttributes, deleteNode, selected }: NodeViewProps) {
+  const { t } = useI18n();
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const currentType = (node.attrs.type as CalloutType) || "info";
   const config = CALLOUT_CONFIG[currentType] || CALLOUT_CONFIG.info;
   const IconComponent = config.icon;
+  const getCalloutLabel = (typeKey: CalloutType) => t(`dialogs.editorNodes.callout.${typeKey}`);
 
   const selectType = (type: CalloutType) => {
     updateAttributes({ type });
@@ -67,10 +70,10 @@ function CalloutView({ node, updateAttributes, deleteNode, selected }: NodeViewP
             type="button"
             className="callout-type-btn"
             onClick={() => setDropdownOpen((prev) => !prev)}
-            title="Alterar tipo de destaque acadêmico"
+            title={t("dialogs.editorNodes.callout.changeTypeTitle")}
           >
             <IconComponent size={16} className="callout-icon" />
-            <span className="callout-label">{config.label}</span>
+            <span className="callout-label">{getCalloutLabel(currentType)}</span>
             <ChevronDown size={12} className="callout-chevron" />
           </button>
 
@@ -87,7 +90,7 @@ function CalloutView({ node, updateAttributes, deleteNode, selected }: NodeViewP
                     onClick={() => selectType(typeKey)}
                   >
                     <ItemIcon size={14} />
-                    <span>{item.label}</span>
+                    <span>{getCalloutLabel(typeKey)}</span>
                   </button>
                 );
               })}
@@ -99,7 +102,7 @@ function CalloutView({ node, updateAttributes, deleteNode, selected }: NodeViewP
           type="button"
           className="callout-delete-btn"
           onClick={deleteNode}
-          title="Remover caixa de destaque"
+          title={t("dialogs.editorNodes.callout.removeTitle")}
         >
           <Trash2 size={13} />
         </button>

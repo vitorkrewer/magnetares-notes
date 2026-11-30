@@ -2,6 +2,7 @@ import type { MouseEvent as ReactMouseEvent } from "react";
 import { mergeAttributes, Node } from "@tiptap/core";
 import { NodeViewWrapper, ReactNodeViewRenderer, type NodeViewProps } from "@tiptap/react";
 import { FileText, Link2 } from "lucide-react";
+import { useI18n } from "../i18n";
 
 export type NoteLinkMeta = {
   id: string;
@@ -15,11 +16,12 @@ export type NoteLinkStorage = {
 };
 
 function NoteLinkChipView({ node, editor, selected }: NodeViewProps) {
+  const { t } = useI18n();
   const noteId = String(node.attrs.noteId || "").trim();
   const storedTitle = String(node.attrs.title || "").trim();
   const storage = (editor?.storage as { noteLink?: NoteLinkStorage } | undefined)?.noteLink;
   const resolved = noteId ? storage?.resolveNoteMeta?.(noteId) : undefined;
-  const displayTitle = resolved?.title?.trim() || storedTitle || "Nota sem título";
+  const displayTitle = resolved?.title?.trim() || storedTitle || t("dialogs.editorNodes.noteLink.untitled");
   const isMissing = Boolean(storage?.resolveNoteMeta && noteId && !resolved);
 
   const handleClick = (event: ReactMouseEvent<HTMLButtonElement>) => {
@@ -39,10 +41,10 @@ function NoteLinkChipView({ node, editor, selected }: NodeViewProps) {
         onClick={handleClick}
         title={
           isMissing
-            ? "Nota referenciada não encontrada ou na lixeira"
-            : `${displayTitle}${resolved?.folder ? ` (${resolved.folder})` : ""} · Clique para abrir em janela separada (Ctrl+clique para navegar)`
+            ? t("dialogs.editorNodes.noteLink.missingTitle")
+            : `${displayTitle}${resolved?.folder ? ` (${resolved.folder})` : ""} · ${t("dialogs.editorNodes.noteLink.openHint")}`
         }
-        aria-label={`Vínculo para nota ${displayTitle}`}
+        aria-label={t("dialogs.editorNodes.noteLink.ariaLabel", { title: displayTitle })}
       >
         {isMissing ? (
           <Link2 size={12} className="note-link-chip-icon" aria-hidden="true" />

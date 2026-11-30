@@ -3,6 +3,7 @@ import { mergeAttributes, Node } from "@tiptap/core";
 import { NodeViewWrapper, ReactNodeViewRenderer, type NodeViewProps } from "@tiptap/react";
 import { Check, X } from "lucide-react";
 import { evaluate, format } from "mathjs";
+import { useI18n } from "../i18n";
 
 export type CalculationAttributes = {
   expression: string;
@@ -41,6 +42,7 @@ export function calculateExpression(expression: string): CalculationAttributes {
 }
 
 function CalculationView({ node, selected, updateAttributes }: NodeViewProps) {
+  const { t } = useI18n();
   const [editing, setEditing] = useState(false);
   const [expression, setExpression] = useState(node.attrs.expression as string);
   const [error, setError] = useState("");
@@ -52,17 +54,17 @@ function CalculationView({ node, selected, updateAttributes }: NodeViewProps) {
       setError("");
       setEditing(false);
     } catch (calculationError) {
-      setError(calculationError instanceof Error ? calculationError.message : "Expressão inválida.");
+      setError(calculationError instanceof Error ? calculationError.message : t("dialogs.editorNodes.calc.invalidExpr"));
     }
   };
 
   return (
-    <NodeViewWrapper as="span" className={`calculation ${selected ? "selected" : ""} ${editing ? "editing" : ""}`} data-calculation="" onDoubleClick={() => setEditing(true)} title="Duplo clique para editar o cálculo">
+    <NodeViewWrapper as="span" className={`calculation ${selected ? "selected" : ""} ${editing ? "editing" : ""}`} data-calculation="" onDoubleClick={() => setEditing(true)} title={t("dialogs.editorNodes.calc.doubleClickEdit")}>
       {editing ? (
         <form className="calculation-inline-form" onSubmit={saveCalculation}>
-          <input autoFocus value={expression} onChange={(event) => setExpression(event.target.value)} onKeyDown={(event) => event.key === "Escape" && setEditing(false)} aria-label="Editar expressão matemática" aria-invalid={Boolean(error)} />
-          <button type="submit" aria-label="Salvar cálculo" title="Salvar cálculo"><Check aria-hidden="true" /></button>
-          <button type="button" onClick={() => setEditing(false)} aria-label="Cancelar edição" title="Cancelar"><X aria-hidden="true" /></button>
+          <input autoFocus value={expression} onChange={(event) => setExpression(event.target.value)} onKeyDown={(event) => event.key === "Escape" && setEditing(false)} aria-label={t("dialogs.editorNodes.calc.editExprAria")} aria-invalid={Boolean(error)} />
+          <button type="submit" aria-label={t("dialogs.editorNodes.calc.saveCalc")} title={t("dialogs.editorNodes.calc.saveCalc")}><Check aria-hidden="true" /></button>
+          <button type="button" onClick={() => setEditing(false)} aria-label={t("dialogs.editorNodes.calc.cancelEdit")} title={t("common.cancel")}><X aria-hidden="true" /></button>
           {error && <span className="calculation-error" role="alert">{error}</span>}
         </form>
       ) : (

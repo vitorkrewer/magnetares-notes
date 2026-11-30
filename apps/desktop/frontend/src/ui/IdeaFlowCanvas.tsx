@@ -46,6 +46,7 @@ import {
 } from "./ideaFlowGeometry";
 import { base64ToPngBlob, exportIdeaFlowToPngBase64 } from "./ideaFlowPngExport";
 import { IdeaNodeLinkModal, IdeaReferenceKind, IdeaReferenceSelection } from "./IdeaNodeLinkModal";
+import { useI18n } from "../i18n";
 import {
   IdeaEdgeRecord,
   IdeaFlowGraphRecord,
@@ -197,6 +198,7 @@ export function IdeaFlowCanvas({
     zoom: clampZoom(flow.viewportZoom || 1),
   });
   const [loading, setLoading] = useState(true);
+  const { t } = useI18n();
   const [saveStatus, setSaveStatus] = useState<SaveStatus>("saved");
   const [error, setError] = useState("");
   const [exportNotice, setExportNotice] = useState("");
@@ -978,15 +980,15 @@ export function IdeaFlowCanvas({
       if (bridge?.ExportIdeaFlowPNG) {
         const savedPath = await bridge.ExportIdeaFlowPNG(`${safeName}.png`, base64);
         if (savedPath) {
-          setExportNotice("PNG exportado com sucesso!");
+          setExportNotice(t("modules.ideas.canvas.pngExported"));
         }
       } else {
         downloadBlob(`${safeName}.png`, base64ToPngBlob(base64));
-        setExportNotice("PNG baixado com sucesso!");
+        setExportNotice(t("modules.ideas.canvas.pngDownloaded"));
       }
       window.setTimeout(() => setExportNotice(""), 3200);
     } catch (err: any) {
-      setError(err?.message || "Não foi possível exportar a imagem PNG.");
+      setError(err?.message || t("modules.ideas.canvas.pngError"));
     } finally {
       setExportingPng(false);
     }
@@ -1194,9 +1196,9 @@ export function IdeaFlowCanvas({
                       node.linkedId
                     );
                   }}
-                  title={`Abrir ${node.linkedLabel || refMeta.label}`}
+                  title={t("modules.ideas.canvas.openRefTitle", { label: node.linkedLabel || refMeta.label })}
                 >
-                  <span>Abrir</span>
+                  <span>{t("modules.ideas.canvas.openRefBtn")}</span>
                   <ExternalLink size={11} aria-hidden="true" />
                 </button>
               )}
@@ -1205,7 +1207,7 @@ export function IdeaFlowCanvas({
 
           {isDecision && !isReference && (
             <span className="idea-node-kind-tag" style={{ color: nodeColor }}>
-              DECISÃO
+              {t("modules.ideas.canvas.decisionTag")}
             </span>
           )}
 
@@ -1230,7 +1232,7 @@ export function IdeaFlowCanvas({
             />
           ) : (
             <div className="idea-node-title">
-              {node.label || node.linkedLabel || "Sem título"}
+              {node.label || node.linkedLabel || t("editor.untitled")}
             </div>
           )}
 
@@ -1253,8 +1255,8 @@ export function IdeaFlowCanvas({
             key={side}
             type="button"
             className={`idea-node-handle handle-${side}`}
-            aria-label={`Conectar pelo lado ${side}`}
-            title="Arraste para conectar a outro nó"
+            aria-label={t("modules.ideas.canvas.connectSideAria", { side })}
+            title={t("modules.ideas.canvas.dragConnectTitle")}
             onMouseDown={(e) => handleHandleMouseDown(e, node, side)}
           />
         ))}
@@ -1263,7 +1265,7 @@ export function IdeaFlowCanvas({
         {isSelected && (
           <div
             className="idea-node-resize"
-            title="Arraste para redimensionar"
+            title={t("modules.ideas.canvas.dragResizeTitle")}
             onMouseDown={(e) => handleResizeMouseDown(e, node)}
           />
         )}
@@ -1274,7 +1276,7 @@ export function IdeaFlowCanvas({
   return (
     <section
       className="idea-canvas-shell"
-      aria-label={`Fluxo de ideias: ${flow.title}`}
+      aria-label={t("modules.ideas.canvas.shellAria", { title: flow.title })}
     >
       {/* Top Toolbar */}
       <header className="idea-canvas-header">
@@ -1284,8 +1286,8 @@ export function IdeaFlowCanvas({
               type="button"
               className="icon-button"
               onClick={onOpenSidebar}
-              title="Mostrar barra lateral"
-              aria-label="Mostrar barra lateral"
+              title={t("noteList.showSidebar")}
+              aria-label={t("noteList.showSidebar")}
             >
               <ChevronRight aria-hidden="true" />
             </button>
@@ -1294,10 +1296,10 @@ export function IdeaFlowCanvas({
             type="button"
             className="idea-back-button"
             onClick={onBack}
-            title="Voltar para Fluxos"
+            title={t("modules.ideas.canvas.backTitle")}
           >
             <ArrowLeft size={15} aria-hidden="true" />
-            <span>Voltar</span>
+            <span>{t("modules.ideas.canvas.backBtn")}</span>
           </button>
 
           <div className="idea-canvas-title-group">
@@ -1312,70 +1314,70 @@ export function IdeaFlowCanvas({
             </div>
             <span className={`idea-save-pill ${saveStatus}`}>
               {saveStatus === "saving"
-                ? "Salvando..."
+                ? t("modules.ideas.canvas.saving")
                 : saveStatus === "error"
-                ? "Erro ao salvar"
-                : "Salvo"}
+                ? t("modules.ideas.canvas.saveError")
+                : t("modules.ideas.canvas.saved")}
             </span>
           </div>
         </div>
 
         {/* Quick Node Creation Toolbar */}
-        <div className="idea-canvas-tools" role="toolbar" aria-label="Ferramentas do canvas">
+        <div className="idea-canvas-tools" role="toolbar" aria-label={t("modules.ideas.canvas.toolbarAria")}>
           <div className="idea-tool-group">
             <button
               type="button"
               className="idea-tool-btn"
               onClick={() => addNode("root")}
-              title="Adicionar Tópico Central"
+              title={t("modules.ideas.canvas.addRootTitle")}
             >
               <Target size={13} aria-hidden="true" />
-              <span>+ Tópico Central</span>
+              <span>{t("modules.ideas.canvas.addRootBtn")}</span>
             </button>
             <button
               type="button"
               className="idea-tool-btn"
               onClick={() => addNode("idea")}
-              title="Adicionar Ideia"
+              title={t("modules.ideas.canvas.addIdeaTitle")}
             >
               <Sparkles size={13} aria-hidden="true" />
-              <span>+ Ideia</span>
+              <span>{t("modules.ideas.canvas.addIdeaBtn")}</span>
             </button>
             <button
               type="button"
               className="idea-tool-btn"
               onClick={() => addNode("decision")}
-              title="Adicionar Decisão"
+              title={t("modules.ideas.canvas.addDecisionTitle")}
             >
               <GitBranch size={13} aria-hidden="true" />
-              <span>+ Decisão</span>
+              <span>{t("modules.ideas.canvas.addDecisionBtn")}</span>
             </button>
             <button
               type="button"
               className="idea-tool-btn"
               onClick={() => addNode("note")}
-              title="Adicionar Anotação"
+              title={t("modules.ideas.canvas.addNoteTitle")}
             >
               <FileText size={13} aria-hidden="true" />
-              <span>+ Anotação</span>
+              <span>{t("modules.ideas.canvas.addNoteBtn")}</span>
             </button>
             <button
               type="button"
               className="idea-tool-btn"
               onClick={() => addNode("group")}
-              title="Adicionar Grupo"
+              title={t("modules.ideas.canvas.addGroupTitle")}
             >
               <SquareDashed size={13} aria-hidden="true" />
-              <span>+ Grupo</span>
+              <span>{t("modules.ideas.canvas.addGroupBtn")}</span>
             </button>
             <button
               type="button"
               className="idea-tool-btn accent"
               onClick={() => setLinkModalState({ mode: "create" })}
-              title="Vincular Nota, Lista de Tarefas ou Stickers"
+              title={t("modules.ideas.canvas.addRefTitle")}
             >
               <Link2 size={13} aria-hidden="true" />
-              <span>+ Referência Magnetares</span>
+              <span>{t("modules.ideas.canvas.addRefBtn")}</span>
             </button>
           </div>
 
@@ -1386,8 +1388,8 @@ export function IdeaFlowCanvas({
               type="button"
               className={`idea-tool-icon-btn ${toolMode === "select" ? "active" : ""}`}
               onClick={() => setToolMode("select")}
-              title="Selecionar"
-              aria-label="Ferramenta Selecionar"
+              title={t("modules.ideas.canvas.toolSelect")}
+              aria-label={t("modules.ideas.canvas.toolSelectAria")}
             >
               <MousePointer2 size={14} aria-hidden="true" />
             </button>
@@ -1395,8 +1397,8 @@ export function IdeaFlowCanvas({
               type="button"
               className={`idea-tool-icon-btn ${toolMode === "pan" ? "active" : ""}`}
               onClick={() => setToolMode("pan")}
-              title="Mover (Mão) — ou segure Espaço"
-              aria-label="Ferramenta Mover"
+              title={t("modules.ideas.canvas.toolPan")}
+              aria-label={t("modules.ideas.canvas.toolPanAria")}
             >
               <Hand size={14} aria-hidden="true" />
             </button>
@@ -1404,8 +1406,8 @@ export function IdeaFlowCanvas({
               type="button"
               className={`idea-tool-icon-btn ${snapToGrid ? "active" : ""}`}
               onClick={() => setSnapToGrid((v) => !v)}
-              title="Snap Grade (16px)"
-              aria-label="Alternar Snap na Grade"
+              title={t("modules.ideas.canvas.snapGrid")}
+              aria-label={t("modules.ideas.canvas.snapGridAria")}
             >
               <Grid size={14} aria-hidden="true" />
             </button>
@@ -1419,8 +1421,8 @@ export function IdeaFlowCanvas({
               className="idea-tool-icon-btn"
               onClick={handleUndo}
               disabled={undoStack.length === 0}
-              title="Desfazer (Ctrl+Z)"
-              aria-label="Desfazer"
+              title={t("modules.ideas.canvas.undoTitle")}
+              aria-label={t("modules.ideas.canvas.undoAria")}
             >
               <Undo2 size={14} aria-hidden="true" />
             </button>
@@ -1429,8 +1431,8 @@ export function IdeaFlowCanvas({
               className="idea-tool-icon-btn"
               onClick={handleRedo}
               disabled={redoStack.length === 0}
-              title="Refazer (Ctrl+Y)"
-              aria-label="Refazer"
+              title={t("modules.ideas.canvas.redoTitle")}
+              aria-label={t("modules.ideas.canvas.redoAria")}
             >
               <Redo2 size={14} aria-hidden="true" />
             </button>
@@ -1445,20 +1447,20 @@ export function IdeaFlowCanvas({
               void persistGraph(nodesRef.current, edgesRef.current, viewportRef.current)
             }
             disabled={loading || saveStatus === "saving"}
-            title="Salvar agora (Ctrl+S)"
+            title={t("modules.ideas.canvas.saveNowTitle")}
           >
             <Save size={14} aria-hidden="true" />
-            <span>Salvar</span>
+            <span>{t("common.save")}</span>
           </button>
           <button
             type="button"
             className="idea-export-png-btn"
             onClick={() => void handleExportPng()}
             disabled={loading || exportingPng}
-            title="Exportar mapa mental em PNG de alta definição"
+            title={t("modules.ideas.canvas.exportPngTitle")}
           >
             <Download size={14} aria-hidden="true" />
-            <span>{exportingPng ? "Exportando..." : "Exportar PNG"}</span>
+            <span>{exportingPng ? t("modules.ideas.canvas.exporting") : t("modules.ideas.canvas.exportPng")}</span>
           </button>
         </div>
       </header>
@@ -1473,13 +1475,13 @@ export function IdeaFlowCanvas({
           {loading ? (
             <div className="idea-canvas-overlay-msg">
               <GitBranch size={26} style={{ color: colorHex }} aria-hidden="true" />
-              <span>Carregando mapa mental...</span>
+              <span>{t("modules.ideas.canvas.loadingMap")}</span>
             </div>
           ) : error ? (
             <div className="idea-canvas-overlay-msg">
               <p className="dialog-error">{error}</p>
               <button type="button" className="idea-back-button" onClick={onBack}>
-                Voltar para Fluxos
+                {t("modules.ideas.canvas.backTitle")}
               </button>
             </div>
           ) : (
@@ -1591,7 +1593,7 @@ export function IdeaFlowCanvas({
               {/* Empty hint */}
               {nodes.length === 0 && (
                 <div className="idea-canvas-empty-hint">
-                  Use os botões acima para adicionar tópicos, ideias, grupos ou referências do Magnetares.
+                  {t("modules.ideas.canvas.emptyHint")}
                 </div>
               )}
 
@@ -1608,8 +1610,8 @@ export function IdeaFlowCanvas({
                 <button
                   type="button"
                   onClick={() => zoomAroundCenter(1 / 1.2)}
-                  title="Diminuir zoom"
-                  aria-label="Diminuir zoom"
+                  title={t("modules.ideas.canvas.zoomOut")}
+                  aria-label={t("modules.ideas.canvas.zoomOut")}
                 >
                   <Minus size={14} aria-hidden="true" />
                 </button>
@@ -1620,15 +1622,15 @@ export function IdeaFlowCanvas({
                     setViewport((prev) => ({ ...prev, zoom: 1 }));
                     scheduleAutoSave();
                   }}
-                  title="Redefinir zoom para 100%"
+                  title={t("modules.ideas.canvas.resetZoom")}
                 >
                   {Math.round(viewport.zoom * 100)}%
                 </button>
                 <button
                   type="button"
                   onClick={() => zoomAroundCenter(1.2)}
-                  title="Aumentar zoom"
-                  aria-label="Aumentar zoom"
+                  title={t("modules.ideas.canvas.zoomIn")}
+                  aria-label={t("modules.ideas.canvas.zoomIn")}
                 >
                   <Plus size={14} aria-hidden="true" />
                 </button>
@@ -1636,11 +1638,11 @@ export function IdeaFlowCanvas({
                 <button
                   type="button"
                   onClick={fitView}
-                  title="Ajustar à Tela"
-                  aria-label="Ajustar à Tela"
+                  title={t("modules.ideas.canvas.fitViewTitle")}
+                  aria-label={t("modules.ideas.canvas.fitViewTitle")}
                 >
                   <Maximize2 size={13} aria-hidden="true" />
-                  <span>Ajustar</span>
+                  <span>{t("modules.ideas.canvas.fitViewBtn")}</span>
                 </button>
               </div>
 
@@ -1648,7 +1650,7 @@ export function IdeaFlowCanvas({
               <div
                 className="idea-minimap"
                 onMouseDown={(e) => e.stopPropagation()}
-                title="Minimapa — clique ou arraste para navegar"
+                title={t("modules.ideas.canvas.minimapTitle")}
               >
                 <svg
                   viewBox={`${minimapBounds.minX} ${minimapBounds.minY} ${minimapBounds.width} ${minimapBounds.height}`}
@@ -1702,19 +1704,19 @@ export function IdeaFlowCanvas({
         {(selectedNode || selectedEdge) && (
           <aside
             className="idea-inspector"
-            aria-label="Inspetor de propriedades"
+            aria-label={t("modules.ideas.canvas.inspectorAria")}
             onMouseDown={(e) => e.stopPropagation()}
           >
             {selectedNode ? (
               <>
                 <header className="idea-inspector-header">
-                  <h2>Propriedades do Nó</h2>
+                  <h2>{t("modules.ideas.canvas.nodePropsTitle")}</h2>
                   <div className="idea-inspector-header-actions">
                     <button
                       type="button"
                       onClick={duplicateSelectedNode}
-                      title="Duplicar nó (Ctrl+D)"
-                      aria-label="Duplicar nó"
+                      title={t("modules.ideas.canvas.dupNodeTitle")}
+                      aria-label={t("modules.ideas.canvas.dupNodeAria")}
                     >
                       <Copy size={14} aria-hidden="true" />
                     </button>
@@ -1722,8 +1724,8 @@ export function IdeaFlowCanvas({
                       type="button"
                       className="danger"
                       onClick={deleteSelection}
-                      title="Excluir nó (Delete)"
-                      aria-label="Excluir nó"
+                      title={t("modules.ideas.canvas.delNodeTitle")}
+                      aria-label={t("modules.ideas.canvas.delNodeAria")}
                     >
                       <Trash2 size={14} aria-hidden="true" />
                     </button>
@@ -1732,7 +1734,7 @@ export function IdeaFlowCanvas({
 
                 <div className="idea-inspector-body">
                   <label className="idea-inspector-field">
-                    <span>Título</span>
+                    <span>{t("modules.ideas.canvas.titleLabel")}</span>
                     <input
                       type="text"
                       value={selectedNode.label}
@@ -1743,36 +1745,36 @@ export function IdeaFlowCanvas({
                   </label>
 
                   <label className="idea-inspector-field">
-                    <span>Descrição / Notas</span>
+                    <span>{t("modules.ideas.canvas.descLabel")}</span>
                     <textarea
                       rows={4}
                       value={selectedNode.content}
                       onChange={(e) =>
                         updateSelectedNode({ content: e.target.value })
                       }
-                      placeholder="Detalhes adicionais do nó..."
+                      placeholder={t("modules.ideas.canvas.descPlaceholder")}
                     />
                   </label>
 
                   <label className="idea-inspector-field">
-                    <span>Tipo de Nó</span>
+                    <span>{t("modules.ideas.canvas.nodeTypeLabel")}</span>
                     <CustomSelect
                       value={selectedNode.nodeType}
                       options={[
-                        { value: "root", label: "Tópico Central" },
-                        { value: "idea", label: "Ideia" },
-                        { value: "decision", label: "Decisão" },
-                        { value: "note", label: "Anotação" },
-                        { value: "group", label: "Grupo" },
-                        { value: "reference", label: "Referência Magnetares" },
+                        { value: "root", label: t("modules.ideas.canvas.typeRoot") },
+                        { value: "idea", label: t("modules.ideas.canvas.typeIdea") },
+                        { value: "decision", label: t("modules.ideas.canvas.typeDecision") },
+                        { value: "note", label: t("modules.ideas.canvas.typeNote") },
+                        { value: "group", label: t("modules.ideas.canvas.typeGroup") },
+                        { value: "reference", label: t("modules.ideas.canvas.typeRef") },
                       ]}
                       onChange={(val) => updateSelectedNode({ nodeType: val }, true)}
-                      ariaLabel="Tipo de Nó"
+                      ariaLabel={t("modules.ideas.canvas.nodeTypeLabel")}
                     />
                   </label>
 
                   <div className="idea-inspector-field">
-                    <span>Cor</span>
+                    <span>{t("modules.ideas.canvas.colorLabel")}</span>
                     <div className="idea-inspector-swatches">
                       {IDEA_NODE_COLORS.map((hex) => (
                         <button
@@ -1783,14 +1785,14 @@ export function IdeaFlowCanvas({
                           }`}
                           style={{ backgroundColor: hex }}
                           onClick={() => updateSelectedNode({ color: hex }, true)}
-                          aria-label={`Cor ${hex}`}
+                          aria-label={`${t("modules.ideas.canvas.colorLabel")} ${hex}`}
                         />
                       ))}
                     </div>
                   </div>
 
                   <div className="idea-inspector-field">
-                    <span>Referência Magnetares</span>
+                    <span>{t("modules.ideas.canvas.refLabel")}</span>
                     {selectedNode.linkedId ? (
                       <div className="idea-inspector-ref-card">
                         <div>
@@ -1810,7 +1812,7 @@ export function IdeaFlowCanvas({
                                 )
                               }
                             >
-                              Abrir ↗
+                              {t("modules.ideas.canvas.openArrowBtn")}
                             </button>
                           )}
                           <button
@@ -1824,7 +1826,7 @@ export function IdeaFlowCanvas({
                               })
                             }
                           >
-                            Alterar
+                            {t("modules.ideas.canvas.changeBtn")}
                           </button>
                         </div>
                       </div>
@@ -1840,7 +1842,7 @@ export function IdeaFlowCanvas({
                         }
                       >
                         <Link2 size={14} aria-hidden="true" />
-                        <span>Vincular Nota, Lista ou Stickers</span>
+                        <span>{t("modules.ideas.canvas.linkRefBtn")}</span>
                       </button>
                     )}
                   </div>
@@ -1849,14 +1851,14 @@ export function IdeaFlowCanvas({
             ) : selectedEdge ? (
               <>
                 <header className="idea-inspector-header">
-                  <h2>Propriedades da Conexão</h2>
+                  <h2>{t("modules.ideas.canvas.edgePropsTitle")}</h2>
                   <div className="idea-inspector-header-actions">
                     <button
                       type="button"
                       className="danger"
                       onClick={deleteSelection}
-                      title="Excluir conexão (Delete)"
-                      aria-label="Excluir conexão"
+                      title={t("modules.ideas.canvas.delEdgeTitle")}
+                      aria-label={t("modules.ideas.canvas.delEdgeAria")}
                     >
                       <Trash2 size={14} aria-hidden="true" />
                     </button>
@@ -1865,11 +1867,11 @@ export function IdeaFlowCanvas({
 
                 <div className="idea-inspector-body">
                   <label className="idea-inspector-field">
-                    <span>Rótulo</span>
+                    <span>{t("modules.ideas.canvas.edgeLabelField")}</span>
                     <input
                       type="text"
                       value={selectedEdge.label}
-                      placeholder="Ex: depende de, gera, aprova..."
+                      placeholder={t("modules.ideas.canvas.edgeLabelPlaceholder")}
                       onChange={(e) =>
                         updateSelectedEdge({ label: e.target.value })
                       }
@@ -1877,21 +1879,21 @@ export function IdeaFlowCanvas({
                   </label>
 
                   <label className="idea-inspector-field">
-                    <span>Estilo da Linha</span>
+                    <span>{t("modules.ideas.canvas.lineStyleLabel")}</span>
                     <CustomSelect
                       value={selectedEdge.edgeType || "bezier"}
                       options={[
-                        { value: "bezier", label: "Curva Suave (Bezier)" },
-                        { value: "step", label: "Degrau Ortogonal" },
-                        { value: "straight", label: "Reta Direta" },
+                        { value: "bezier", label: t("modules.ideas.canvas.styleBezier") },
+                        { value: "step", label: t("modules.ideas.canvas.styleStep") },
+                        { value: "straight", label: t("modules.ideas.canvas.styleStraight") },
                       ]}
                       onChange={(val) => updateSelectedEdge({ edgeType: val }, true)}
-                      ariaLabel="Estilo da Linha"
+                      ariaLabel={t("modules.ideas.canvas.lineStyleLabel")}
                     />
                   </label>
 
                   <div className="idea-inspector-field">
-                    <span>Cor da Conexão</span>
+                    <span>{t("modules.ideas.canvas.edgeColorLabel")}</span>
                     <div className="idea-inspector-swatches">
                       <button
                         type="button"
@@ -1899,8 +1901,8 @@ export function IdeaFlowCanvas({
                           !selectedEdge.color ? "active" : ""
                         }`}
                         onClick={() => updateSelectedEdge({ color: "" }, true)}
-                        title="Cor padrão"
-                        aria-label="Cor padrão"
+                        title={t("modules.ideas.canvas.defaultColor")}
+                        aria-label={t("modules.ideas.canvas.defaultColor")}
                       />
                       {IDEA_NODE_COLORS.map((hex) => (
                         <button
@@ -1911,7 +1913,7 @@ export function IdeaFlowCanvas({
                           }`}
                           style={{ backgroundColor: hex }}
                           onClick={() => updateSelectedEdge({ color: hex }, true)}
-                          aria-label={`Cor ${hex}`}
+                          aria-label={`${t("modules.ideas.canvas.colorLabel")} ${hex}`}
                         />
                       ))}
                     </div>
@@ -1925,7 +1927,7 @@ export function IdeaFlowCanvas({
                         updateSelectedEdge({ animated: e.target.checked }, true)
                       }
                     />
-                    <span>Linha tracejada / animada</span>
+                    <span>{t("modules.ideas.canvas.animatedLabel")}</span>
                   </label>
                 </div>
               </>

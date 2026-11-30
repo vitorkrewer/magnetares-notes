@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from "react";
 import Editor from "@monaco-editor/react";
 import { Check, Copy, FileCode2, ChevronDown, Search, Eye, FileText } from "lucide-react";
 import { CodePreviewModal } from "./CodePreviewModal";
+import { useI18n } from "../i18n";
 
 type CodeEditorProps = {
   value: string;
@@ -45,11 +46,15 @@ const LANGUAGES = [
 ];
 
 export function CodeEditor({ value, language, readOnly, title, onChange, onLanguageChange, onBlur }: CodeEditorProps) {
+  const { t } = useI18n();
   const [copied, setCopied] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
   const [langSearch, setLangSearch] = useState("");
   const [previewOpen, setPreviewOpen] = useState(false);
   const editorRef = useRef<any>(null);
+
+  const getLangLabel = (lang: { id: string; label: string }) =>
+    lang.id === "plaintext" ? t("dialogs.editorNodes.codeEditor.plainText") : lang.label;
 
   const activeLang = LANGUAGES.find(l => l.id === language);
   const isPreviewSupported = ["html", "xml", "markdown"].includes(language);
@@ -74,13 +79,13 @@ export function CodeEditor({ value, language, readOnly, title, onChange, onLangu
   return (
     <div className={`structured-editor code-editor-container ${readOnly ? "read-only" : ""}`}>
       {!readOnly && (
-        <div className="format-toolbar" role="toolbar" aria-label="Formatação da nota" style={{ overflow: "visible" }}>
+        <div className="format-toolbar" role="toolbar" aria-label={t("dialogs.editorNodes.codeEditor.toolbarAria")} style={{ overflow: "visible" }}>
           <div className="export-popover-anchor" style={{ position: "relative" }}>
             <button
               type="button"
               className={`format-button ${langOpen ? "active-pin" : ""}`}
               onClick={() => setLangOpen((prev) => !prev)}
-              aria-label="Selecionar linguagem"
+              aria-label={t("dialogs.editorNodes.codeEditor.selectLangAria")}
               style={{ minWidth: "140px", justifyContent: "space-between", padding: "0 10px" }}
             >
               <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
@@ -91,7 +96,7 @@ export function CodeEditor({ value, language, readOnly, title, onChange, onLangu
                 ) : (
                   <FileCode2 aria-hidden="true" style={{ width: 16, height: 16, color: "var(--color-text-dim)" }} />
                 )}
-                <span>{activeLang?.label || "Linguagem"}</span>
+                <span>{activeLang ? getLangLabel(activeLang) : t("dialogs.editorNodes.codeEditor.languageFallback")}</span>
               </div>
               <ChevronDown size={14} style={{ opacity: 0.5 }} />
             </button>
@@ -116,7 +121,7 @@ export function CodeEditor({ value, language, readOnly, title, onChange, onLangu
                     <Search size={14} style={{ opacity: 0.5, marginRight: "6px" }} />
                     <input 
                       type="text" 
-                      placeholder="Buscar linguagem..." 
+                      placeholder={t("dialogs.editorNodes.codeEditor.searchLangPlaceholder")} 
                       value={langSearch}
                       onChange={(e) => setLangSearch(e.target.value)}
                       style={{ border: "none", background: "transparent", outline: "none", width: "100%", fontSize: "13px", color: "var(--color-text)" }}
@@ -124,7 +129,7 @@ export function CodeEditor({ value, language, readOnly, title, onChange, onLangu
                     />
                   </div>
                 </div>
-                {LANGUAGES.filter(l => l.label.toLowerCase().includes(langSearch.toLowerCase())).map(lang => (
+                {LANGUAGES.filter(l => getLangLabel(l).toLowerCase().includes(langSearch.toLowerCase())).map(lang => (
                   <button 
                     key={lang.id} 
                     type="button" 
@@ -146,13 +151,13 @@ export function CodeEditor({ value, language, readOnly, title, onChange, onLangu
                     ) : (
                       <span style={{ width: "16px", display: "inline-block" }} />
                     )}
-                    {lang.label}
+                    {getLangLabel(lang)}
                     {language === lang.id && <Check size={14} style={{ marginLeft: "auto", color: "var(--color-primary)" }} />}
                   </button>
                 ))}
-                {LANGUAGES.filter(l => l.label.toLowerCase().includes(langSearch.toLowerCase())).length === 0 && (
+                {LANGUAGES.filter(l => getLangLabel(l).toLowerCase().includes(langSearch.toLowerCase())).length === 0 && (
                   <div style={{ padding: "12px", textAlign: "center", fontSize: "13px", color: "var(--color-text-dim)" }}>
-                    Nenhuma linguagem encontrada
+                    {t("dialogs.editorNodes.codeEditor.noLangFound")}
                   </div>
                 )}
               </div>
@@ -172,8 +177,8 @@ export function CodeEditor({ value, language, readOnly, title, onChange, onLangu
                 type="button" 
                 className="format-button preview-btn-highlight" 
                 onClick={() => setPreviewOpen(true)} 
-                title={language === "markdown" ? "Visualizar documento Markdown formatado" : "Apresentar Protótipo / Live Preview"}
-                aria-label="Visualizar Protótipo"
+                title={language === "markdown" ? t("dialogs.editorNodes.codeEditor.previewMdTitle") : t("dialogs.editorNodes.codeEditor.previewHtmlTitle")}
+                aria-label={t("dialogs.editorNodes.codeEditor.previewAria")}
                 style={{ 
                   width: "auto", 
                   padding: "0 10px", 
@@ -186,7 +191,7 @@ export function CodeEditor({ value, language, readOnly, title, onChange, onLangu
               >
                 <Eye size={15} aria-hidden="true" />
                 <span style={{ fontSize: "13px", marginLeft: "6px" }}>
-                  {language === "markdown" ? "Visualizar Markdown" : "Visualizar Protótipo"}
+                  {language === "markdown" ? t("dialogs.editorNodes.codeEditor.previewMdBtn") : t("dialogs.editorNodes.codeEditor.previewHtmlBtn")}
                 </span>
               </button>
               <span className="toolbar-separator" />
@@ -197,13 +202,13 @@ export function CodeEditor({ value, language, readOnly, title, onChange, onLangu
             type="button" 
             className="format-button" 
             onClick={handleCopy} 
-            title="Copiar código"
-            aria-label="Copiar código"
+            title={t("dialogs.editorNodes.codeEditor.copyCode")}
+            aria-label={t("dialogs.editorNodes.codeEditor.copyCode")}
             style={{ width: "auto", padding: "0 8px", flex: "none" }}
           >
             {copied ? <Check aria-hidden="true" style={{ color: "var(--color-primary)" }} /> : <Copy aria-hidden="true" />}
             <span style={{ fontSize: "13px", marginLeft: "4px", fontWeight: 500 }}>
-              {copied ? "Copiado!" : "Copiar"}
+              {copied ? t("dialogs.editorNodes.codeEditor.copied") : t("dialogs.editorNodes.codeEditor.copy")}
             </span>
           </button>
         </div>
@@ -244,7 +249,7 @@ export function CodeEditor({ value, language, readOnly, title, onChange, onLangu
         onClose={() => setPreviewOpen(false)}
         code={value}
         language={language}
-        title={title || "Protótipo / Apresentação"}
+        title={title || t("dialogs.editorNodes.codeEditor.modalFallbackTitle")}
       />
     </div>
   );

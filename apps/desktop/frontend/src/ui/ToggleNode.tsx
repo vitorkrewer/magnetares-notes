@@ -4,6 +4,7 @@ import { NodeViewWrapper, NodeViewContent, ReactNodeViewRenderer, type NodeViewP
 import { ChevronRight, Eye, EyeOff, Trash2, HelpCircle } from "lucide-react";
 import katex from "katex";
 import "katex/contrib/mhchem";
+import { useI18n } from "../i18n";
 
 // Renderizador auxiliar de formulas KaTeX no titulo da pergunta
 function renderTitleWithMath(text: string) {
@@ -31,6 +32,7 @@ function renderTitleWithMath(text: string) {
 }
 
 function ToggleView({ node, updateAttributes, deleteNode, selected }: NodeViewProps) {
+  const { t } = useI18n();
   const isOpen = Boolean(node.attrs.open);
   const title = (node.attrs.title as string) || "";
   const [isEditingTitle, setIsEditingTitle] = useState(!title);
@@ -79,7 +81,7 @@ function ToggleView({ node, updateAttributes, deleteNode, selected }: NodeViewPr
           type="button"
           className="study-toggle-chevron-btn"
           onClick={toggleOpen}
-          title={isOpen ? "Recolher resposta (ocultar para auto-teste)" : "Expandir resposta"}
+          title={isOpen ? t("dialogs.editorNodes.toggle.collapseTitle") : t("dialogs.editorNodes.toggle.expandTitle")}
         >
           <ChevronRight size={16} className={`study-toggle-chevron ${isOpen ? "rotate-open" : ""}`} />
         </button>
@@ -94,17 +96,17 @@ function ToggleView({ node, updateAttributes, deleteNode, selected }: NodeViewPr
               onChange={(e) => setTitleInput(e.target.value)}
               onBlur={handleTitleBlur}
               onKeyDown={handleTitleKeyDown}
-              placeholder="Pergunta ou tópico (ex: Qual a Lei de Gauss? ou $\int e^x dx$)"
+              placeholder={t("dialogs.editorNodes.toggle.placeholder")}
             />
           ) : (
             <div
               className="study-toggle-title-rendered"
               onClick={() => setIsEditingTitle(true)}
-              title="Clique para editar o título ou pergunta"
+              title={t("dialogs.editorNodes.toggle.clickToEdit")}
             >
               <HelpCircle size={14} className="study-toggle-help-icon" />
               <span className="study-toggle-title-text">
-                {renderTitleWithMath(title) || <span className="study-toggle-placeholder">Sem título (clique para editar)</span>}
+                {renderTitleWithMath(title) || <span className="study-toggle-placeholder">{t("dialogs.editorNodes.toggle.untitledHint")}</span>}
               </span>
             </div>
           )}
@@ -115,17 +117,17 @@ function ToggleView({ node, updateAttributes, deleteNode, selected }: NodeViewPr
             type="button"
             className="study-toggle-peek-btn"
             onClick={toggleOpen}
-            title={isOpen ? "Ocultar para estudo ativo" : "Revelar resposta"}
+            title={isOpen ? t("dialogs.editorNodes.toggle.hideStudyTitle") : t("dialogs.editorNodes.toggle.revealTitle")}
           >
             {isOpen ? <EyeOff size={13} /> : <Eye size={13} />}
-            <span className="study-toggle-peek-label">{isOpen ? "Ocultar" : "Revelar"}</span>
+            <span className="study-toggle-peek-label">{isOpen ? t("dialogs.editorNodes.toggle.hideLabel") : t("dialogs.editorNodes.toggle.revealLabel")}</span>
           </button>
 
           <button
             type="button"
             className="study-toggle-delete-btn"
             onClick={deleteNode}
-            title="Excluir bloco expansível"
+            title={t("dialogs.editorNodes.toggle.deleteTitle")}
           >
             <Trash2 size={13} />
           </button>

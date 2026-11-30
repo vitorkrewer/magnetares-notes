@@ -15,6 +15,7 @@ import {
   Sparkles
 } from "lucide-react";
 import DOMPurify from "dompurify";
+import { useI18n } from "../i18n";
 
 let mermaidModulePromise: Promise<typeof import("mermaid")> | null = null;
 function loadMermaid() {
@@ -123,6 +124,19 @@ export const MERMAID_TEMPLATES = [
 ];
 
 function MermaidView({ node, updateAttributes, deleteNode, selected }: NodeViewProps) {
+  const { t } = useI18n();
+  const getTemplateLabel = (id: string, fallback: string) => {
+    const map: Record<string, string> = {
+      flowchart: t("dialogs.editorNodes.mermaid.tplFlowchart"),
+      krebs: t("dialogs.editorNodes.mermaid.tplKrebs"),
+      homeostasis: t("dialogs.editorNodes.mermaid.tplHomeostasis"),
+      sequence: t("dialogs.editorNodes.mermaid.tplSequence"),
+      state: t("dialogs.editorNodes.mermaid.tplState"),
+      mindmap: t("dialogs.editorNodes.mermaid.tplMindmap"),
+      er: t("dialogs.editorNodes.mermaid.tplEr"),
+    };
+    return map[id] || fallback;
+  };
   const initialCode = (node.attrs.code as string) || MERMAID_TEMPLATES[0].code;
   const initialCaption = (node.attrs.caption as string) || "";
 
@@ -271,7 +285,7 @@ function MermaidView({ node, updateAttributes, deleteNode, selected }: NodeViewP
       <div className="mermaid-node-header" contentEditable={false}>
         <div className="mermaid-header-title">
           <Workflow size={15} className="mermaid-icon" />
-          <span className="mermaid-badge">Diagrama Mermaid</span>
+          <span className="mermaid-badge">{t("dialogs.editorNodes.mermaid.badge")}</span>
         </div>
 
         <div className="mermaid-header-actions">
@@ -287,10 +301,10 @@ function MermaidView({ node, updateAttributes, deleteNode, selected }: NodeViewP
                 setTimeout(() => textareaRef.current?.focus(), 50);
               }
             }}
-            title={isEditing ? "Visualizar diagrama renderizado" : "Editar código Mermaid"}
+            title={isEditing ? t("dialogs.editorNodes.mermaid.viewTitle") : t("dialogs.editorNodes.mermaid.editTitle")}
           >
             {isEditing ? <Eye size={13} /> : <Code2 size={13} />}
-            <span>{isEditing ? "Visualizar" : "Editar Código"}</span>
+            <span>{isEditing ? t("dialogs.editorNodes.mermaid.viewBtn") : t("dialogs.editorNodes.mermaid.editBtn")}</span>
           </button>
 
           {/* Copiar Código */}
@@ -298,10 +312,10 @@ function MermaidView({ node, updateAttributes, deleteNode, selected }: NodeViewP
             type="button"
             className="mermaid-tool-btn"
             onClick={handleCopy}
-            title="Copiar código Mermaid para a área de transferência"
+            title={t("dialogs.editorNodes.mermaid.copyTitle")}
           >
             {copied ? <Check size={13} className="text-emerald" /> : <Copy size={13} />}
-            <span>{copied ? "Copiado!" : "Copiar"}</span>
+            <span>{copied ? t("dialogs.editorNodes.mermaid.copied") : t("dialogs.editorNodes.mermaid.copy")}</span>
           </button>
 
           {!isEditing && (
@@ -312,7 +326,7 @@ function MermaidView({ node, updateAttributes, deleteNode, selected }: NodeViewP
                   type="button"
                   className="mermaid-icon-btn"
                   onClick={() => setZoom((z) => Math.max(50, z - 15))}
-                  title="Diminuir zoom"
+                  title={t("dialogs.editorNodes.mermaid.zoomOut")}
                 >
                   <ZoomOut size={13} />
                 </button>
@@ -321,7 +335,7 @@ function MermaidView({ node, updateAttributes, deleteNode, selected }: NodeViewP
                   type="button"
                   className="mermaid-icon-btn"
                   onClick={() => setZoom((z) => Math.min(200, z + 15))}
-                  title="Aumentar zoom"
+                  title={t("dialogs.editorNodes.mermaid.zoomIn")}
                 >
                   <ZoomIn size={13} />
                 </button>
@@ -330,7 +344,7 @@ function MermaidView({ node, updateAttributes, deleteNode, selected }: NodeViewP
                     type="button"
                     className="mermaid-icon-btn"
                     onClick={() => setZoom(100)}
-                    title="Restaurar tamanho original"
+                    title={t("dialogs.editorNodes.mermaid.resetZoom")}
                   >
                     <RotateCcw size={12} />
                   </button>
@@ -344,7 +358,7 @@ function MermaidView({ node, updateAttributes, deleteNode, selected }: NodeViewP
             type="button"
             className="mermaid-delete-btn"
             onClick={deleteNode}
-            title="Remover diagrama"
+            title={t("dialogs.editorNodes.mermaid.removeTitle")}
           >
             <Trash2 size={13} />
           </button>
@@ -357,21 +371,24 @@ function MermaidView({ node, updateAttributes, deleteNode, selected }: NodeViewP
           {/* Chips de Templates Prontos */}
           <div className="mermaid-templates-bar">
             <span className="mermaid-templates-title">
-              <Sparkles size={12} /> Modelos Prontos:
+              <Sparkles size={12} /> {t("dialogs.editorNodes.mermaid.templatesTitle")}
             </span>
             <div className="mermaid-templates-chips">
-              {MERMAID_TEMPLATES.map((tmpl) => (
-                <button
-                  key={tmpl.id}
-                  type="button"
-                  className="mermaid-template-chip"
-                  onClick={() => handleApplyCode(tmpl.code)}
-                  title={`Inserir modelo: ${tmpl.label}`}
-                >
-                  <span>{tmpl.icon}</span>
-                  <span>{tmpl.label}</span>
-                </button>
-              ))}
+              {MERMAID_TEMPLATES.map((tmpl) => {
+                const label = getTemplateLabel(tmpl.id, tmpl.label);
+                return (
+                  <button
+                    key={tmpl.id}
+                    type="button"
+                    className="mermaid-template-chip"
+                    onClick={() => handleApplyCode(tmpl.code)}
+                    title={t("dialogs.editorNodes.mermaid.insertTemplateTitle", { label })}
+                  >
+                    <span>{tmpl.icon}</span>
+                    <span>{label}</span>
+                  </button>
+                );
+              })}
             </div>
           </div>
 
@@ -382,7 +399,7 @@ function MermaidView({ node, updateAttributes, deleteNode, selected }: NodeViewP
             value={code}
             onChange={(e) => handleApplyCode(e.target.value)}
             onKeyDown={handleTextareaKeyDown}
-            placeholder="Digite seu código Mermaid aqui..."
+            placeholder={t("dialogs.editorNodes.mermaid.codePlaceholder")}
             spellCheck={false}
             rows={10}
           />
@@ -392,14 +409,14 @@ function MermaidView({ node, updateAttributes, deleteNode, selected }: NodeViewP
             <div className="mermaid-error-bar">
               <AlertCircle size={14} className="mermaid-error-icon" />
               <span className="mermaid-error-text">
-                Erro de sintaxe Mermaid: {renderError}
+                {t("dialogs.editorNodes.mermaid.syntaxErrorPrefix")} {renderError}
               </span>
             </div>
           )}
 
           {/* Campo de Legenda / Título da Figura */}
           <div className="mermaid-caption-input-row">
-            <label className="mermaid-caption-label">Legenda da Figura:</label>
+            <label className="mermaid-caption-label">{t("dialogs.editorNodes.mermaid.captionLabel")}</label>
             <input
               type="text"
               className="mermaid-caption-input"
@@ -408,20 +425,20 @@ function MermaidView({ node, updateAttributes, deleteNode, selected }: NodeViewP
                 setCaption(e.target.value);
                 updateAttributes({ caption: e.target.value });
               }}
-              placeholder="Ex: Figura 1: Fluxograma de Controle ou Ciclo Celular (opcional)"
+              placeholder={t("dialogs.editorNodes.mermaid.captionPlaceholder")}
             />
           </div>
 
           <div className="mermaid-editor-footer">
             <span className="mermaid-editor-hint">
-              Dica: Tab para indentar • Use duplo clique no diagrama para voltar a editar
+              {t("dialogs.editorNodes.mermaid.editorHint")}
             </span>
             <button
               type="button"
               className="mermaid-apply-btn"
               onClick={handleSaveAndCloseEdit}
             >
-              Concluir & Renderizar
+              {t("dialogs.editorNodes.mermaid.doneBtn")}
             </button>
           </div>
         </div>
@@ -431,21 +448,21 @@ function MermaidView({ node, updateAttributes, deleteNode, selected }: NodeViewP
           ref={containerRef}
           className="mermaid-preview-container"
           onDoubleClick={() => setIsEditing(true)}
-          title="Duplo clique para editar o código do diagrama"
+          title={t("dialogs.editorNodes.mermaid.dblClickEdit")}
           contentEditable={false}
         >
           {renderError ? (
             <div className="mermaid-error-box">
               <AlertCircle size={18} className="mermaid-error-icon" />
               <div>
-                <strong>Erro ao processar diagrama:</strong>
+                <strong>{t("dialogs.editorNodes.mermaid.processErrorTitle")}</strong>
                 <p>{renderError}</p>
                 <button
                   type="button"
                   className="mermaid-fix-btn"
                   onClick={() => setIsEditing(true)}
                 >
-                  Corrigir código Mermaid
+                  {t("dialogs.editorNodes.mermaid.fixCodeBtn")}
                 </button>
               </div>
             </div>
@@ -479,7 +496,7 @@ function MermaidView({ node, updateAttributes, deleteNode, selected }: NodeViewP
               onKeyDown={(e) => {
                 if (e.key === "Enter") setIsEditingCaption(false);
               }}
-              placeholder="Legenda da figura (opcional)"
+              placeholder={t("dialogs.editorNodes.mermaid.captionInlinePlaceholder")}
             />
           ) : null}
         </div>

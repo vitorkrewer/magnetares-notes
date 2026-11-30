@@ -4,6 +4,7 @@ import { NodeViewWrapper, ReactNodeViewRenderer, type NodeViewProps } from "@tip
 import { Check, X, Trash2, Edit3, Sparkles } from "lucide-react";
 import katex from "katex";
 import "katex/contrib/mhchem";
+import { useI18n } from "../i18n";
 
 // Simbolos matematicos e formulas pre-definidas para engenharia e ciencias exatas
 export const MATH_SNIPPETS = {
@@ -116,6 +117,7 @@ interface MathEditModalProps {
 }
 
 export function MathEditModal({ initialLatex, isBlock, onSave, onCancel, onDelete }: MathEditModalProps) {
+  const { t } = useI18n();
   const [latex, setLatex] = useState(initialLatex);
   const [activeTab, setActiveTab] = useState<keyof typeof MATH_SNIPPETS>("basic");
   const inputRef = useRef<HTMLTextAreaElement | HTMLInputElement>(null);
@@ -160,9 +162,9 @@ export function MathEditModal({ initialLatex, isBlock, onSave, onCancel, onDelet
       <div className="math-editor-header">
         <span className="math-editor-title">
           <Sparkles size={14} className="math-sparkle-icon" />
-          {isBlock ? "Fórmula Matemática em Bloco (LaTeX)" : "Fórmula Matemática em Linha (LaTeX)"}
+          {isBlock ? t("dialogs.editorNodes.math.blockTitle") : t("dialogs.editorNodes.math.inlineTitle")}
         </span>
-        <button type="button" className="math-close-btn" onClick={onCancel} title="Fechar">
+        <button type="button" className="math-close-btn" onClick={onCancel} title={t("common.close")}>
           <X size={14} />
         </button>
       </div>
@@ -173,35 +175,35 @@ export function MathEditModal({ initialLatex, isBlock, onSave, onCancel, onDelet
           className={`math-tab-btn ${activeTab === "basic" ? "active" : ""}`}
           onClick={() => setActiveTab("basic")}
         >
-          Básico
+          {t("dialogs.editorNodes.math.tabBasic")}
         </button>
         <button
           type="button"
           className={`math-tab-btn ${activeTab === "calculus" ? "active" : ""}`}
           onClick={() => setActiveTab("calculus")}
         >
-          Cálculo & Física
+          {t("dialogs.editorNodes.math.tabCalculus")}
         </button>
         <button
           type="button"
           className={`math-tab-btn ${activeTab === "chemistry" ? "active" : ""}`}
           onClick={() => setActiveTab("chemistry")}
         >
-          Química & Bio
+          {t("dialogs.editorNodes.math.tabChemistry")}
         </button>
         <button
           type="button"
           className={`math-tab-btn ${activeTab === "greek" ? "active" : ""}`}
           onClick={() => setActiveTab("greek")}
         >
-          Letras Gregas
+          {t("dialogs.editorNodes.math.tabGreek")}
         </button>
         <button
           type="button"
           className={`math-tab-btn ${activeTab === "engineering" ? "active" : ""}`}
           onClick={() => setActiveTab("engineering")}
         >
-          Modelos de Engenharia
+          {t("dialogs.editorNodes.math.tabEngineering")}
         </button>
       </div>
 
@@ -220,7 +222,7 @@ export function MathEditModal({ initialLatex, isBlock, onSave, onCancel, onDelet
       </div>
 
       <form onSubmit={handleSubmit} className="math-form">
-        <label className="math-input-label">Código LaTeX:</label>
+        <label className="math-input-label">{t("dialogs.editorNodes.math.latexLabel")}</label>
         {isBlock ? (
           <textarea
             ref={inputRef as React.RefObject<HTMLTextAreaElement>}
@@ -235,7 +237,7 @@ export function MathEditModal({ initialLatex, isBlock, onSave, onCancel, onDelet
                 onCancel();
               }
             }}
-            placeholder="Ex.: \int_a^b f(x) dx  ou  E = m c^2"
+            placeholder={t("dialogs.editorNodes.math.blockPlaceholder")}
           />
         ) : (
           <input
@@ -251,7 +253,7 @@ export function MathEditModal({ initialLatex, isBlock, onSave, onCancel, onDelet
                 onCancel();
               }
             }}
-            placeholder="Ex.: \frac{a}{b} ou \sqrt{x}"
+            placeholder={t("dialogs.editorNodes.math.inlinePlaceholder")}
           />
         )}
 
@@ -262,7 +264,7 @@ export function MathEditModal({ initialLatex, isBlock, onSave, onCancel, onDelet
         )}
 
         <div className="math-preview-container">
-          <span className="math-preview-label">Pré-visualização ao vivo:</span>
+          <span className="math-preview-label">{t("dialogs.editorNodes.math.livePreview")}</span>
           <div
             className={`math-preview-render ${isBlock ? "block-mode" : "inline-mode"}`}
             dangerouslySetInnerHTML={{ __html: html }}
@@ -271,16 +273,16 @@ export function MathEditModal({ initialLatex, isBlock, onSave, onCancel, onDelet
 
         <div className="math-actions-row">
           {onDelete && (
-            <button type="button" className="math-btn-delete" onClick={onDelete} title="Remover fórmula">
-              <Trash2 size={14} /> Excluir
+            <button type="button" className="math-btn-delete" onClick={onDelete} title={t("dialogs.editorNodes.math.removeTitle")}>
+              <Trash2 size={14} /> {t("dialogs.editorNodes.math.deleteBtn")}
             </button>
           )}
           <div style={{ flex: 1 }} />
           <button type="button" className="math-btn-cancel" onClick={onCancel}>
-            Cancelar
+            {t("common.cancel")}
           </button>
           <button type="submit" className="math-btn-save">
-            <Check size={14} /> Salvar Fórmula
+            <Check size={14} /> {t("dialogs.editorNodes.math.saveBtn")}
           </button>
         </div>
       </form>
@@ -292,6 +294,7 @@ export function MathEditModal({ initialLatex, isBlock, onSave, onCancel, onDelet
 // Componente de Visualização Inline
 // -------------------------------------------------------------
 function MathInlineView({ node, updateAttributes, deleteNode, selected }: NodeViewProps) {
+  const { t } = useI18n();
   const [editing, setEditing] = useState(false);
   const latex = (node.attrs.latex as string) || "";
   const { html } = renderKaTeXToString(latex, false);
@@ -320,7 +323,7 @@ function MathInlineView({ node, updateAttributes, deleteNode, selected }: NodeVi
             e.stopPropagation();
             setEditing(true);
           }}
-          title="Fórmula matemática inline (Duplo clique para editar)"
+          title={t("dialogs.editorNodes.math.inlineDblClickTitle")}
         >
           <span dangerouslySetInnerHTML={{ __html: html }} />
           <button
@@ -330,7 +333,7 @@ function MathInlineView({ node, updateAttributes, deleteNode, selected }: NodeVi
               e.stopPropagation();
               setEditing(true);
             }}
-            title="Editar fórmula matemática"
+            title={t("dialogs.editorNodes.math.editFormulaTitle")}
           >
             <Edit3 size={11} />
           </button>
@@ -344,6 +347,7 @@ function MathInlineView({ node, updateAttributes, deleteNode, selected }: NodeVi
 // Componente de Visualização em Bloco
 // -------------------------------------------------------------
 function MathBlockView({ node, updateAttributes, deleteNode, selected }: NodeViewProps) {
+  const { t } = useI18n();
   const [editing, setEditing] = useState(false);
   const latex = (node.attrs.latex as string) || "";
   const { html } = renderKaTeXToString(latex, true);
@@ -372,7 +376,7 @@ function MathBlockView({ node, updateAttributes, deleteNode, selected }: NodeVie
             e.stopPropagation();
             setEditing(true);
           }}
-          title="Fórmula matemática em bloco (Duplo clique para editar)"
+          title={t("dialogs.editorNodes.math.blockDblClickTitle")}
         >
           <div className="math-block-render" dangerouslySetInnerHTML={{ __html: html }} />
           <div className="math-block-actions">
@@ -383,9 +387,9 @@ function MathBlockView({ node, updateAttributes, deleteNode, selected }: NodeVie
                 e.stopPropagation();
                 setEditing(true);
               }}
-              title="Editar fórmula LaTeX"
+              title={t("dialogs.editorNodes.math.editLatexTitle")}
             >
-              <Edit3 size={13} /> Editar
+              <Edit3 size={13} /> {t("dialogs.editorNodes.math.editBtn")}
             </button>
             <button
               type="button"
@@ -394,7 +398,7 @@ function MathBlockView({ node, updateAttributes, deleteNode, selected }: NodeVie
                 e.stopPropagation();
                 deleteNode();
               }}
-              title="Excluir fórmula"
+              title={t("dialogs.editorNodes.math.deleteFormulaTitle")}
             >
               <Trash2 size={13} />
             </button>
