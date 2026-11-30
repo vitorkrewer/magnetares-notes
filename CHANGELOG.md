@@ -2,6 +2,39 @@
 
 Todas as mudanças relevantes deste projeto serão documentadas aqui.
 
+## [v2.2.0] - 2026-11-30 (Em Preparação)
+
+### Added
+
+- **Internacionalização Nativa do Aplicativo Desktop (`PT-BR` + `English`):**
+  - **Motor i18n Próprio, Tipado e Sem Dependências (`apps/desktop/frontend/src/i18n/`):** Implementação de `index.tsx`, `locales/pt-BR.ts` e `locales/en.ts` com troca instantânea de idioma em **Configurações → Idioma / Language** (sem reiniciar o app), persistência local e carregamento sob demanda (*lazy loading*) do pacote em inglês (`en-*.js`, ~14,8 kB gzip).
+  - **Cobertura Integral da Interface (Ciclos 1–9):** Tradução completa da barra lateral, barra de ferramentas, painel lateral de **Itens Vinculados** (links de saída, backlinks, tarefas e fluxos), **Minhas Conexões** (`ConnectionsGraphView.tsx`), **Fluxo de Ideias** (`IdeaFlowCanvas.tsx`, `IdeaFlowDialog.tsx`, `IdeaNodeLinkModal.tsx`), **Listas & Tarefas** (`TaskListView.tsx`, `TaskListDialog.tsx`), **Editor de Código Monaco** (`CodeEditor.tsx`, `CodePreviewModal.tsx`), **Galeria de 26 Templates** (`NoteTemplatesModal.tsx`), **Stickers** (`StickerBoardDialog.tsx`), **Modo Foco PiP** (`FocusStandaloneWindow.tsx`), **Configurações & Sincronização Turso** (`SettingsDialog.tsx`, `SyncProfilePanel.tsx`, `ConflictDialog.tsx`, `OrganizationDialog.tsx`) e todos os blocos ricos (`CalculationNode.tsx`, `CalloutNode.tsx`, `ToggleNode.tsx`, `NoteLinkNode.tsx`, `MathNodes.tsx`, `MermaidNode.tsx`).
+
+- **Portal Oficial Trilíngue (`site/en/` e `site/es/`):**
+  - **Páginas Completas em Inglês e Espanhol:** Criação de `site/en/{index,features,screenshots,help}.html` e `site/es/{index,funciones,capturas,ayuda}.html`, com seletor contextual `PT | EN | ES` no cabeçalho desktop e no menu mobile (`styles.css`).
+  - **Script Principal Trilíngue (`site/assets/js/script.js`):** Adaptação completa das mensagens de interface, detecção de sistema operacional e fluxos de download conforme `document.documentElement.lang` (`pt`, `en`, `es`).
+
+- **Guias de Uso Multilíngues (PT / EN / ES):**
+  - **Guia em Português (15 capítulos):** Novo capítulo `site/guia/15-idiomas-seguranca.md` documentando a internacionalização e o endurecimento de segurança da v2.2.0, com `site/guia/manifest.json` atualizado para `v2.2.0`.
+  - **User Guide em Inglês (6 capítulos):** Novo portal interativo `site/en/guide.html`, `site/en/guide/manifest.json` e capítulos `01-getting-started.md` a `06-shortcuts-reference.md`.
+  - **Guía de Uso em Espanhol (6 capítulos):** Novo portal interativo `site/es/guia.html`, `site/es/guia/manifest.json` e capítulos `01-primeros-pasos.md` a `06-atajos-referencia.md`.
+
+- **Documentação Oficial da Release v2.2.0:**
+  - Publicação do artigo `site/posts/v2-2-0.md` registrado em `site/posts/posts.json` e adição do card de destaque e pílula `#v2.2.0` no topo de `site/release.html`.
+
+### Changed
+
+- **Gerador Estático de SEO & SSG (`tools/build_site_seo.py`):** Expandido para pré-renderizar **27 capítulos de guia** (15 PT + 6 EN + 6 ES) e **17 artigos do blog** (com remoção de frontmatter YAML), injetar `hreflang` bidirecional e seletor contextual entre os 3 idiomas (incluindo `guia-usuario.html` ↔ `en/guide.html` ↔ `es/guia.html`) e regenerar `site/sitemap.xml` (61 URLs), `site/feed.xml` e `site/llms.txt`.
+- **Navegação Unificada nos Portais EN/ES:** Todos os cabeçalhos, drawers mobile e rodapés de `/en/` e `/es/` agora apontam diretamente para `guide.html` e `guia.html`.
+
+### Security
+
+- **Renderização KaTeX Endurecida:** Todas as chamadas `katex.renderToString(...)` em `MathNodes.tsx`, `ToggleNode.tsx` e `exportUtils.ts` agora aplicam `trust: false`, `strict: "ignore"` e `maxExpand: 1000`, bloqueando injeção de HTML inseguro e ataques DoS por expansão de macros.
+- **Validação Estrita de URLs Externas:** `openExternalURL` (`App.tsx`) e `openExternal` (`SettingsDialog.tsx`) permitem exclusivamente os protocolos `http:` e `https:`, bloqueando `javascript:`, `file:` e esquemas arbitrários do sistema operacional.
+- **Isolamento de Janelas Auxiliares:** Fallbacks de `window.open` (`App.tsx`, `FocusStandaloneWindow.tsx`) protegidos com `encodeURIComponent` e `noopener,noreferrer`.
+- **Proteção contra *Prototype Pollution*:** O motor i18n (`src/i18n/index.tsx`) bloqueia chaves sensíveis (`__proto__`, `constructor`, `prototype`) na resolução dinâmica de traduções.
+- **Sanitização no Portal Web:** Adição de **DOMPurify** na renderização de Markdown nos 3 Guias de Uso (`guia-usuario.html`, `en/guide.html`, `es/guia.html`), além de validação `https:` (`sanitizeDownloadUrl`) e criação segura de DOM (sem `innerHTML`) para links de download em `site/assets/js/script.js`.
+
 ## [v2.1.0] - 2026-11-23
 
 ### Added

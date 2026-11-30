@@ -60,7 +60,36 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://magnetaresnotes.com.br/es/funciones.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://magnetaresnotes.com.br/recursos.html" />
   </url>
-  <url><loc>https://magnetaresnotes.com.br/guia-usuario.html</loc><lastmod>2026-11-30</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url>
+    <loc>https://magnetaresnotes.com.br/guia-usuario.html</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://magnetaresnotes.com.br/guia-usuario.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://magnetaresnotes.com.br/en/guide.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://magnetaresnotes.com.br/es/guia.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://magnetaresnotes.com.br/guia-usuario.html" />
+  </url>
+  <url>
+    <loc>https://magnetaresnotes.com.br/en/guide.html</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://magnetaresnotes.com.br/guia-usuario.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://magnetaresnotes.com.br/en/guide.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://magnetaresnotes.com.br/es/guia.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://magnetaresnotes.com.br/guia-usuario.html" />
+  </url>
+  <url>
+    <loc>https://magnetaresnotes.com.br/es/guia.html</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://magnetaresnotes.com.br/guia-usuario.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://magnetaresnotes.com.br/en/guide.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://magnetaresnotes.com.br/es/guia.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://magnetaresnotes.com.br/guia-usuario.html" />
+  </url>
   <url><loc>https://magnetaresnotes.com.br/blog.html</loc><lastmod>2026-11-30</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url>
     <loc>https://magnetaresnotes.com.br/screenshots.html</loc>
@@ -123,6 +152,7 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://magnetaresnotes.com.br/help.html" />
   </url>
   <url><loc>https://magnetaresnotes.com.br/release.html</loc><lastmod>2026-11-30</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://magnetaresnotes.com.br/blog/v2-2-0/</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://magnetaresnotes.com.br/blog/v2-1-0/</loc><lastmod>2026-11-25</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://magnetaresnotes.com.br/blog/v2-0-0/</loc><lastmod>2026-11-12</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://magnetaresnotes.com.br/blog/v1-9-0/</loc><lastmod>2026-11-03</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
@@ -153,4 +183,17 @@
   <url><loc>https://magnetaresnotes.com.br/guia/09-exportacao-abnt-pdf/</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
   <url><loc>https://magnetaresnotes.com.br/guia/10-nuvem-backup-compliance/</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
   <url><loc>https://magnetaresnotes.com.br/guia/11-atalhos-teclado/</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://magnetaresnotes.com.br/guia/15-idiomas-seguranca/</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://magnetaresnotes.com.br/en/guide/01-getting-started/</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://magnetaresnotes.com.br/en/guide/02-editor-templates-science/</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://magnetaresnotes.com.br/en/guide/03-connections-idea-flows/</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://magnetaresnotes.com.br/en/guide/04-code-tasks-stickers-focus/</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://magnetaresnotes.com.br/en/guide/05-export-cloud-backup/</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://magnetaresnotes.com.br/en/guide/06-shortcuts-reference/</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://magnetaresnotes.com.br/es/guia/01-primeros-pasos/</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://magnetaresnotes.com.br/es/guia/02-editor-plantillas-ciencias/</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://magnetaresnotes.com.br/es/guia/03-conexiones-flujo-ideas/</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://magnetaresnotes.com.br/es/guia/04-codigo-tareas-stickers-foco/</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://magnetaresnotes.com.br/es/guia/05-exportacion-nube-respaldo/</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://magnetaresnotes.com.br/es/guia/06-atajos-referencia/</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
 </urlset>

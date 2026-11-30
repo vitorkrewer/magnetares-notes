@@ -1,0 +1,59 @@
+{
+  "title": "Magnetares Notes — Guía de Uso",
+  "version": "v2.2.0",
+  "groups": [
+    {
+      "name": "Primeros Pasos",
+      "chapters": [
+        {
+          "id": "01-primeros-pasos",
+          "title": "Instalación, Modo Portátil e Idiomas",
+          "icon": "rocket",
+          "badge": "v2.2.0",
+          "summary": "Instala Magnetares Notes en Windows, Linux o macOS, usa la Edición Portátil USB, conoce el motor SQLite local-first y cambia el idioma de la aplicación."
+        }
+      ]
+    },
+    {
+      "name": "Escritura y Conocimiento Visual",
+      "chapters": [
+        {
+          "id": "02-editor-plantillas-ciencias",
+          "title": "Editor Rico, Plantillas y Ciencias",
+          "icon": "edit-3",
+          "summary": "Domina el editor de bloques, la galería de 26 plantillas, fórmulas KaTeX, química mhchem, diagramas Mermaid.js, callouts y bloques de Recuerdo Activo."
+        },
+        {
+          "id": "03-conexiones-flujo-ideas",
+          "title": "Grafo Mis Conexiones y Flujo de Ideas",
+          "icon": "share-2",
+          "summary": "Conecta notas con enlaces [[Nota]], explora el grafo interactivo de conocimiento y crea mapas mentales visuales con Flujo de Ideas."
+        },
+        {
+          "id": "04-codigo-tareas-stickers-foco",
+          "title": "Código, Tareas, Stickers y Modo Foco",
+          "icon": "code",
+          "summary": "Escribe código en Monaco Editor con vista previa HTML en vivo, gestiona subtareas, fija stickers visuales y usa el Modo Foco PiP."
+        }
+      ]
+    },
+    {
+      "name": "Exportación, Nube y Referencia",
+      "chapters": [
+        {
+          "id": "05-exportacion-nube-respaldo",
+          "title": "Exportación, Nube, Respaldo y Seguridad",
+          "icon": "shield",
+          "badge": "v2.2.0",
+          "summary": "Exporta documentos en PDF/DOCX/Markdown/HTML, configura la sincronización opcional con Turso, crea copias de seguridad y revisa el endurecimiento de seguridad v2.2.0."
+        },
+        {
+          "id": "06-atajos-referencia",
+          "title": "Atajos de Teclado y Referencia Rápida",
+          "icon": "command",
+          "summary": "Guía completa de atajos de teclado del editor, navegación, formato y espacio de trabajo."
+        }
+      ]
+    }
+  ]
+}

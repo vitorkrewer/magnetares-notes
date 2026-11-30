@@ -1,6 +1,6 @@
 {
   "title": "Guia de Uso — Magnetares Notes",
-  "version": "v2.1.0",
+  "version": "v2.2.0",
   "groups": [
     {
       "name": "Começando",
@@ -117,6 +117,13 @@
           "title": "Atalhos de Teclado",
           "icon": "command",
           "summary": "Tabela completa de atalhos de teclado para acelerar seu fluxo de estudo e escrita."
+        },
+        {
+          "id": "15-idiomas-seguranca",
+          "title": "Idiomas & Segurança",
+          "icon": "shield",
+          "badge": "Novo v2.2.0",
+          "summary": "Troca de idioma (PT-BR / EN), formatação regional de datas, portal multilíngue e hardening de segurança da v2.2.0."
         }
       ]
     }

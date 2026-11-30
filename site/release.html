@@ -563,12 +563,12 @@
   <meta property="og:locale:alternate" content="es_ES" />
   <meta property="og:site_name" content="Magnetares Notes" />
   <meta property="og:title" content="Releases &amp; Changelog — Magnetares Notes" />
-  <meta property="og:description" content="Histórico completo de versões e notas de lançamento do Magnetares Notes, da v1.0.0 à v2.1.0." />
+  <meta property="og:description" content="Histórico completo de versões e notas de lançamento do Magnetares Notes, da v1.0.0 à v2.2.0." />
   <meta property="og:url" content="https://magnetaresnotes.com.br/release.html" />
   <meta property="og:image" content="https://magnetaresnotes.com.br/assets/screenshots/editor.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Releases &amp; Changelog — Magnetares Notes" />
-  <meta name="twitter:description" content="Histórico completo de versões e notas de lançamento do Magnetares Notes, da v1.0.0 à v2.1.0." />
+  <meta name="twitter:description" content="Histórico completo de versões e notas de lançamento do Magnetares Notes, da v1.0.0 à v2.2.0." />
   <meta name="twitter:image" content="https://magnetaresnotes.com.br/assets/screenshots/editor.png" />
   <!-- SEO-AUTO-END -->
 </head>
@@ -690,7 +690,8 @@
         <!-- PÍLULAS DE NAVEGAÇÃO RÁPIDA -->
         <div class="release-pills-bar" aria-label="Navegação rápida de versões">
           <span class="pill-label">Versões:</span>
-          <a class="version-pill latest" href="#v2.1.0">v2.1.0 (Estável)</a>
+          <a class="version-pill latest" href="#v2.2.0">v2.2.0 (Próxima)</a>
+          <a class="version-pill" href="#v2.1.0">v2.1.0 (Estável)</a>
           <a class="version-pill" href="#v2.0.0">v2.0.0</a>
           <a class="version-pill" href="#v1.9.0">v1.9.0</a>
           <a class="version-pill" href="#v1.8.0">v1.8.0</a>
@@ -706,6 +707,80 @@
 
     <!-- LISTA PRINCIPAL DE RELEASES -->
     <div class="releases-container">
+
+      <!-- =========================================================
+           RELEASE v2.2.0 (PRÓXIMA VERSÃO — EM PREPARAÇÃO)
+           ========================================================= -->
+      <article class="release-card latest-card" id="v2.2.0">
+        <header class="release-header">
+          <div class="release-title-group">
+            <div class="release-version-row">
+              <span class="release-version-tag">v2.2.0</span>
+              <span class="badge-latest">🚀 Próxima Versão (Em Preparação)</span>
+            </div>
+            <p class="release-headline">
+              Internacionalização Nativa do App Desktop (PT-BR + Inglês), Portal Oficial e Guias de Uso em 3 Idiomas
+              (PT / EN / ES) e Ciclo de Endurecimento de Segurança (KaTeX, URLs, Prototype Pollution e DOMPurify)
+            </p>
+            <div class="release-date">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+              <span>30 de Novembro de 2026 · Em Preparação para Lançamento</span>
+            </div>
+          </div>
+          <div class="release-actions">
+            <a class="btn-download-version" href="blog/v2-2-0/">
+              Ler Anúncio v2.2.0
+            </a>
+          </div>
+        </header>
+
+        <div class="highlights-grid">
+          <div class="highlight-card">
+            <span class="highlight-icon">🌐</span>
+            <h4>App Desktop Bilíngue (PT-BR + EN)</h4>
+            <p>Motor i18n próprio, tipado e sem dependências com troca instantânea em Configurações, carregamento sob
+              demanda do pacote inglês (~14,8 kB gzip) e 100% da interface traduzida (incluindo Itens Vinculados,
+              Grafo, Fluxo de Ideias, Monaco, Templates e Modais).</p>
+          </div>
+          <div class="highlight-card">
+            <span class="highlight-icon">📚</span>
+            <h4>Guias de Uso em 3 Idiomas</h4>
+            <p>Novo <a href="en/guide.html">User Guide (EN)</a> e <a href="es/guia.html">Guía de Uso (ES)</a> com 6
+              capítulos completos cada, além do novo Capítulo 15 no <a href="guia-usuario.html">Guia em Português</a>,
+              todos com busca lateral e pré-renderização SEO.</p>
+          </div>
+          <div class="highlight-card">
+            <span class="highlight-icon">🗺️</span>
+            <h4>Portal Trilíngue Completo</h4>
+            <p>Páginas dedicadas em Português, Inglês (<code>/en/</code>) e Espanhol (<code>/es/</code>) com seletor
+              contextual <code>PT | EN | ES</code>, <code>hreflang</code> bidirecional, <code>sitemap.xml</code> e
+              <code>llms.txt</code> atualizados.</p>
+          </div>
+          <div class="highlight-card">
+            <span class="highlight-icon">🛡️</span>
+            <h4>KaTeX &amp; Links Externos Endurecidos</h4>
+            <p>Renderização matemática com <code>trust: false</code>, <code>strict: "ignore"</code> e
+              <code>maxExpand: 1000</code> em todo o app e exportações HTML, além de validação estrita
+              <code>http:</code>/<code>https:</code> em todos os links externos.</p>
+          </div>
+          <div class="highlight-card">
+            <span class="highlight-icon">🔒</span>
+            <h4>Sanitização &amp; Isolamento</h4>
+            <p>Proteção contra <em>prototype pollution</em> no motor i18n, janelas auxiliares com
+              <code>encodeURIComponent</code> e <code>noopener,noreferrer</code>, validação <code>https:</code> nos
+              downloads e sanitização DOMPurify nos Guias interativos.</p>
+          </div>
+          <div class="highlight-card">
+            <span class="highlight-icon">🧭</span>
+            <h4>Próxima Etapa: Espanhol no App</h4>
+            <p>Com a fundação i18n e os guias trilíngues concluídos, o próximo passo antes do empacotamento final da
+              v2.2.0 é adicionar o pacote de idioma Espanhol (<code>es.ts</code>) ao aplicativo desktop.</p>
+          </div>
+        </div>
+      </article>
 
       <!-- =========================================================
            RELEASE v2.1.0 (ÚLTIMA ESTÁVEL)

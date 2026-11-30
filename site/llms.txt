@@ -7,13 +7,13 @@
 - Sitio Oficial (Español): https://magnetaresnotes.com.br/es/
 - Recursos / Features / Funciones: https://magnetaresnotes.com.br/recursos.html | https://magnetaresnotes.com.br/en/features.html | https://magnetaresnotes.com.br/es/funciones.html
 - Screenshots / Capturas: https://magnetaresnotes.com.br/screenshots.html | https://magnetaresnotes.com.br/en/screenshots.html | https://magnetaresnotes.com.br/es/capturas.html
-- Guia de Uso: https://magnetaresnotes.com.br/guia-usuario.html
+- Guia de Uso / User Guide / Guía de Uso (PT / EN / ES): https://magnetaresnotes.com.br/guia-usuario.html | https://magnetaresnotes.com.br/en/guide.html | https://magnetaresnotes.com.br/es/guia.html
 - Blog: https://magnetaresnotes.com.br/blog.html
 - Releases & Download: https://magnetaresnotes.com.br/release.html
 - Ajuda & FAQ (PT / EN / ES): https://magnetaresnotes.com.br/help.html | https://magnetaresnotes.com.br/en/help.html | https://magnetaresnotes.com.br/es/ayuda.html
 - Sitemap: https://magnetaresnotes.com.br/sitemap.xml
 
-## Capítulos do Guia de Uso
+## Capítulos do Guia de Uso (Português)
 
 - [Primeiros Passos & Instalação](https://magnetaresnotes.com.br/guia/01-introducao-instalacao/): Filosofia local-first, download para Windows, Linux e Mac, e a versão portátil Multiverse.
 - [Editor de Texto Rico](https://magnetaresnotes.com.br/guia/02-editor-texto-rico/): Títulos, checklists, tabelas com colagem do Excel, citações e cálculos aritméticos.
@@ -29,9 +29,29 @@
 - [Exportação ABNT (.docx) & PDF](https://magnetaresnotes.com.br/guia/09-exportacao-abnt-pdf/): Emissão de artigos acadêmicos normatizados no Word, impressão em papel branco puro e Markdown.
 - [Configurações, Nuvem & Backup](https://magnetaresnotes.com.br/guia/10-nuvem-backup-compliance/): Tema claro/escuro, troca segura do local do banco SQLite, sincronização Turso, backups, auditoria e atualizações.
 - [Atalhos de Teclado](https://magnetaresnotes.com.br/guia/11-atalhos-teclado/): Tabela completa de atalhos de teclado para acelerar seu fluxo de estudo e escrita.
+- [Idiomas & Segurança](https://magnetaresnotes.com.br/guia/15-idiomas-seguranca/): Troca de idioma (PT-BR / EN), formatação regional de datas, portal multilíngue e hardening de segurança da v2.2.0.
+
+## User Guide Chapters (English)
+
+- [Installation, Portable Mode & Languages](https://magnetaresnotes.com.br/en/guide/01-getting-started/): Install Magnetares Notes on Windows, Linux, or macOS, run the Portable USB Edition, understand the local-first SQLite engine, and switch app languages.
+- [Rich Editor, Templates & Science](https://magnetaresnotes.com.br/en/guide/02-editor-templates-science/): Master the block editor, 26-template gallery, KaTeX math, mhchem chemistry, Mermaid.js diagrams, callouts, and Active Recall toggles.
+- [My Connections Graph & Idea Flows](https://magnetaresnotes.com.br/en/guide/03-connections-idea-flows/): Link notes with [[Note]] wiki-links, explore the interactive knowledge graph, and build visual mind maps with Idea Flows.
+- [Code Notes, Tasks, Stickers & Focus](https://magnetaresnotes.com.br/en/guide/04-code-tasks-stickers-focus/): Write code in Monaco Editor with HTML live preview, track subtasks, pin visual stickers, and use Focus Mode PiP.
+- [Export, Cloud Sync, Backup & Security](https://magnetaresnotes.com.br/en/guide/05-export-cloud-backup/): Export clean PDF/DOCX/Markdown/HTML documents, configure optional Turso Cloud Sync, create backups, and review v2.2.0 security hardening.
+- [Keyboard Shortcuts & Quick Reference](https://magnetaresnotes.com.br/en/guide/06-shortcuts-reference/): Complete reference of editor, navigation, formatting, and workspace shortcuts.
+
+## Capítulos de la Guía de Uso (Español)
+
+- [Instalación, Modo Portátil e Idiomas](https://magnetaresnotes.com.br/es/guia/01-primeros-pasos/): Instala Magnetares Notes en Windows, Linux o macOS, usa la Edición Portátil USB, conoce el motor SQLite local-first y cambia el idioma de la aplicación.
+- [Editor Rico, Plantillas y Ciencias](https://magnetaresnotes.com.br/es/guia/02-editor-plantillas-ciencias/): Domina el editor de bloques, la galería de 26 plantillas, fórmulas KaTeX, química mhchem, diagramas Mermaid.js, callouts y bloques de Recuerdo Activo.
+- [Grafo Mis Conexiones y Flujo de Ideas](https://magnetaresnotes.com.br/es/guia/03-conexiones-flujo-ideas/): Conecta notas con enlaces [[Nota]], explora el grafo interactivo de conocimiento y crea mapas mentales visuales con Flujo de Ideas.
+- [Código, Tareas, Stickers y Modo Foco](https://magnetaresnotes.com.br/es/guia/04-codigo-tareas-stickers-foco/): Escribe código en Monaco Editor con vista previa HTML en vivo, gestiona subtareas, fija stickers visuales y usa el Modo Foco PiP.
+- [Exportación, Nube, Respaldo y Seguridad](https://magnetaresnotes.com.br/es/guia/05-exportacion-nube-respaldo/): Exporta documentos en PDF/DOCX/Markdown/HTML, configura la sincronización opcional con Turso, crea copias de seguridad y revisa el endurecimiento de seguridad v2.2.0.
+- [Atajos de Teclado y Referencia Rápida](https://magnetaresnotes.com.br/es/guia/06-atajos-referencia/): Guía completa de atajos de teclado del editor, navegación, formato y espacio de trabajo.
 
 ## Artigos do Blog
 
+- [Magnetares Notes v2.2.0 (Próxima Versão): Internacionalização Completa, Guias Multilíngues e Endurecimento de Segurança](https://magnetaresnotes.com.br/blog/v2-2-0/) (2026-11-30): Documentamos oficialmente tudo o que prepara a chegada da v2.2.0: interface bilíngue (PT-BR e Inglês) no App Desktop, portal oficial e Guias de Uso em Português, Inglês e Espanhol, além de uma bateria completa de endurecimento de segurança.
 - [Magnetares Notes v2.1.0: Galeria de Templates, Minhas Conexões e Salto de Desempenho](https://magnetaresnotes.com.br/blog/v2-1-0/) (2026-11-25): A versão 2.1.0 traz uma Galeria com 26 Templates prontos em 10 áreas do conhecimento (+ biblioteca pessoal Meus Templates), o novo módulo Minhas Conexões com grafo interativo e vínculos [[Nota]], além de um amplo ciclo de segurança e desempenho.
 - [Magnetares Notes v2.0.0: O Novo Fluxo de Ideias](https://magnetaresnotes.com.br/blog/v2-0-0/) (2026-11-12): Apresento a versão 2.0.0 e o novo módulo Fluxo de Ideias: mapas mentais e diagramas conectados diretamente às suas notas, tarefas e stickers, com exportação em PNG e diversas melhorias de conforto no uso diário.
 - [Magnetares Notes v1.9.0: Lançamento Oficial, Exportação Nativa em PDF e o Maior Salto da Nossa Jornada](https://magnetaresnotes.com.br/blog/v1-9-0/) (2026-11-03): O lançamento oficial da v1.9.0 chegou! Compartilho os ajustes finais de hoje na impressão sem bordas ou rodapés técnicos do WebView, a criação da exportação nativa em Documento PDF (.pdf) e a chegada oficial do Modo Foco Picture-in-Picture, exportação ABNT (.docx), suíte científica offline (KaTeX, mhchem, Mermaid.js) e edição Portable Multiverse.

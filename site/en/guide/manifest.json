@@ -1,0 +1,59 @@
+{
+  "title": "Magnetares Notes — User Guide",
+  "version": "v2.2.0",
+  "groups": [
+    {
+      "name": "Getting Started",
+      "chapters": [
+        {
+          "id": "01-getting-started",
+          "title": "Installation, Portable Mode & Languages",
+          "icon": "rocket",
+          "badge": "v2.2.0",
+          "summary": "Install Magnetares Notes on Windows, Linux, or macOS, run the Portable USB Edition, understand the local-first SQLite engine, and switch app languages."
+        }
+      ]
+    },
+    {
+      "name": "Writing & Visual Knowledge",
+      "chapters": [
+        {
+          "id": "02-editor-templates-science",
+          "title": "Rich Editor, Templates & Science",
+          "icon": "edit-3",
+          "summary": "Master the block editor, 26-template gallery, KaTeX math, mhchem chemistry, Mermaid.js diagrams, callouts, and Active Recall toggles."
+        },
+        {
+          "id": "03-connections-idea-flows",
+          "title": "My Connections Graph & Idea Flows",
+          "icon": "share-2",
+          "summary": "Link notes with [[Note]] wiki-links, explore the interactive knowledge graph, and build visual mind maps with Idea Flows."
+        },
+        {
+          "id": "04-code-tasks-stickers-focus",
+          "title": "Code Notes, Tasks, Stickers & Focus",
+          "icon": "code",
+          "summary": "Write code in Monaco Editor with HTML live preview, track subtasks, pin visual stickers, and use Focus Mode PiP."
+        }
+      ]
+    },
+    {
+      "name": "Export, Cloud & Reference",
+      "chapters": [
+        {
+          "id": "05-export-cloud-backup",
+          "title": "Export, Cloud Sync, Backup & Security",
+          "icon": "shield",
+          "badge": "v2.2.0",
+          "summary": "Export clean PDF/DOCX/Markdown/HTML documents, configure optional Turso Cloud Sync, create backups, and review v2.2.0 security hardening."
+        },
+        {
+          "id": "06-shortcuts-reference",
+          "title": "Keyboard Shortcuts & Quick Reference",
+          "icon": "command",
+          "summary": "Complete reference of editor, navigation, formatting, and workspace shortcuts."
+        }
+      ]
+    }
+  ]
+}
