@@ -104,6 +104,14 @@ export function SettingsDialog({
   }, [initialTab]);
 
   const openExternal = (url: string) => {
+    try {
+      const parsed = new URL(url);
+      if (parsed.protocol !== "https:" && parsed.protocol !== "http:") {
+        return;
+      }
+    } catch {
+      return;
+    }
     if (onOpenExternalURL) {
       onOpenExternalURL(url);
       return;
@@ -506,10 +514,10 @@ export function SettingsDialog({
 
           {activeTab === "storage" && (
             <div className="settings-section">
-              <h3>Local do banco de dados SQLite</h3>
-              <p className="settings-desc">O Magnetares armazena suas notas localmente em um banco de dados SQLite de alta performance. Todas as suas notas, pastas e edições são gravadas instantaneamente no seu disco de forma 100% offline.</p>
+              <h3>{t("settings.storage.title")}</h3>
+              <p className="settings-desc">{t("settings.storage.description")}</p>
               <form onSubmit={(e) => void handleSaveDbPath(e)} className="storage-path-box">
-                <label htmlFor="db-path-input">Caminho do banco de dados local (.db):</label>
+                <label htmlFor="db-path-input">{t("settings.storage.dbLocationLabel")}</label>
                 <div className="cloud-input-group db-path-input-group">
                   <input
                     id="db-path-input"
@@ -523,7 +531,7 @@ export function SettingsDialog({
                     disabled={browsingDbDir || inspectingDbPath || migratingDbPath}
                   >
                     <FolderOpen size={15} aria-hidden="true" />
-                    {browsingDbDir ? "Abrindo..." : "Procurar..."}
+                    {browsingDbDir ? t("settings.storage.browseOpening") : t("settings.storage.browse")}
                   </button>
                   <button
                     type="submit"
@@ -531,7 +539,7 @@ export function SettingsDialog({
                     style={{ height: 38, padding: "0 16px" }}
                     disabled={inspectingDbPath || migratingDbPath}
                   >
-                    {inspectingDbPath ? "Verificando..." : "Salvar Local"}
+                    {inspectingDbPath ? t("settings.storage.checking") : t("settings.storage.saveLocation")}
                   </button>
                 </div>
                 <div className="db-path-actions-row">
@@ -542,7 +550,7 @@ export function SettingsDialog({
                     disabled={inspectingDbPath || migratingDbPath}
                   >
                     <RotateCcw size={13} aria-hidden="true" />
-                    Restaurar local padrão
+                    {t("settings.storage.restoreDefault")}
                   </button>
                 </div>
                 {dbPathMessage && (
@@ -550,31 +558,31 @@ export function SettingsDialog({
                     {dbPathMessage}
                   </p>
                 )}
-                <small>As alterações no banco são salvas em tempo real com journal WAL e integridade transacional.</small>
+                <small>{t("settings.storage.walNote")}</small>
               </form>
 
               <div className="sync-actions-box" style={{ marginTop: 24, paddingTop: 18, borderTop: "1px solid var(--border)" }}>
                 <div className="sync-actions-header">
-                  <strong>Backup & Restauração:</strong>
+                  <strong>{t("settings.storage.backupTitle")}</strong>
                   <p className="settings-desc" style={{ margin: "4px 0 10px" }}>
-                    Crie cópias de segurança do seu banco local ou restaure a partir de um backup existente. A versão Portable se beneficia muito de backups periódicos em mídias externas.
+                    {t("settings.storage.backupDesc")}
                   </p>
                 </div>
                 <div style={{ display: "flex", gap: "10px" }}>
                   <button type="button" className="test-connection-btn" style={{ height: 38, padding: "0 16px" }} onClick={() => void handleCreateBackup()}>
-                    <HardDrive size={16} /> Fazer Backup Local
+                    <HardDrive size={16} /> {t("settings.storage.createBackup")}
                   </button>
                   <button type="button" className="test-connection-btn" style={{ height: 38, padding: "0 16px" }} onClick={() => void handleRestoreBackup()}>
-                    <RefreshCw size={16} /> Restaurar de Backup
+                    <RefreshCw size={16} /> {t("settings.storage.restoreBackup")}
                   </button>
                 </div>
               </div>
 
               <div className="sync-actions-box" style={{ marginTop: 24, paddingTop: 18 }}>
                 <div className="sync-actions-header">
-                  <strong>Integridade & Compliance de Dados:</strong>
+                  <strong>{t("settings.storage.complianceTitle")}</strong>
                   <p className="settings-desc" style={{ margin: "4px 0 10px" }}>
-                    Executa uma varredura transacional de conformidade: reatribui notas órfãs para a pasta padrão ('Notas'), repara hierarquias de pastas legadas e recalcula metadados.
+                    {t("settings.storage.complianceDesc")}
                   </p>
                 </div>
                 <button
@@ -585,13 +593,13 @@ export function SettingsDialog({
                   style={{ height: 38, width: "fit-content", padding: "0 16px" }}
                 >
                   <ShieldCheck aria-hidden="true" />
-                  {runningCompliance ? "Analisando conformidade..." : "Executar Auditoria de Compliance"}
+                  {runningCompliance ? t("settings.storage.runningCompliance") : t("settings.storage.runCompliance")}
                 </button>
                 {complianceReport && (
                   <div className={`status-feedback-box ${complianceReport.passed ? "success" : "error"}`} style={{ flexDirection: "column", alignItems: "flex-start", width: "100%" }}>
                     <div style={{ display: "flex", alignItems: "center", gap: 6, fontWeight: 600 }}>
                       <ShieldCheck aria-hidden="true" />
-                      <span>Relatório de Compliance ({complianceReport.auditedAt || "Agora"})</span>
+                      <span>{t("settings.storage.complianceReportTitle", { when: complianceReport.auditedAt || t("settings.storage.nowLabel") })}</span>
                     </div>
                     <ul style={{ margin: "6px 0 0", paddingLeft: 18, fontSize: 12, lineHeight: 1.5 }}>
                       {(complianceReport.details || []).map((detail: string, idx: number) => (
@@ -608,47 +616,51 @@ export function SettingsDialog({
             <div className="settings-section">
               <div className="cloud-header-status-row">
                 <div>
-                  <h3>Sincronização na Nuvem</h3>
-                  <p className="settings-desc">O Magnetares é <strong>100% local-first</strong>. O salvamento de notas funciona sempre offline. Configure a nuvem caso queira sincronizar suas notas entre múltiplos dispositivos.</p>
+                  <h3>{t("settings.cloud.title")}</h3>
+                  <p className="settings-desc">
+                    {t("settings.cloud.descriptionPrefix")}
+                    <strong>{t("settings.cloud.descriptionStrong")}</strong>
+                    {t("settings.cloud.descriptionSuffix")}
+                  </p>
                 </div>
                 <span className={`connection-badge ${syncConfigured ? "connected" : "disconnected"}`}>
-                  <span className="sync-dot" /> {syncConfigured ? "Conectado" : "Não configurado"}
+                  <span className="sync-dot" /> {syncConfigured ? t("settings.cloud.connectedBadge") : t("settings.cloud.disconnectedBadge")}
                 </span>
               </div>
               
               <form onSubmit={handleSaveCloudSettings} className="cloud-form">
-                <label htmlFor="turso-url-input">URL do banco de dados na nuvem:</label>
+                <label htmlFor="turso-url-input">{t("settings.cloud.urlLabel")}</label>
                 <div className="cloud-input-group">
                   <input
                     id="turso-url-input"
                     value={currentTursoURL}
                     onChange={(e) => setCurrentTursoURL(e.target.value)}
-                    placeholder="libsql://seu-banco.nuvem.io ou https://seu-banco.nuvem.io"
+                    placeholder={t("settings.cloud.urlPlaceholder")}
                   />
                 </div>
 
-                <label htmlFor="turso-token-input">Token de autenticação da nuvem:</label>
+                <label htmlFor="turso-token-input">{t("settings.cloud.tokenLabel")}</label>
                 <div className="cloud-input-group">
                   <input
                     id="turso-token-input"
                     type={showToken ? "text" : "password"}
                     value={currentTursoToken}
                     onChange={(e) => setCurrentTursoToken(e.target.value)}
-                    placeholder={syncConfigured ? "Token salvo no cofre do sistema (deixe vazio para manter)" : "Cole seu token de autenticação aqui"}
+                    placeholder={syncConfigured ? t("settings.cloud.tokenPlaceholderSaved") : t("settings.cloud.tokenPlaceholderEmpty")}
                   />
                   <button
                     type="button"
                     className="toggle-token-btn"
                     onClick={() => setShowToken((value) => !value)}
-                    title={showToken ? "Ocultar token" : "Mostrar token"}
-                    aria-label={showToken ? "Ocultar token" : "Mostrar token"}
+                    title={showToken ? t("settings.cloud.hideToken") : t("settings.cloud.showToken")}
+                    aria-label={showToken ? t("settings.cloud.hideToken") : t("settings.cloud.showToken")}
                   >
                     {showToken ? <EyeOff aria-hidden="true" /> : <Eye aria-hidden="true" />}
                   </button>
                 </div>
                 <div className="security-notice">
                   <ShieldCheck aria-hidden="true" />
-                  <span>O token é protegido no cofre de credenciais nativo do seu sistema operacional.</span>
+                  <span>{t("settings.cloud.securityNotice")}</span>
                 </div>
 
                 <div className="save-cloud-btn-row">
@@ -659,11 +671,11 @@ export function SettingsDialog({
                     disabled={testing}
                   >
                     {testing ? <RefreshCw className="spinning" aria-hidden="true" /> : <Info aria-hidden="true" />}
-                    {testing ? "Testando..." : "Testar Conexão"}
+                    {testing ? t("settings.cloud.testingBtn") : t("settings.cloud.testConnectionBtn")}
                   </button>
 
                   <button type="submit" className="save-cloud-settings-btn" disabled={savingConfig}>
-                    {syncConfigured ? "Atualizar conexão da Nuvem" : "Conectar Nuvem"}
+                    {syncConfigured ? t("settings.cloud.updateCloudBtn") : t("settings.cloud.connectCloudBtn")}
                   </button>
                 </div>
 
@@ -679,22 +691,22 @@ export function SettingsDialog({
 
               <div className="auto-sync-settings">
                 <div className="auto-sync-settings-copy">
-                  <strong>Sincronização automática</strong>
-                  <small>Quando a nuvem estiver conectada, verifica alterações em segundo plano.</small>
+                  <strong>{t("settings.cloud.autoSyncTitle")}</strong>
+                  <small>{t("settings.cloud.autoSyncDesc")}</small>
                 </div>
-                <label htmlFor="auto-sync-interval">Frequência</label>
+                <label htmlFor="auto-sync-interval">{t("settings.cloud.frequencyLabel")}</label>
                 <CustomSelect
                   id="auto-sync-interval"
                   className="auto-sync-select"
                   value={String(currentAutoSyncInterval)}
                   disabled={!syncConfigured || !onAutoSyncIntervalChange}
-                  ariaLabel="Frequência de sincronização automática"
+                  ariaLabel={t("settings.cloud.frequencyAriaLabel")}
                   options={[
-                    { value: "0", label: "Desativada" },
-                    { value: "5", label: "A cada 5 minutos" },
-                    { value: "15", label: "A cada 15 minutos" },
-                    { value: "30", label: "A cada 30 minutos" },
-                    { value: "60", label: "A cada hora" },
+                    { value: "0", label: t("settings.cloud.freqDisabled") },
+                    { value: "5", label: t("settings.cloud.freq5Min") },
+                    { value: "15", label: t("settings.cloud.freq15Min") },
+                    { value: "30", label: t("settings.cloud.freq30Min") },
+                    { value: "60", label: t("settings.cloud.freq60Min") },
                   ]}
                   onChange={(val) => void handleAutoSyncIntervalChange(Number(val))}
                 />
@@ -705,11 +717,11 @@ export function SettingsDialog({
 
               <div className="sync-actions-box">
                 <div className="sync-actions-header">
-                  <strong>Ação manual de sincronização:</strong>
+                  <strong>{t("settings.cloud.manualSyncHeader")}</strong>
                 </div>
                 <button type="button" className="sync-now-btn" onClick={() => void handleSync()} disabled={syncing}>
                   <RefreshCw className={syncing ? "spinning" : ""} aria-hidden="true" />
-                  {syncing ? "Sincronizando com a Nuvem..." : "Sincronizar agora com a Nuvem"}
+                  {syncing ? t("settings.cloud.syncingBtn") : t("settings.cloud.syncNowBtn")}
                 </button>
                 {syncMessage && (
                   <div className={`status-feedback-box ${syncStatus}`}>
@@ -724,13 +736,13 @@ export function SettingsDialog({
               {syncConfigured && (
                 <div className="sync-actions-box" style={{ marginTop: 32, borderTop: "1px solid var(--border)", paddingTop: 24 }}>
                   <div className="sync-actions-header">
-                    <strong>Restauração de Emergência:</strong>
+                    <strong>{t("settings.cloud.emergencyTitle")}</strong>
                     <p className="settings-desc" style={{ margin: "4px 0 10px" }}>
-                      Em caso de corrupção ou necessidade de baixar o banco de dados inteiro da nuvem do zero, você pode forçar uma restauração completa. O banco local será recriado.
+                      {t("settings.cloud.emergencyDesc")}
                     </p>
                   </div>
                   <button type="button" className="test-connection-btn" style={{ height: 38, padding: "0 16px" }} onClick={() => void handleRestoreFromCloud()} disabled={syncing}>
-                    <Cloud size={16} /> Apagar Banco Local e Restaurar da Nuvem
+                    <Cloud size={16} /> {t("settings.cloud.emergencyBtn")}
                   </button>
                 </div>
               )}
@@ -757,7 +769,7 @@ export function SettingsDialog({
                   <div className="about-hero-top">
                     <div>
                       <h3>{appName}</h3>
-                      <p className="about-slogan">Onde pensamentos ganham gravidade própria.</p>
+                      <p className="about-slogan">{t("settings.about.slogan")}</p>
                     </div>
                     <div className="about-badges">
                       <span className="about-version-badge">v{version}</span>
@@ -772,9 +784,9 @@ export function SettingsDialog({
                 <div className="about-update-box">
                   <div className="about-update-header">
                     <div>
-                      <h4>Atualizações</h4>
+                      <h4>{t("settings.about.updatesTitle")}</h4>
                       <p className="settings-desc" style={{ margin: 0 }}>
-                        Verifique se há uma versão mais recente disponível para download.
+                        {t("settings.about.updatesDesc")}
                       </p>
                     </div>
                     <button

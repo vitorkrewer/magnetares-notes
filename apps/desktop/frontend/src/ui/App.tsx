@@ -2839,24 +2839,24 @@ export function App() {
                 <strong>
                   {Boolean(note.pinnedAt) && <Pin className="pin-icon" aria-hidden="true" />}
                   {note.type === "code" && <LanguageBadge language={note.language} />}
-                  {note.title || "Nova nota"}
+                  {note.title || t("editor.untitledNote")}
                 </strong>
-                <span className="note-preview"><time>{dateLabel(note.updatedAt)}</time> {(note.bodyText ?? note.body).slice(0, 220).replace(/\s+/g, " ") || "Nenhum texto adicional"}</span>
+                <span className="note-preview"><time>{dateLabel(note.updatedAt)}</time> {(note.bodyText ?? note.body).slice(0, 220).replace(/\s+/g, " ") || t("editor.noAdditionalText")}</span>
                 {(directCount > 0 || tagsCount > 0) && (
                   <span className="note-row-conn-indicators">
                     {directCount > 0 && (
                       <span
                         className="note-row-conn-badge direct"
-                        title={`${directCount} ${directCount === 1 ? "vínculo direto com outra nota" : "vínculos diretos com outras notas"}`}
+                        title={`${directCount} ${directCount === 1 ? t("editor.linkSingular") : t("editor.linkPlural")}`}
                       >
                         <Network size={10} aria-hidden="true" />
-                        <span>{directCount} {directCount === 1 ? "vínculo" : "vínculos"}</span>
+                        <span>{directCount} {directCount === 1 ? t("editor.linkSingular") : t("editor.linkPlural")}</span>
                       </span>
                     )}
                     {tagsCount > 0 && (
                       <span
                         className="note-row-conn-badge tags"
-                        title={`${tagsCount} ${tagsCount === 1 ? "etiqueta" : "etiquetas"}${relatedCount > 0 ? ` · ${relatedCount} nota(s) relacionada(s)` : ""}`}
+                        title={`${tagsCount} ${tagsCount === 1 ? t("editor.tagSingular") : t("editor.tagPlural")}`}
                       >
                         <Hash size={10} aria-hidden="true" />
                         <span>{tagsCount}</span>
@@ -2865,9 +2865,9 @@ export function App() {
                     {relatedCount > 0 && (
                       <span
                         className="note-row-conn-badge related"
-                        title={`${relatedCount} ${relatedCount === 1 ? "nota compartilha etiqueta" : "notas compartilham etiquetas"}`}
+                        title={`+${relatedCount} ${relatedCount === 1 ? t("editor.connectionSingular") : t("editor.connectionPlural")}`}
                       >
-                        +{relatedCount} {relatedCount === 1 ? "conexão" : "conexões"}
+                        +{relatedCount} {relatedCount === 1 ? t("editor.connectionSingular") : t("editor.connectionPlural")}
                       </span>
                     )}
                   </span>
@@ -2889,18 +2889,18 @@ export function App() {
         {active ? (
           <>
             <header className="editor-toolbar">
-              <span className="breadcrumb">{view === "deleted" ? "Lixeira" : "Notas"} <ChevronRight aria-hidden="true" /></span>
+              <span className="breadcrumb">{view === "deleted" ? t("nav.trash") : t("nav.notes")} <ChevronRight aria-hidden="true" /></span>
               <div className="editor-actions">
                 <span className={`save-state ${saveState}`} role="status">
-                  {view === "deleted" && "Na lixeira"}
-                  {view === "notes" && saveState === "saving" && "Salvando…"}
-                  {view === "notes" && saveState === "saved" && "Salvo"}
-                  {view === "notes" && saveState === "error" && "Falha ao salvar"}
+                  {view === "deleted" && t("editor.inTrash")}
+                  {view === "notes" && saveState === "saving" && t("editor.saving")}
+                  {view === "notes" && saveState === "saved" && t("editor.saved")}
+                  {view === "notes" && saveState === "error" && t("editor.saveFailed")}
                 </span>
                 {view === "deleted" ? (
                   <>
-                    <button className="icon-button restore-button" onClick={() => void restoreNote(active)} title="Restaurar nota" aria-label="Restaurar nota"><RotateCcw aria-hidden="true" /></button>
-                    <button className="icon-button delete-button" onClick={() => void permanentlyDeleteNote(active)} title="Excluir definitivamente" aria-label="Excluir definitivamente"><Trash2 aria-hidden="true" /></button>
+                    <button className="icon-button restore-button" onClick={() => void restoreNote(active)} title={t("editor.restoreNote")} aria-label={t("editor.restoreNote")}><RotateCcw aria-hidden="true" /></button>
+                    <button className="icon-button delete-button" onClick={() => void permanentlyDeleteNote(active)} title={t("editor.deletePermanently")} aria-label={t("editor.deletePermanently")}><Trash2 aria-hidden="true" /></button>
                   </>
                 ) : (
                   <>
@@ -2909,20 +2909,20 @@ export function App() {
                         type="button"
                         className={`icon-button templates-header-cta ${templatesModalOpen ? "active-pin" : ""}`}
                         onClick={() => setTemplatesModalOpen(true)}
-                        title="Galeria de templates prontos para esta nota"
-                        aria-label="Abrir galeria de templates de nota"
+                        title={t("editor.openTemplatesGallery")}
+                        aria-label={t("editor.openTemplatesAria")}
                       >
                         <LayoutTemplate size={16} aria-hidden="true" />
                       </button>
                     )}
-                    <button className="icon-button" onClick={handlePrint} title="Imprimir nota" aria-label="Imprimir nota"><Printer aria-hidden="true" /></button>
-                    <button className={`icon-button cloud-sync-button ${syncing ? "syncing" : ""}`} onClick={() => void handleQuickSync()} title={syncing ? "Sincronizando com a nuvem" : "Sincronizar com a nuvem"} aria-label="Sincronizar com a nuvem" disabled={syncing}><Cloud aria-hidden="true" /></button>
+                    <button className="icon-button" onClick={handlePrint} title={t("editor.printNote")} aria-label={t("editor.printNote")}><Printer aria-hidden="true" /></button>
+                    <button className={`icon-button cloud-sync-button ${syncing ? "syncing" : ""}`} onClick={() => void handleQuickSync()} title={syncing ? t("editor.syncingCloud") : t("editor.syncCloud")} aria-label={t("editor.syncCloud")} disabled={syncing}><Cloud aria-hidden="true" /></button>
                     <button
                       type="button"
                       className={`connections-header-cta ${noteLinksPanelOpen ? "active" : ""}`}
                       onClick={() => setNoteLinksPanelOpen((open) => !open)}
-                      title="Abrir painel lateral de vínculos, notas e etiquetas"
-                      aria-label="Abrir painel lateral de vínculos"
+                      title={t("editor.openLinksPanel")}
+                      aria-label={t("editor.openLinksPanelAria")}
                     >
                       <Network size={15} aria-hidden="true" />
                       {(() => {
@@ -2937,36 +2937,36 @@ export function App() {
                       })()}
                     </button>
                     <div className="export-popover-anchor">
-                      <button className={`icon-button ${exportMenuOpen ? "active-pin" : ""}`} onClick={() => setExportMenuOpen((open) => !open)} title="Exportar nota" aria-label="Exportar nota"><Download aria-hidden="true" /></button>
+                      <button className={`icon-button ${exportMenuOpen ? "active-pin" : ""}`} onClick={() => setExportMenuOpen((open) => !open)} title={t("editor.exportNote")} aria-label={t("editor.exportNote")}><Download aria-hidden="true" /></button>
                       {exportMenuOpen && (
                         <div className="export-menu" role="menu">
                           {active.type === "code" ? (
                             <>
-                              <button type="button" onClick={() => handleExport("code")}><FileCode aria-hidden="true" /> Exportar Código</button>
-                              <button type="button" onClick={() => handleExport("pdf")} title="Exportar código em documento PDF nativo">
-                                <FileDown aria-hidden="true" /> Documento PDF (.pdf)
+                              <button type="button" onClick={() => handleExport("code")}><FileCode aria-hidden="true" /> {t("editor.exportCode")}</button>
+                              <button type="button" onClick={() => handleExport("pdf")} title={t("editor.exportCodePdfTitle")}>
+                                <FileDown aria-hidden="true" /> {t("editor.exportPdf")}
                               </button>
                             </>
                           ) : (
                             <>
-                              <button type="button" onClick={() => handleExport("pdf")} title="Exportar nota em documento PDF nativo">
-                                <FileDown aria-hidden="true" /> Documento PDF (.pdf)
+                              <button type="button" onClick={() => handleExport("pdf")} title={t("editor.exportPdfTitle")}>
+                                <FileDown aria-hidden="true" /> {t("editor.exportPdf")}
                               </button>
-                              <button type="button" onClick={() => handleExport("docx")} title="Exportar artigo formatado no padrão normativo ABNT (NBR 14724 / NBR 6022)">
-                                <FileText aria-hidden="true" /> Artigo ABNT (.docx)
+                              <button type="button" onClick={() => handleExport("docx")} title={t("editor.exportAbntTitle")}>
+                                <FileText aria-hidden="true" /> {t("editor.exportAbnt")}
                               </button>
-                              <button type="button" onClick={() => handleExport("md")}><FileCode aria-hidden="true" /> Markdown (.md)</button>
-                              <button type="button" onClick={() => handleExport("html")}><Globe aria-hidden="true" /> HTML (.html)</button>
+                              <button type="button" onClick={() => handleExport("md")}><FileCode aria-hidden="true" /> {t("editor.exportMarkdown")}</button>
+                              <button type="button" onClick={() => handleExport("html")}><Globe aria-hidden="true" /> {t("editor.exportHtml")}</button>
                             </>
                           )}
-                          <button type="button" onClick={() => handleExport("txt")}><FileText aria-hidden="true" /> Texto (.txt)</button>
+                          <button type="button" onClick={() => handleExport("txt")}><FileText aria-hidden="true" /> {t("editor.exportTxt")}</button>
                         </div>
                       )}
                     </div>
-                    <button className={`icon-button ${active.pinnedAt ? "active-pin" : ""}`} onClick={() => void togglePinActiveNote()} title={active.pinnedAt ? "Desafixar nota" : "Fixar nota"} aria-label={active.pinnedAt ? "Desafixar nota" : "Fixar nota"}><Pin aria-hidden="true" /></button>
-                    <button className={`icon-button focus-trigger-button ${detachedFocusNoteIds.has(active.id) ? "active-pin" : ""}`} onClick={() => void handleLaunchFocusMode(active)} title={detachedFocusNoteIds.has(active.id) ? "Nota aberta em janela independente de foco" : "Destacar nota no Modo Foco (Janela independente)"} aria-label="Destacar nota no Modo Foco"><PictureInPicture2 aria-hidden="true" size={17} /></button>
-                    <button className="icon-button danger-button" onClick={() => void deleteNote(active)} title="Mover para a Lixeira" aria-label="Apagar nota"><Trash2 aria-hidden="true" /></button>
-                    <button className="icon-button" onClick={() => createNote("rtf")} title="Nova nota (Ctrl+N)" aria-label="Nova nota"><FilePenLine aria-hidden="true" /></button>
+                    <button className={`icon-button ${active.pinnedAt ? "active-pin" : ""}`} onClick={() => void togglePinActiveNote()} title={active.pinnedAt ? t("editor.unpinNote") : t("editor.pinNote")} aria-label={active.pinnedAt ? t("editor.unpinNote") : t("editor.pinNote")}><Pin aria-hidden="true" /></button>
+                    <button className={`icon-button focus-trigger-button ${detachedFocusNoteIds.has(active.id) ? "active-pin" : ""}`} onClick={() => void handleLaunchFocusMode(active)} title={detachedFocusNoteIds.has(active.id) ? t("editor.focusOpenTitle") : t("editor.focusLaunchTitle")} aria-label={t("editor.focusLaunchAria")}><PictureInPicture2 aria-hidden="true" size={17} /></button>
+                    <button className="icon-button danger-button" onClick={() => void deleteNote(active)} title={t("editor.moveToTrash")} aria-label={t("editor.deleteNoteAria")}><Trash2 aria-hidden="true" /></button>
+                    <button className="icon-button" onClick={() => createNote("rtf")} title={t("editor.newNoteShortcut")} aria-label={t("nav.newNote")}><FilePenLine aria-hidden="true" /></button>
                   </>
                 )}
               </div>
@@ -2976,9 +2976,9 @@ export function App() {
                 <div className="focus-mode-badge-pulse">
                   <PictureInPicture2 size={40} aria-hidden="true" />
                 </div>
-                <h2>Modo Foco Ativado</h2>
+                <h2>{t("editor.focusModeActive")}</h2>
                 <p className="focus-mode-desc">
-                  A nota <strong>"{active.title || "Sem título"}"</strong> está aberta em uma janela independente para você estudar, assistir a aulas e fazer anotações lado a lado.
+                  {t("editor.focusModeDesc", { title: active.title || t("editor.untitled") })}
                 </p>
                 <div className="focus-mode-actions">
                   <button
@@ -2986,11 +2986,11 @@ export function App() {
                     className="focus-return-cta"
                     onClick={() => handleCloseFocusWindow(active.id)}
                   >
-                    <Minimize2 size={16} aria-hidden="true" /> Retornar edição para esta janela
+                    <Minimize2 size={16} aria-hidden="true" /> {t("editor.focusReturnCta")}
                   </button>
                 </div>
                 <div className="focus-mode-tips">
-                  <span>💡 <strong>Acesso Total:</strong> Você pode navegar e utilizar todo o Magnetares (como ler listas de tarefas, stickers, outras notas e pastas) normalmente enquanto a nota estiver destacada.</span>
+                  <span>💡 <strong>{t("editor.focusTipTitle")}</strong> {t("editor.focusTipBody")}</span>
                 </div>
               </div>
             ) : (
@@ -2998,14 +2998,14 @@ export function App() {
             <div className="editor-scroll-area">
               <div className="editor-page">
                 <time className="edited-at">{fullDateLabel(active.updatedAt)}</time>
-                <input ref={titleRef} className="title" value={active.title} onChange={(event) => save({ title: event.target.value })} onBlur={() => void flushNote(active.id)} placeholder="Título" aria-label="Título da nota" readOnly={view === "deleted"} />
-                <h1 className="print-title" aria-hidden="true">{active.title || "Sem título"}</h1>
+                <input ref={titleRef} className="title" value={active.title} onChange={(event) => save({ title: event.target.value })} onBlur={() => void flushNote(active.id)} placeholder={t("editor.titlePlaceholder")} aria-label={t("editor.titleAria")} readOnly={view === "deleted"} />
+                <h1 className="print-title" aria-hidden="true">{active.title || t("editor.untitled")}</h1>
 
                 {view !== "deleted" && (
                   <div className="note-location-row">
                     <Folder aria-hidden="true" />
-                    <span className="note-location-label">Pasta</span>
-                    <strong className="note-location-value">{active.folder ?? "Notas"}</strong>
+                    <span className="note-location-label">{t("editor.folderLabel")}</span>
+                    <strong className="note-location-value">{active.folder ?? t("nav.notes")}</strong>
                     {(() => {
                       const activeMeta = noteConnectionsMetaMap.get(active.id);
                       const directCount = activeNoteConnections.length;
@@ -3017,25 +3017,25 @@ export function App() {
                           type="button"
                           className={`note-location-conn-indicator ${hasAnyConnection ? "connected" : ""}`}
                           onClick={() => setNoteLinksPanelOpen(true)}
-                          title="Clique para gerenciar os vínculos e etiquetas desta nota no painel lateral"
+                          title={t("editor.manageLinksTooltip")}
                         >
                           <Network size={12} aria-hidden="true" />
                           {hasAnyConnection ? (
                             <span>
                               {directCount > 0
-                                ? `${directCount} ${directCount === 1 ? "vínculo" : "vínculos"}`
-                                : `${tagsCount} ${tagsCount === 1 ? "etiqueta" : "etiquetas"}`}
+                                ? `${directCount} ${directCount === 1 ? t("editor.linkSingular") : t("editor.linkPlural")}`
+                                : `${tagsCount} ${tagsCount === 1 ? t("editor.tagSingular") : t("editor.tagPlural")}`}
                               {relatedCount > 0
-                                ? ` · ${relatedCount} ${relatedCount === 1 ? "nota conectada" : "notas conectadas"}`
+                                ? ` · ${relatedCount} ${relatedCount === 1 ? t("editor.connectedNoteSingular") : t("editor.connectedNotePlural")}`
                                 : ""}
                             </span>
                           ) : (
-                            <span>Vincular nota</span>
+                            <span>{t("editor.linkNoteCta")}</span>
                           )}
                         </button>
                       );
                     })()}
-                    <span className="note-location-hint">Arraste a nota para outra pasta na barra lateral</span>
+                    <span className="note-location-hint">{t("editor.dragFolderHint")}</span>
                   </div>
                 )}
 
@@ -3044,14 +3044,14 @@ export function App() {
                     {(active.tags ?? []).map((tag) => (
                       <span key={tag} className="tag-chip" title={`#${tag}`}>
                         <span className="tag-chip-text">#{tag}</span>
-                        <button type="button" onClick={() => void removeTagFromActiveNote(tag)} title={`Remover etiqueta #${tag}`} aria-label={`Remover etiqueta #${tag}`}><X aria-hidden="true" /></button>
+                        <button type="button" onClick={() => void removeTagFromActiveNote(tag)} title={t("editor.removeTagAria", { tag })} aria-label={t("editor.removeTagAria", { tag })}><X aria-hidden="true" /></button>
                       </span>
                     ))}
                     {tagInputOpen ? (() => {
                       const lowerInput = newTagInput.trim().toLowerCase();
-                      const suggestedTags = navigation.tags.filter((t) => 
-                        !active.tags?.includes(t.name) &&
-                        (lowerInput === "" || t.name.toLowerCase().includes(lowerInput))
+                      const suggestedTags = navigation.tags.filter((tagItem) => 
+                        !active.tags?.includes(tagItem.name) &&
+                        (lowerInput === "" || tagItem.name.toLowerCase().includes(lowerInput))
                       );
                       return (
                       <div className="new-tag-input-box">
@@ -3062,15 +3062,14 @@ export function App() {
                           onKeyDown={(event) => {
                             if (event.key === "Enter") {
                               event.preventDefault();
-                              // If they typed something and hit enter, try to use exact match if there's only 1, or just the input string
-                              const exactMatch = suggestedTags.find(t => t.name.toLowerCase() === lowerInput);
+                              const exactMatch = suggestedTags.find(tagItem => tagItem.name.toLowerCase() === lowerInput);
                               void addTagToActiveNote(exactMatch ? exactMatch.name : newTagInput);
                             } else if (event.key === "Escape") {
                               setTagInputOpen(false);
                               setNewTagInput("");
                             }
                           }}
-                          placeholder="etiqueta..."
+                          placeholder={t("editor.tagInputPlaceholder")}
                         />
                         {suggestedTags.length > 0 && (
                           <div className="tag-suggestions-popover">
@@ -3081,7 +3080,7 @@ export function App() {
                                   key={tag.id} 
                                   type="button" 
                                   onMouseDown={(e) => { 
-                                    e.preventDefault(); // Prevents input from losing focus
+                                    e.preventDefault();
                                     void addTagToActiveNote(tag.name); 
                                   }}
                                 >
@@ -3091,12 +3090,12 @@ export function App() {
                             })}
                           </div>
                         )}
-                        <button type="button" onClick={() => void addTagToActiveNote(newTagInput)} title="Adicionar"><Check aria-hidden="true" /></button>
+                        <button type="button" onClick={() => void addTagToActiveNote(newTagInput)} title={t("editor.addTagTooltip")}><Check aria-hidden="true" /></button>
                       </div>
                       );
                     })() : (
                       <button type="button" className="add-tag-chip" onClick={() => setTagInputOpen(true)}>
-                        <Plus aria-hidden="true" /> Etiqueta
+                        <Plus aria-hidden="true" /> {t("editor.addTagButton")}
                       </button>
                     )}
                   </div>
