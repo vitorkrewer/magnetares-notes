@@ -14,6 +14,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Artigo no Blog do Magnetares Notes." />
+  <meta name="robots" content="noindex, follow" />
   <link rel="icon" type="image/png" href="assets/img/magnetar-icon.png" />
   <title>Artigo — Magnetares Notes</title>
 
@@ -383,6 +384,10 @@
         document.getElementById('content').innerHTML = "<h1>Artigo não encontrado</h1>";
         return;
       }
+
+      // Redireciona URL antiga (?id=...) para a página estática canônica (/blog/<id>/)
+      window.location.replace(`blog/${encodeURIComponent(postId)}/`);
+      return;
 
       try {
         let dateStr = '';

@@ -1,0 +1,47 @@
+# Magnetares Notes
+
+> Aplicativo desktop gratuito (uso pessoal) e 100% local-first de anotações, construído em Go, Wails, React e SQLite. Inclui Galeria com 26 Templates em 10 áreas, grafo interativo Minhas Conexões com links [[Nota]] e backlinks, Fluxo de Ideias (mapas mentais), fórmulas LaTeX KaTeX/mhchem offline, diagramas Mermaid.js, Monaco Editor, Modo Foco Picture-in-Picture, sincronização opcional via Turso LibSQL e exportação acadêmica ABNT (.docx) e PDF.
+
+- Site oficial: https://magnetaresnotes.com.br/
+- Recursos: https://magnetaresnotes.com.br/recursos.html
+- Guia de Uso: https://magnetaresnotes.com.br/guia-usuario.html
+- Blog: https://magnetaresnotes.com.br/blog.html
+- Releases & Download: https://magnetaresnotes.com.br/release.html
+- Ajuda & FAQ: https://magnetaresnotes.com.br/help.html
+- Sitemap: https://magnetaresnotes.com.br/sitemap.xml
+
+## Capítulos do Guia de Uso
+
+- [Primeiros Passos & Instalação](https://magnetaresnotes.com.br/guia/01-introducao-instalacao/): Filosofia local-first, download para Windows, Linux e Mac, e a versão portátil Multiverse.
+- [Editor de Texto Rico](https://magnetaresnotes.com.br/guia/02-editor-texto-rico/): Títulos, checklists, tabelas com colagem do Excel, citações e cálculos aritméticos.
+- [Galeria de Templates de Notas](https://magnetaresnotes.com.br/guia/13-templates-de-notas/): 26 modelos prontos em 10 áreas do conhecimento, pré-visualização em 3 colunas e biblioteca pessoal Meus Templates.
+- [Fórmulas, Ciências & Diagramas](https://magnetaresnotes.com.br/guia/03-ciencias-formulas-mermaid/): LaTeX KaTeX offline, química com mhchem, callouts semânticos, toggles de estudo ativo e Mermaid.js.
+- [Notas de Código & Protótipos](https://magnetaresnotes.com.br/guia/04-notas-codigo-prototipos/): Monaco Editor integrado, syntax highlighting para dezenas de linguagens e live preview de protótipos web.
+- [Minhas Conexões & Vínculos](https://magnetaresnotes.com.br/guia/14-minhas-conexoes/): Links bidirecionais [[Nota]], backlinks automáticos, grafo interativo de notas/etiquetas e edição em modal.
+- [Fluxo de Ideias (Mapas Mentais)](https://magnetaresnotes.com.br/guia/12-fluxo-de-ideias/): Canvas vetorial HD para mapas mentais e fluxogramas, links diretos para notas/listas/stickers e exportação PNG.
+- [Listas & Tarefas](https://magnetaresnotes.com.br/guia/05-listas-e-tarefas/): Hierarquia em 4 níveis, prioridades com ícones semânticos, entrada rápida e notas contextuais.
+- [Mural de Stickers (Post-its)](https://magnetaresnotes.com.br/guia/06-mural-stickers/): Notas autoadesivas em tela cheia, quadros dedicados, 8 cores pastel e ordenação drag & drop.
+- [Modo Foco (Janela Independente)](https://magnetaresnotes.com.br/guia/07-modo-foco-pip/): Destaque notas em janelas nativas com fixação no topo enquanto continua navegando no app.
+- [Pastas, Etiquetas & Lixeira](https://magnetaresnotes.com.br/guia/08-pastas-tags-lixeira/): Árvore de subpastas coloridas, tags inteligentes e lixeira fixa com restauração rápida.
+- [Exportação ABNT (.docx) & PDF](https://magnetaresnotes.com.br/guia/09-exportacao-abnt-pdf/): Emissão de artigos acadêmicos normatizados no Word, impressão em papel branco puro e Markdown.
+- [Configurações, Nuvem & Backup](https://magnetaresnotes.com.br/guia/10-nuvem-backup-compliance/): Tema claro/escuro, troca segura do local do banco SQLite, sincronização Turso, backups, auditoria e atualizações.
+- [Atalhos de Teclado](https://magnetaresnotes.com.br/guia/11-atalhos-teclado/): Tabela completa de atalhos de teclado para acelerar seu fluxo de estudo e escrita.
+
+## Artigos do Blog
+
+- [Magnetares Notes v2.1.0: Galeria de Templates, Minhas Conexões e Salto de Desempenho](https://magnetaresnotes.com.br/blog/v2-1-0/) (2026-11-25): A versão 2.1.0 traz uma Galeria com 26 Templates prontos em 10 áreas do conhecimento (+ biblioteca pessoal Meus Templates), o novo módulo Minhas Conexões com grafo interativo e vínculos [[Nota]], além de um amplo ciclo de segurança e desempenho.
+- [Magnetares Notes v2.0.0: O Novo Fluxo de Ideias](https://magnetaresnotes.com.br/blog/v2-0-0/) (2026-11-12): Apresento a versão 2.0.0 e o novo módulo Fluxo de Ideias: mapas mentais e diagramas conectados diretamente às suas notas, tarefas e stickers, com exportação em PNG e diversas melhorias de conforto no uso diário.
+- [Magnetares Notes v1.9.0: Lançamento Oficial, Exportação Nativa em PDF e o Maior Salto da Nossa Jornada](https://magnetaresnotes.com.br/blog/v1-9-0/) (2026-11-03): O lançamento oficial da v1.9.0 chegou! Compartilho os ajustes finais de hoje na impressão sem bordas ou rodapés técnicos do WebView, a criação da exportação nativa em Documento PDF (.pdf) e a chegada oficial do Modo Foco Picture-in-Picture, exportação ABNT (.docx), suíte científica offline (KaTeX, mhchem, Mermaid.js) e edição Portable Multiverse.
+- [Dia para Correções, Atualizações e Melhorias](https://magnetaresnotes.com.br/blog/correcoes-atualizacoes-melhorias/) (2026-10-16): Um dia dedicado ao refinamento e à excelência: novo Guia de Uso com 11 capítulos, impressão em PDF reprojetada com rodapé institucional e fundo branco puro, revisão de tecnologias, expansão da FAQ e unificação completa da navegação em todo o portal.
+- [Fórmulas KaTeX, Diagramas Mermaid, Active Recall e Exportação ABNT](https://magnetaresnotes.com.br/blog/ciencias-exatas-biologicas-abnt/) (2026-10-14): Um mergulho aprofundado nas ferramentas acadêmicas da v1.9.0: equações matemáticas offline, reações químicas com mhchem, teclado de engenharia, diagramas biológicos com Mermaid.js, toggles para auto-teste e exportação de artigos no padrão ABNT (.docx).
+- [Portabilidade total e Markdown com vida](https://magnetaresnotes.com.br/blog/pendrive-multiverse-markdown/) (2026-10-13): Um relato sobre como o uso diário de diferentes computadores e anotações antigas inspirou a versão Portable Multiverse para pendrives, o compilador rico de Markdown e melhorias que chegam na v1.9.0.
+- [Aulas da faculdade, foco e o caminho para a v1.9.0](https://magnetaresnotes.com.br/blog/modo-foco-identidade/) (2026-10-12): Um relato pessoal sobre como a necessidade de assistir a aulas e fazer anotações de estudo inspirou o desenvolvimento do Modo Foco em janela independente (Picture-in-Picture) e o que esperar da futura versão 1.9.0.
+- [Magnetares Notes v1.8.0: Novo Módulo de Listas & Tarefas, Prioridades Semânticas e Modais Nativos!](https://magnetaresnotes.com.br/blog/v1-8-0/) (2026-10-12): A versão v1.8.0 inaugura um módulo completo de produtividade pessoal: hierarquia em 4 níveis (Listas, Tarefas, Subtarefas e Múltiplas Notas), prioridades visuais semânticas, arquivamento inteligente de listas com modo consulta, modais nativos centralizados e sincronização em tempo real na nuvem Turso.
+- [Magnetares Notes v1.7.0: Backup, Live Preview e Sincronização Unificada!](https://magnetaresnotes.com.br/blog/v1-7-0/) (2026-10-08): O aguardado modo de backup e restauração local chegou. Além disso, incluímos um novo painel de sincronização, suporte a renderização rica de Markdown e um Live Preview poderoso para protótipos de desenvolvimento.
+- [Magnetares Notes v1.6.0: Formatação Avançada, Portable Mode Nativo e Cores](https://magnetaresnotes.com.br/blog/v1-6-0/) (2026-10-08): A versão v1.6.0 eleva a edição rich text com suporte completo a cores e alinhamento de texto. Apresentamos também o novo Portable Mode e sugestões de tags super dinâmicas.
+- [Magnetares Notes v1.5.0: Code Snippets de Primeira Classe](https://magnetaresnotes.com.br/blog/v1-5-0/) (2026-10-07): Transformamos o Magnetares em um repositório poderoso para desenvolvedores. Notas de código nativas impulsionadas pelo Monaco Editor com syntax highlighting para dezenas de linguagens.
+- [Magnetares Notes v1.4.0: Mural de Stickers e Quadros Dinâmicos](https://magnetaresnotes.com.br/blog/v1-4-0/) (2026-10-06): Novo mural em tela cheia para gerenciar dezenas de notas adesivas (Stickers) coloridas com Drag & Drop e suporte nativo a múltiplos quadros (Boards).
+- [Magnetares Notes v1.3.0: Novo AppImage e Site Atualizado](https://magnetaresnotes.com.br/blog/v1-3-0/) (2026-10-06): Trazendo a experiência Magnetares nativamente para distribuições Linux (Debian/Ubuntu via .deb e AppImage universal). Melhorias severas de sincronização de estado.
+- [Magnetares Notes v1.2.0: Editor Ampliado e Sincronização Automática](https://magnetaresnotes.com.br/blog/v1-2-0/) (2026-09-28): Editor Tiptap super carregado com hiperlinks, formatação de código inline e criação rica de tabelas. Sincronização em nuvem agora rodando em background perfeitamente.
+- [Magnetares Notes v1.1.0: Pastas Personalizadas, Cores, Ícones e Integridade Local](https://magnetaresnotes.com.br/blog/v1-1-0/) (2026-09-25): Personalização expressiva de pastas com 8 cores e 8 ícones, ferramenta de auditoria e autorreparo local do banco de dados SQLite, e diálogo de exclusão transparente com lixeira.
+- [Bem-vindo ao Magnetares Notes: Onde Pensamentos Ganham Gravidade Própria](https://magnetaresnotes.com.br/blog/v1-0-0/) (2026-09-24): Lançamento inaugural da v1.0.0! Conheça o caderno desktop Local-First com SQLite WAL, interface estilo macOS, editor rich text dinâmico, pastas inteligentes e privacidade absoluta sem telemetria.

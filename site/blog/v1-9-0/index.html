@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NBW7PKCM"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+  </script>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Magnetares Notes v1.9.0: Lançamento Oficial, Exportação Nativa em PDF e o Maior Salto da Nossa Jornada — Magnetares Notes</title>
+  <meta name="description" content="O lançamento oficial da v1.9.0 chegou! Compartilho os ajustes finais de hoje na impressão sem bordas ou rodapés técnicos do WebView, a criação da exportação…" />
+  <meta name="author" content="Vitor Krewer" />
+  <link rel="canonical" href="https://magnetaresnotes.com.br/blog/v1-9-0/" />
+  <link rel="alternate" type="application/rss+xml" title="Magnetares Notes — Blog RSS" href="https://magnetaresnotes.com.br/feed.xml" />
+  <link rel="icon" type="image/png" href="../../assets/img/magnetar-icon.png" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="Magnetares Notes" />
+  <meta property="og:title" content="Magnetares Notes v1.9.0: Lançamento Oficial, Exportação Nativa em PDF e o Maior Salto da Nossa Jornada" />
+  <meta property="og:description" content="O lançamento oficial da v1.9.0 chegou! Compartilho os ajustes finais de hoje na impressão sem bordas ou rodapés técnicos do WebView, a criação da exportação…" />
+  <meta property="og:url" content="https://magnetaresnotes.com.br/blog/v1-9-0/" />
+  <meta property="og:image" content="https://magnetaresnotes.com.br/posts/images/modo-foco-pratica.png" />
+  <meta property="article:published_time" content="2026-11-03T12:00:00-03:00" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Magnetares Notes v1.9.0: Lançamento Oficial, Exportação Nativa em PDF e o Maior Salto da Nossa Jornada" />
+  <meta name="twitter:description" content="O lançamento oficial da v1.9.0 chegou! Compartilho os ajustes finais de hoje na impressão sem bordas ou rodapés técnicos do WebView, a criação da exportação…" />
+  <meta name="twitter:image" content="https://magnetaresnotes.com.br/posts/images/modo-foco-pratica.png" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Magnetares Notes v1.9.0: Lançamento Oficial, Exportação Nativa em PDF e o Maior Salto da Nossa Jornada",
+      "description": "O lançamento oficial da v1.9.0 chegou! Compartilho os ajustes finais de hoje na impressão sem bordas ou rodapés técnicos do WebView, a criação da exportação…",
+      "datePublished": "2026-11-03T12:00:00-03:00",
+      "dateModified": "2026-11-03T12:00:00-03:00",
+      "inLanguage": "pt-BR",
+      "image": "https://magnetaresnotes.com.br/posts/images/modo-foco-pratica.png",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://magnetaresnotes.com.br/blog/v1-9-0/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Vitor Krewer",
+        "url": "https://aleatorioehipersensivel.com.br/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Magnetares Notes",
+        "url": "https://magnetaresnotes.com.br/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Início",
+          "item": "https://magnetaresnotes.com.br/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://magnetaresnotes.com.br/blog.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Magnetares Notes v1.9.0: Lançamento Oficial, Exportação Nativa em PDF e o Maior Salto da Nossa Jornada",
+          "item": "https://magnetaresnotes.com.br/blog/v1-9-0/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&family=Space+Grotesk:wght@500;700&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="../../assets/css/styles.css?v=2.1.1" />
+  <style>
+    .mobile-drawer-overlay, .mobile-nav-drawer { display: none; }
+    @media (max-width: 980px) {
+      .menu-toggle-btn { display: inline-flex !important; }
+      .mobile-drawer-overlay.active { display: block !important; }
+      .mobile-nav-drawer.active { display: flex !important; }
+    }
+    .post-container { max-width: 960px; width: 100%; margin: 120px auto 60px; padding: 0 24px; box-sizing: border-box; }
+    .back-btn { display: inline-flex; align-items: center; gap: 8px; color: #94a3b8; text-decoration: none; font-weight: 500; margin-bottom: 28px; transition: color 0.2s; }
+    .back-btn:hover { color: #38bdf8; }
+    .markdown-content { background: rgba(30, 41, 59, 0.4); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 16px; padding: 40px; color: #cbd5e1; line-height: 1.75; font-size: 1.08rem; box-sizing: border-box; overflow-wrap: break-word; }
+    .markdown-content h1 { font-family: 'Space Grotesk', sans-serif; font-size: 2.35rem; color: #fff; margin-top: 0; margin-bottom: 16px; line-height: 1.2; }
+    .markdown-content h2 { font-family: 'Space Grotesk', sans-serif; font-size: 1.65rem; color: #e2e8f0; margin-top: 38px; margin-bottom: 14px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); padding-bottom: 10px; }
+    .markdown-content h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1.25rem; color: #f1f5f9; margin-top: 26px; margin-bottom: 10px; }
+    .markdown-content p { margin-bottom: 18px; }
+    .markdown-content ul, .markdown-content ol { margin-bottom: 18px; padding-left: 24px; }
+    .markdown-content li { margin-bottom: 8px; }
+    .markdown-content strong { color: #fff; }
+    .markdown-content a { color: #38bdf8; text-decoration: none; }
+    .markdown-content a:hover { text-decoration: underline; }
+    .markdown-content code { background: rgba(0, 0, 0, 0.35); padding: 2px 6px; border-radius: 4px; font-family: monospace; color: #38bdf8; font-size: 0.93em; }
+    .markdown-content pre code { padding: 16px; display: block; overflow-x: auto; background: rgba(0, 0, 0, 0.55); border-radius: 8px; }
+    .markdown-content table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 0.95rem; }
+    .markdown-content th, .markdown-content td { border: 1px solid rgba(255, 255, 255, 0.12); padding: 10px 12px; text-align: left; }
+    .markdown-content th { background: rgba(255, 255, 255, 0.06); color: #fff; }
+    .markdown-content img { max-width: 100%; height: auto; border-radius: 12px; margin: 24px 0; border: 1px solid rgba(255, 255, 255, 0.12); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35); display: block; }
+    .article-pager { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 32px; }
+    .article-pager a { display: block; padding: 16px 20px; border-radius: 12px; background: rgba(30, 41, 59, 0.45); border: 1px solid rgba(255, 255, 255, 0.1); text-decoration: none; transition: border-color 0.2s, transform 0.2s; }
+    .article-pager a:hover { border-color: #38bdf8; transform: translateY(-2px); }
+    .article-pager .pager-kicker { display: block; font-size: 0.8rem; color: #94a3b8; margin-bottom: 4px; }
+    .article-pager .pager-title { display: block; font-size: 0.98rem; font-weight: 600; color: #f8fafc; }
+    @media (max-width: 768px) {
+      .post-container { padding: 0 16px; margin-top: 96px; }
+      .markdown-content { padding: 22px; font-size: 1rem; }
+      .markdown-content h1 { font-size: 1.85rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="../../index.html" aria-label="Magnetares Notes">
+      <img src="../../assets/img/magnetar-icon.png" alt="Logo Magnetares" />
+      <span>Magnetares</span>
+    </a>
+
+    <nav class="header-nav" aria-label="Navegação principal">
+      <a href="../../recursos.html">Recursos</a>
+      <a href="../../guia-usuario.html">Guia de Uso</a>
+      <a href="../../index.html#arquitetura">Arquitetura</a>
+      <a href="../../screenshots.html">Screenshots</a>
+      <a href="../../help.html">Ajuda & FAQ</a>
+      <a href="../../blog.html">Blog</a>
+      <a href="../../release.html">Releases</a>
+    </nav>
+
+    <div class="header-actions">
+      <a class="header-download-btn" href="../../index.html#downloads">
+        <span>Baixar</span>
+        <span id="header-version-badge">v2.1.0</span>
+      </a>
+      <button class="menu-toggle-btn" id="mobile-menu-toggle" type="button" aria-label="Abrir menu de navegação"
+        aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M3 6h18v2H3V6zm0 5h18v2H3v-2zm0 5h18v2H3v-2z" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- DRAWER OVERLAY & MENU MOBILE -->
+  <div class="mobile-drawer-overlay" id="mobile-drawer-overlay" aria-hidden="true"></div>
+  <aside class="mobile-nav-drawer" id="mobile-nav-drawer" aria-label="Navegação mobile" aria-hidden="true">
+    <div class="mobile-nav-links">
+      <a href="../../recursos.html">Recursos</a>
+      <a href="../../guia-usuario.html">Guia de Uso</a>
+      <a href="../../index.html#arquitetura">Arquitetura Técnica</a>
+      <a href="../../screenshots.html">Galeria de Telas</a>
+      <a href="../../help.html">Ajuda & FAQ</a>
+      <a href="../../blog.html">Blog</a>
+      <a href="../../release.html">Notas de Release (Changelog)</a>
+    </div>
+    <div class="mobile-drawer-footer">
+      <a class="btn-drawer-download" href="../../index.html#downloads">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="7 10 12 15 17 10"></polyline>
+          <line x1="12" y1="15" x2="12" y2="3"></line>
+        </svg>
+        <span>Baixar Magnetares</span>
+      </a>
+      <span class="drawer-version-tag">Versão mais recente: v2.1.0</span>
+    </div>
+  </aside>
+
+  <main class="post-container">
+    <a href="../../blog.html" class="back-btn">
+      <span aria-hidden="true">←</span> Voltar para o Blog
+    </a>
+
+    <article class="markdown-content">
+<h1>Magnetares Notes v1.9.0: Lançamento Oficial, Exportação Nativa em PDF e o Maior Salto da Nossa Jornada</h1>
+<div style="color:#94a3b8;margin-bottom:28px;font-weight:500;">Por Vitor Krewer • <time datetime="2026-11-03">03 de novembro de 2026</time></div>
+<p>Chegou o momento que venho construindo e ajustando nas últimas semanas: <strong>a versão 1.9.0 do Magnetares Notes está oficialmente lançada!</strong></p>
+<p>Olhar para trás e ver o tamanho que esta atualização tomou dá uma sensação missão cumprida, de dever cumprido. Desenvolvo o Magnetares Notes para meu próprio estudo e uso, contando com o auxílio da inteligência artificial como parceira de programação para transformar cada ideia, dor real de estudo e detalhe de engenharia em código sólido. Construir um software dessa complexidade de forma independente tem seus desafios diários, mas traz um privilégio único: cada recurso nasce do uso real, sem burocracia, testado na prática entre aulas da faculdade, anotações técnicas, simulados e madrugadas de código. É também uma forma de tornar palpável os conceitos e práticas aprendidos durantes os cursos de Engenharia de Software, UX Design e Go.</p>
+<p>E, justamente por usar o aplicativo todos os dias, antes de bater o martelo e publicar os instaladores oficiais da <strong>v1.9.0</strong>, dediquei os últimos dias para resolver um último ponto de atenção que me incomodou ao imprimir minhas notas de controle e roadmap, além de incluir um recurso que faltava no menu de exportação: a <strong>exportação nativa direta em PDF (<code>.pdf</code>)</strong>.</p>
+<p>Abaixo, compartilho os ajustes finais e as entregas de hoje e tudo o que passa a fazer parte oficialmente da <strong>versão 1.9.0</strong>.</p>
+<hr />
+<h2>Os Ajustes Finais de Hoje: Impressão Limpa e Exportação Nativa em PDF (<code>.pdf</code>)</h2>
+<p>Ao clicar no botão de <strong>Imprimir</strong> para gerar uma versão em folha da minha nota <em>&quot;Roadmap and Debugs&quot;</em>, reparei em dois detalhes visuais que quebravam a sobriedade do documento:</p>
+<ol>
+<li>O fundo creme acolhedor do tema claro (<code>#f6f6f2</code>) acabava escapando para a área externa do WebView2, criando uma <strong>borda colorida</strong> ao redor da página branca na visualização de impressão.</li>
+<li>Na base e no topo da folha, logo abaixo do rodapé oficial do aplicativo, o navegador interno do sistema insistia em estampar marcações técnicas como <code>wails.localhost:34115</code>, a data bruta do navegador e a paginação <code>1/4</code>.</li>
+</ol>
+<p>Eu não podia lançar a versão 1.9.0 deixando essa impressão passar. Mergulhei no código com o auxílio da IA para atacar a causa na raiz e aproveitar o embalo para ir um passo além.</p>
+<h3>1. Fim da Borda Colorida e do <code>wails.localhost</code> na Impressão</h3>
+<p>Para deixar a folha impressa impecável:</p>
+<ul>
+<li><strong>Fundo Branco Puro na Janela Nativa e no <code>@media print</code>:</strong> Ajustei a cor base do componente WebView2 no núcleo em Go (<code>main.go</code>) e forcei todas as variáveis de superfície (<code>--bg</code>, <code>--paper</code>, <code>#root</code>, <code>html</code>, <code>body</code>) para branco absoluto (<code>#ffffff</code>) durante a impressão. Aquela moldura creme ao redor da folha desapareceu por completo.</li>
+<li><strong>Supressão dos Cabeçalhos e Rodapés do WebView (<code>@page { margin: 0mm }</code>):</strong> Configurei a diretiva <code>@page</code> em A4 retrato com margem física zero no motor de impressão do Chromium/WebView2. Isso desativa automaticamente a injeção do endereço <code>wails.localhost:34115</code> e dos cabeçalhos do navegador, enquanto o espaçamento interno da folha A4 passa a ser controlado com precisão milimétrica pelo próprio editor (<code>padding: 15mm 16mm 20mm 16mm</code> com <code>box-decoration-break: clone</code>), preservando apenas o nosso rodapé institucional <strong>&quot;Gerado via Magnetares Notes&quot;</strong>.</li>
+</ul>
+<h3>2. Nova Opção no Menu: Exportar Documento PDF (<code>.pdf</code>) Nativamente</h3>
+<p>Até ontem, o menu <strong>Exportar</strong> da barra superior contava com <em>Artigo ABNT (.docx)</em>, <em>Markdown (.md)</em>, <em>HTML (.html)</em> e <em>Texto (.txt)</em>. Para gerar um PDF, era sempre necessário passar pela janela de impressão do sistema.</p>
+<p>Adicionei a opção <strong>Documento PDF (.pdf)</strong> diretamente no menu de exportação:</p>
+<ul>
+<li><strong>Gerador PDF 1.4 Vetorial e 100% Offline:</strong> Implementei um motor próprio (<code>pdfExport.ts</code>) que constrói o binário do arquivo PDF diretamente em memória e abre a janela nativa <strong>&quot;Salvar como...&quot;</strong> do sistema operacional.</li>
+<li><strong>Fidelidade de Ponta a Ponta:</strong> O PDF gerado mantém textos vetoriais selecionáveis com acentuação completa em português, títulos hierárquicos, negrito, itálico, sublinhado, <strong>checklists com caixas de seleção âmbar (<code>✓</code>) e texto riscado nas tarefas concluídas</strong>, tabelas com cabeçalho que se repete automaticamente em novas páginas, caixas de destaque (<em>Callouts</em>), blocos <em>Toggle</em>, fórmulas matemáticas, diagramas Mermaid e blocos de código, além do rodapé <em>&quot;Gerado via Magnetares Notes&quot;</em> numerado em todas as páginas.</li>
+</ul>
+<hr />
+<h2>O Lançamento Oficial da Versão 1.9.0: O Que Chega Hoje</h2>
+<p>Com esses ajustes concluídos, a <strong>v1.9.0</strong> chega oficialmente como a maior atualização desde que escrevi a primeira linha do Magnetares Notes. Nos últimos posts do blog fui compartilhando os bastidores de cada etapa, e hoje todas elas se unem em uma versão estável, rápida e pronta para produção:</p>
+<h3>1. Modo Foco em Janela Independente (Picture-in-Picture)</h3>
+<p>Nascido da minha própria necessidade de assistir a aulas e ler materiais técnicos sem precisar disputar espaço de tela com barras laterais:</p>
+<ul>
+<li>Destaque qualquer nota em uma <strong>janela nativa separada e enxuta</strong> do sistema operacional.</li>
+<li>Use o botão <strong>Fixar no Topo (<em>Always-on-Top</em>)</strong> para manter a anotação flutuando ao lado do vídeo ou PDF, enquanto a janela principal do Magnetares continua 100% livre para você consultar outras pastas ou listas de tarefas.</li>
+<li>Tudo sincroniza em tempo real entre as janelas via <code>BroadcastChannel</code> e SQLite WAL.</li>
+</ul>
+<p><img loading="lazy" decoding="async" src="../../posts/images/modo-foco-pratica.png" alt="Modo Foco em ação na prática: janela independente destacada lado a lado com a aplicação principal" /></p>
+<h3>2. Suíte Científica e Acadêmica 100% Offline</h3>
+<p>Para quem estuda ou trabalha com <strong>Engenharia, Exatas, Química, Farmácia, Medicina, Biologia ou Computação</strong>, o editor agora fala a língua da ciência sem depender de internet:</p>
+<ul>
+<li><strong>Fórmulas Matemáticas com <code>KaTeX</code> + Teclado Visual de Símbolos:</strong> Equações em linha (<code>$...$</code>) e blocos matemáticos (<code>$$...$$</code>) com painel visual de inserção rápida para cálculo, física, matrizes e alfabeto grego.</li>
+<li><strong>Química e Bioquímica com <code>mhchem</code> (<code>\ce{...}</code>):</strong> Reações químicas, estequiometria, íons e equilíbrios formatados automaticamente.</li>
+<li><strong>Diagramas Técnicos e Biológicos com <code>Mermaid.js</code>:</strong> Fluxogramas de controle, ciclos metabólicos, máquinas de estado, mapas mentais e diagramas ER renderizados em SVG diretamente na nota, com zoom integrado.</li>
+<li><strong>Destaques Acadêmicos (<em>Callouts</em>) e Estudo Ativo (<em>Active Recall</em>):</strong> Caixas semânticas para <em>Teoremas</em>, <em>Experimentos</em>, <em>Alertas Clínicos</em> e <em>Exemplos Práticos</em>, além de blocos sanfonados (<em>Toggles</em>) para ocultar respostas e estudar no <strong>Modo Simulado</strong>.</li>
+</ul>
+<p><img loading="lazy" decoding="async" src="../../posts/images/formulas-katex-engenharia.png" alt="Fórmulas KaTeX de alta resolução no Magnetares Notes" /></p>
+<h3>3. Exportação de Artigos no Padrão ABNT (<code>.docx</code>)</h3>
+<p>Do rascunho de estudo direto para a entrega formal na faculdade: o exportador <strong>Artigo ABNT (.docx)</strong> gera documentos do Word com margens oficiais (NBR 14724: 3 cm superior/esquerda e 2 cm inferior/direita), fonte Arial 12 pt, espaçamento 1,5, recuo de parágrafo de 1,25 cm, citações longas recuadas a 4 cm (NBR 10520), tabelas no padrão IBGE e seção de Referências (NBR 6023).</p>
+<p><img loading="lazy" decoding="async" src="../../posts/images/menu-export-abnt.png" alt="Menu de exportação do Magnetares Notes com Artigo ABNT" /></p>
+<h3>4. Edição Portable Multiverse, Compilador Markdown e Tabelas Inteligentes</h3>
+<ul>
+<li><strong>Portable Multiverse:</strong> Um único pacote ZIP para pendrives contendo os executáveis de <strong>Windows (<code>.exe</code>)</strong>, <strong>Linux (<code>.AppImage</code>)</strong> e <strong>macOS (<code>.app</code>)</strong> compartilhando o mesmo banco <code>./data/magnetares.db</code>, sem deixar rastros nas máquinas da faculdade ou do trabalho.</li>
+<li><strong>Importação e Compilação Rica de Markdown:</strong> Arquivos <code>.md</code>, <code>.markdown</code> e <code>.txt</code> importados ou colados agora são convertidos diretamente em títulos, checklists interativos, tabelas e blocos de código reais do editor.</li>
+<li><strong>Colar Inteligente de Planilhas/CSV e Lixeira Fixa:</strong> Cole dados do Excel, Google Sheets ou <code>.csv</code> direto como tabelas formatadas e acesse a Lixeira a qualquer momento no rodapé fixo da barra lateral.</li>
+</ul>
+<hr />
+<h2>Obrigado por Acompanhar Essa Construção</h2>
+<p>Lançar a <strong>versão 1.9.0</strong> trabalhando de forma independente, unindo minha visão de produto ao poder da IA no desenvolvimento, mostra o quanto é possível construir ferramentas locais, privadas, rápidas e profundamente úteis quando colocamos cuidado em cada detalhe.</p>
+<p>Os novos instaladores para <strong>Windows, Linux e macOS</strong>, assim como o pacote <strong>Portable Multiverse</strong>, já estão disponíveis na <a href="release.html">Página de Releases</a> e na seção de downloads da <a href="index.html#downloads">Página Inicial</a>.</p>
+<p>Espero de verdade que esta versão faça diferença nos seus estudos, pesquisas e projetos diários.</p>
+<p>Até a próxima...</p>
+<hr />
+<p><em>Acompanhe o desenvolvimento pelo <a href="https://magnetaresnotes.com.br">GitHub</a>.</em></p>
+
+    </article>
+
+    <nav class="article-pager" aria-label="Navegação do blog"><a href="../../blog/correcoes-atualizacoes-melhorias/"><span class="pager-kicker">← Post anterior</span><span class="pager-title">Dia para Correções, Atualizações e Melhorias</span></a><a href="../../blog/v2-0-0/"><span class="pager-kicker">Próximo post →</span><span class="pager-title">Magnetares Notes v2.0.0: O Novo Fluxo de Ideias</span></a></nav>
+  </main>
+
+  <!-- RODAPÉ INSTITUCIONAL PROFISSIONAL -->
+  <footer class="site-footer">
+    <div class="footer-top">
+      <div class="footer-brand-col">
+        <a class="brand" href="../../index.html" aria-label="Voltar para a página inicial">
+          <img src="../../assets/img/magnetar-icon.png" alt="" />
+          <span>Magnetares</span>
+        </a>
+        <p class="footer-tagline">
+          Onde pensamentos ganham gravidade própria. Um caderno local-first, rápido e privado para quem leva anotações a
+          sério.
+        </p>
+        <div class="footer-badge-list">
+          <span class="footer-badge">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z" />
+            </svg>
+            100% Local-First
+          </span>
+          <span class="footer-badge">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14h2v2h-2zm0-10h2v8h-2z" />
+            </svg>
+            Zero Rastreamento
+          </span>
+          <span class="footer-badge">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z" />
+            </svg>
+            Uso Pessoal (Não-Comercial)
+          </span>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h5>Navegação</h5>
+        <ul>
+          <li><a href="../../recursos.html">Recursos</a></li>
+          <li><a href="../../guia-usuario.html">Guia de Uso</a></li>
+          <li><a href="../../index.html#arquitetura">Arquitetura Técnica</a></li>
+          <li><a href="../../screenshots.html">Galeria de Telas</a></li>
+          <li><a href="../../help.html">Ajuda & FAQ</a></li>
+          <li><a href="../../blog.html">Blog</a></li>
+          <li><a href="../../release.html">Notas de Release (Changelog)</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Tecnologias</h5>
+        <ul>
+          <li><a href="https://wails.io" target="_blank" rel="noreferrer">Wails Framework <svg class="external-icon"
+                viewBox="0 0 24 24">
+                <path
+                  d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z" />
+              </svg></a></li>
+          <li><a href="https://golang.org" target="_blank" rel="noreferrer">Go Language <svg class="external-icon"
+                viewBox="0 0 24 24">
+                <path
+                  d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z" />
+              </svg></a></li>
+          <li><a href="https://turso.tech" target="_blank" rel="noreferrer">Turso LibSQL <svg class="external-icon"
+                viewBox="0 0 24 24">
+                <path
+                  d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z" />
+              </svg></a></li>
+          <li><a href="https://tiptap.dev" target="_blank" rel="noreferrer">Tiptap Editor <svg class="external-icon"
+                viewBox="0 0 24 24">
+                <path
+                  d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z" />
+              </svg></a></li>
+          <li><a href="https://katex.org" target="_blank" rel="noreferrer">KaTeX Math <svg class="external-icon"
+                viewBox="0 0 24 24">
+                <path
+                  d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z" />
+              </svg></a></li>
+          <li><a href="https://mermaid.js.org" target="_blank" rel="noreferrer">Mermaid.js <svg class="external-icon"
+                viewBox="0 0 24 24">
+                <path
+                  d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z" />
+              </svg></a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Conectar & Código</h5>
+        <p style="font-size: 13px; line-height: 1.5; margin: 0 0 12px; color: #7d84a7;">Acompanhe o desenvolvimento ou
+          contribua com o projeto no GitHub.</p>
+        <div class="social-icon-links">
+          <a class="social-icon-btn" href="https://github.com/vitorkrewer/magnetares-notes" target="_blank"
+            rel="noreferrer" aria-label="Repositório no GitHub" title="Repositório GitHub">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
+            </svg>
+          </a>
+          <a class="social-icon-btn" href="https://www.linkedin.com/in/vitorkrewer/" target="_blank" rel="noreferrer"
+            aria-label="LinkedIn de Vitor Krewer" title="LinkedIn Vitor Krewer">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 8.76c-.95 0-1.72-.77-1.72-1.72s.77-1.72 1.72-1.72 1.72.77 1.72 1.72-.77 1.72-1.72 1.72m1.39 9.74v-8.37H5.07v8.37h2.78z" />
+            </svg>
+          </a>
+          <a class="social-icon-btn" href="https://github.com/vitorkrewer" target="_blank" rel="noreferrer"
+            aria-label="GitHub de Vitor Krewer" title="Perfil GitHub">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.1-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z" />
+            </svg>
+          </a>
+          <a class="social-icon-btn" href="https://github.com/vitorkrewer/magnetares-notes/releases" target="_blank"
+            rel="noreferrer" aria-label="Todas as Releases" title="Todas as Releases">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M13 3c-4.97 0-9 4.03-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42C8.27 19.99 10.51 21 13 21c4.97 0 9-4.03 9-9s-4.03-9-9-9zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-creator">
+        Desenvolvido por <a href="https://www.linkedin.com/in/vitorkrewer/" target="_blank" rel="noreferrer">Vitor
+          Krewer</a>
+      </div>
+      <div>
+        © <span id="year"></span> Magnetares Notes · Todos os direitos reservados.
+      </div>
+    </div>
+  </footer>
+
+  <!-- BOTÃO FLUTUANTE VOLTAR AO TOPO -->
+  <button class="scroll-top-btn" id="scroll-top-btn" type="button" aria-label="Voltar ao topo" title="Voltar ao topo">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M4 12l1.41 1.41L11 7.83V20h2V7.83l5.58 5.59L20 12l-8-8-8 8z" />
+    </svg>
+  </button>
+
+  <script src="../../assets/js/script.js?v=2.1.1"></script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Magnetares Notes — Blog &amp; Atualizações</title>
+    <link>https://magnetaresnotes.com.br/blog.html</link>
+    <atom:link href="https://magnetaresnotes.com.br/feed.xml" rel="self" type="application/rss+xml" />
+    <description>Novidades, releases e bastidores de engenharia do Magnetares Notes (app desktop local-first em Go, Wails e SQLite).</description>
+    <language>pt-br</language>
+    <lastBuildDate>Mon, 30 Nov 2026 12:00:00 -0300</lastBuildDate>
+    <item>
+      <title>Magnetares Notes v2.1.0: Galeria de Templates, Minhas Conexões e Salto de Desempenho</title>
+      <link>https://magnetaresnotes.com.br/blog/v2-1-0/</link>
+      <guid isPermaLink="true">https://magnetaresnotes.com.br/blog/v2-1-0/</guid>
+      <pubDate>Wed, 25 Nov 2026 12:00:00 -0300</pubDate>
+      <description>A versão 2.1.0 traz uma Galeria com 26 Templates prontos em 10 áreas do conhecimento (+ biblioteca pessoal Meus Templates), o novo módulo Minhas Conexões com grafo interativo e vínculos [[Nota]], além de um amplo ciclo de segurança e desempenho.</description>
+    </item>
+    <item>
+      <title>Magnetares Notes v2.0.0: O Novo Fluxo de Ideias</title>
+      <link>https://magnetaresnotes.com.br/blog/v2-0-0/</link>
+      <guid isPermaLink="true">https://magnetaresnotes.com.br/blog/v2-0-0/</guid>
+      <pubDate>Thu, 12 Nov 2026 12:00:00 -0300</pubDate>
+      <description>Apresento a versão 2.0.0 e o novo módulo Fluxo de Ideias: mapas mentais e diagramas conectados diretamente às suas notas, tarefas e stickers, com exportação em PNG e diversas melhorias de conforto no uso diário.</description>
+    </item>
+    <item>
+      <title>Magnetares Notes v1.9.0: Lançamento Oficial, Exportação Nativa em PDF e o Maior Salto da Nossa Jornada</title>
+      <link>https://magnetaresnotes.com.br/blog/v1-9-0/</link>
+      <guid isPermaLink="true">https://magnetaresnotes.com.br/blog/v1-9-0/</guid>
+      <pubDate>Tue, 03 Nov 2026 12:00:00 -0300</pubDate>
+      <description>O lançamento oficial da v1.9.0 chegou! Compartilho os ajustes finais de hoje na impressão sem bordas ou rodapés técnicos do WebView, a criação da exportação nativa em Documento PDF (.pdf) e a chegada oficial do Modo Foco Picture-in-Picture, exportação ABNT (.docx), suíte científica offline (KaTeX, mhchem, Mermaid.js) e edição Portable Multiverse.</description>
+    </item>
+    <item>
+      <title>Dia para Correções, Atualizações e Melhorias</title>
+      <link>https://magnetaresnotes.com.br/blog/correcoes-atualizacoes-melhorias/</link>
+      <guid isPermaLink="true">https://magnetaresnotes.com.br/blog/correcoes-atualizacoes-melhorias/</guid>
+      <pubDate>Fri, 16 Oct 2026 12:00:00 -0300</pubDate>
+      <description>Um dia dedicado ao refinamento e à excelência: novo Guia de Uso com 11 capítulos, impressão em PDF reprojetada com rodapé institucional e fundo branco puro, revisão de tecnologias, expansão da FAQ e unificação completa da navegação em todo o portal.</description>
+    </item>
+    <item>
+      <title>Fórmulas KaTeX, Diagramas Mermaid, Active Recall e Exportação ABNT</title>
+      <link>https://magnetaresnotes.com.br/blog/ciencias-exatas-biologicas-abnt/</link>
+      <guid isPermaLink="true">https://magnetaresnotes.com.br/blog/ciencias-exatas-biologicas-abnt/</guid>
+      <pubDate>Wed, 14 Oct 2026 12:00:00 -0300</pubDate>
+      <description>Um mergulho aprofundado nas ferramentas acadêmicas da v1.9.0: equações matemáticas offline, reações químicas com mhchem, teclado de engenharia, diagramas biológicos com Mermaid.js, toggles para auto-teste e exportação de artigos no padrão ABNT (.docx).</description>
+    </item>
+    <item>
+      <title>Portabilidade total e Markdown com vida</title>
+      <link>https://magnetaresnotes.com.br/blog/pendrive-multiverse-markdown/</link>
+      <guid isPermaLink="true">https://magnetaresnotes.com.br/blog/pendrive-multiverse-markdown/</guid>
+      <pubDate>Tue, 13 Oct 2026 12:00:00 -0300</pubDate>
+      <description>Um relato sobre como o uso diário de diferentes computadores e anotações antigas inspirou a versão Portable Multiverse para pendrives, o compilador rico de Markdown e melhorias que chegam na v1.9.0.</description>
+    </item>
+    <item>
+      <title>Aulas da faculdade, foco e o caminho para a v1.9.0</title>
+      <link>https://magnetaresnotes.com.br/blog/modo-foco-identidade/</link>
+      <guid isPermaLink="true">https://magnetaresnotes.com.br/blog/modo-foco-identidade/</guid>
+      <pubDate>Mon, 12 Oct 2026 12:00:00 -0300</pubDate>
+      <description>Um relato pessoal sobre como a necessidade de assistir a aulas e fazer anotações de estudo inspirou o desenvolvimento do Modo Foco em janela independente (Picture-in-Picture) e o que esperar da futura versão 1.9.0.</description>
+    </item>
+    <item>
+      <title>Magnetares Notes v1.8.0: Novo Módulo de Listas &amp; Tarefas, Prioridades Semânticas e Modais Nativos!</title>
+      <link>https://magnetaresnotes.com.br/blog/v1-8-0/</link>
+      <guid isPermaLink="true">https://magnetaresnotes.com.br/blog/v1-8-0/</guid>
+      <pubDate>Mon, 12 Oct 2026 12:00:00 -0300</pubDate>
+      <description>A versão v1.8.0 inaugura um módulo completo de produtividade pessoal: hierarquia em 4 níveis (Listas, Tarefas, Subtarefas e Múltiplas Notas), prioridades visuais semânticas, arquivamento inteligente de listas com modo consulta, modais nativos centralizados e sincronização em tempo real na nuvem Turso.</description>
+    </item>
+    <item>
+      <title>Magnetares Notes v1.7.0: Backup, Live Preview e Sincronização Unificada!</title>
+      <link>https://magnetaresnotes.com.br/blog/v1-7-0/</link>
+      <guid isPermaLink="true">https://magnetaresnotes.com.br/blog/v1-7-0/</guid>
+      <pubDate>Thu, 08 Oct 2026 12:00:00 -0300</pubDate>
+      <description>O aguardado modo de backup e restauração local chegou. Além disso, incluímos um novo painel de sincronização, suporte a renderização rica de Markdown e um Live Preview poderoso para protótipos de desenvolvimento.</description>
+    </item>
+    <item>
+      <title>Magnetares Notes v1.6.0: Formatação Avançada, Portable Mode Nativo e Cores</title>
+      <link>https://magnetaresnotes.com.br/blog/v1-6-0/</link>
+      <guid isPermaLink="true">https://magnetaresnotes.com.br/blog/v1-6-0/</guid>
+      <pubDate>Thu, 08 Oct 2026 12:00:00 -0300</pubDate>
+      <description>A versão v1.6.0 eleva a edição rich text com suporte completo a cores e alinhamento de texto. Apresentamos também o novo Portable Mode e sugestões de tags super dinâmicas.</description>
+    </item>
+    <item>
+      <title>Magnetares Notes v1.5.0: Code Snippets de Primeira Classe</title>
+      <link>https://magnetaresnotes.com.br/blog/v1-5-0/</link>
+      <guid isPermaLink="true">https://magnetaresnotes.com.br/blog/v1-5-0/</guid>
+      <pubDate>Wed, 07 Oct 2026 12:00:00 -0300</pubDate>
+      <description>Transformamos o Magnetares em um repositório poderoso para desenvolvedores. Notas de código nativas impulsionadas pelo Monaco Editor com syntax highlighting para dezenas de linguagens.</description>
+    </item>
+    <item>
+      <title>Magnetares Notes v1.4.0: Mural de Stickers e Quadros Dinâmicos</title>
+      <link>https://magnetaresnotes.com.br/blog/v1-4-0/</link>
+      <guid isPermaLink="true">https://magnetaresnotes.com.br/blog/v1-4-0/</guid>
+      <pubDate>Tue, 06 Oct 2026 12:00:00 -0300</pubDate>
+      <description>Novo mural em tela cheia para gerenciar dezenas de notas adesivas (Stickers) coloridas com Drag &amp; Drop e suporte nativo a múltiplos quadros (Boards).</description>
+    </item>
+    <item>
+      <title>Magnetares Notes v1.3.0: Novo AppImage e Site Atualizado</title>
+      <link>https://magnetaresnotes.com.br/blog/v1-3-0/</link>
+      <guid isPermaLink="true">https://magnetaresnotes.com.br/blog/v1-3-0/</guid>
+      <pubDate>Tue, 06 Oct 2026 12:00:00 -0300</pubDate>
+      <description>Trazendo a experiência Magnetares nativamente para distribuições Linux (Debian/Ubuntu via .deb e AppImage universal). Melhorias severas de sincronização de estado.</description>
+    </item>
+    <item>
+      <title>Magnetares Notes v1.2.0: Editor Ampliado e Sincronização Automática</title>
+      <link>https://magnetaresnotes.com.br/blog/v1-2-0/</link>
+      <guid isPermaLink="true">https://magnetaresnotes.com.br/blog/v1-2-0/</guid>
+      <pubDate>Mon, 28 Sep 2026 12:00:00 -0300</pubDate>
+      <description>Editor Tiptap super carregado com hiperlinks, formatação de código inline e criação rica de tabelas. Sincronização em nuvem agora rodando em background perfeitamente.</description>
+    </item>
+    <item>
+      <title>Magnetares Notes v1.1.0: Pastas Personalizadas, Cores, Ícones e Integridade Local</title>
+      <link>https://magnetaresnotes.com.br/blog/v1-1-0/</link>
+      <guid isPermaLink="true">https://magnetaresnotes.com.br/blog/v1-1-0/</guid>
+      <pubDate>Fri, 25 Sep 2026 12:00:00 -0300</pubDate>
+      <description>Personalização expressiva de pastas com 8 cores e 8 ícones, ferramenta de auditoria e autorreparo local do banco de dados SQLite, e diálogo de exclusão transparente com lixeira.</description>
+    </item>
+    <item>
+      <title>Bem-vindo ao Magnetares Notes: Onde Pensamentos Ganham Gravidade Própria</title>
+      <link>https://magnetaresnotes.com.br/blog/v1-0-0/</link>
+      <guid isPermaLink="true">https://magnetaresnotes.com.br/blog/v1-0-0/</guid>
+      <pubDate>Thu, 24 Sep 2026 12:00:00 -0300</pubDate>
+      <description>Lançamento inaugural da v1.0.0! Conheça o caderno desktop Local-First com SQLite WAL, interface estilo macOS, editor rich text dinâmico, pastas inteligentes e privacidade absoluta sem telemetria.</description>
+    </item>
+  </channel>
+</rss>

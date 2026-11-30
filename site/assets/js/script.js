@@ -481,3 +481,48 @@ if (document.readyState === "loading") {
 } else {
   initMobileMenu();
 }
+
+// Transições suaves + prefetch leve em links internos HTML
+(function initSmoothTransitions() {
+  const prefetched = new Set();
+  const isInternalHtml = (a) => {
+    if (!a || !a.href) return false;
+    if (a.target === "_blank" || a.hasAttribute("download")) return false;
+    const raw = a.getAttribute("href") || "";
+    if (!raw || raw.startsWith("#") || raw.startsWith("mailto:") || raw.startsWith("javascript:")) return false;
+    if (/\.(pdf|png|jpe?g|webp|gif|svg|zip|exe|msi|AppImage|deb|flatpak|snap|gz|docx|md|xml|json)$/i.test(a.pathname)) return false;
+    try {
+      const u = new URL(a.href, window.location.href);
+      return u.origin === window.location.origin;
+    } catch {
+      return false;
+    }
+  };
+
+  document.addEventListener("pointerenter", (e) => {
+    const a = e.target && e.target.closest ? e.target.closest("a") : null;
+    if (!a || !isInternalHtml(a) || prefetched.has(a.href)) return;
+    prefetched.add(a.href);
+    const link = document.createElement("link");
+    link.rel = "prefetch";
+    link.as = "document";
+    link.href = a.href;
+    document.head.appendChild(link);
+  }, true);
+
+  const supportsVT = typeof CSS !== "undefined" && CSS.supports && CSS.supports("view-transition-name", "site-main");
+  if (!supportsVT) {
+    document.addEventListener("click", (e) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const a = e.target && e.target.closest ? e.target.closest("a") : null;
+      if (!isInternalHtml(a) || a.href === window.location.href) return;
+      e.preventDefault();
+      document.documentElement.classList.add("mn-page-leaving");
+      const target = a.href;
+      setTimeout(() => { window.location.href = target; }, 140);
+    });
+    window.addEventListener("pageshow", () => {
+      document.documentElement.classList.remove("mn-page-leaving");
+    });
+  }
+})();
