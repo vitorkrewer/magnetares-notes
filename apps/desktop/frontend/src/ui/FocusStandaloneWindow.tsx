@@ -16,6 +16,7 @@ import {
 import { Note, NoteConnectionSummary } from "./types";
 import { StructuredEditor } from "./StructuredEditor";
 import type { NoteLinkMeta } from "./NoteLinkNode";
+import { useI18n } from "../i18n";
 
 const CodeEditor = lazy(() =>
   import("./CodeEditor").then((m) => ({ default: m.CodeEditor }))
@@ -27,10 +28,10 @@ type FocusStandaloneWindowProps = {
 
 type SaveState = "saved" | "saving" | "error";
 
-const fullDateLabel = (value: string) => {
+const fullDateLabel = (value: string, locale = "pt-BR") => {
   if (!value) return "";
   try {
-    return new Intl.DateTimeFormat("pt-BR", {
+    return new Intl.DateTimeFormat(locale, {
       day: "numeric",
       month: "short",
       year: "numeric",
@@ -43,6 +44,7 @@ const fullDateLabel = (value: string) => {
 };
 
 export function FocusStandaloneWindow({ noteId }: FocusStandaloneWindowProps) {
+  const { locale, t } = useI18n();
   const [note, setNote] = useState<Note | null>(null);
   const [availableNotes, setAvailableNotes] = useState<NoteLinkMeta[]>([]);
   const [connections, setConnections] = useState<NoteConnectionSummary[]>([]);
@@ -307,25 +309,25 @@ export function FocusStandaloneWindow({ noteId }: FocusStandaloneWindowProps) {
             className="focus-brand-icon"
             aria-hidden="true"
           />
-          <div className="focus-mode-badge" title="Esta nota está em uma janela independente (Picture-in-Picture)">
+          <div className="focus-mode-badge" title={t("focusWindow.badgeTooltip")}>
             <PictureInPicture2 size={13} aria-hidden="true" />
-            <span>Modo Foco</span>
+            <span>{t("focusWindow.badgeLabel")}</span>
           </div>
-          <span className="focus-folder-chip" title={`Pasta: ${note.folder || "Notas"}`}>
+          <span className="focus-folder-chip" title={t("focusWindow.folderPrefix", { folder: note.folder || t("nav.notes") })}>
             <Folder size={12} aria-hidden="true" />
-            <span>{note.folder || "Notas"}</span>
+            <span>{note.folder || t("nav.notes")}</span>
           </span>
         </div>
 
         <div className="focus-titlebar-center">
           <span className={`focus-save-status ${saveState}`} role="status">
-            {saveState === "saving" && "Salvando…"}
+            {saveState === "saving" && t("focusWindow.saving")}
             {saveState === "saved" && (
               <>
-                <Check size={13} aria-hidden="true" /> Salvo
+                <Check size={13} aria-hidden="true" /> {t("focusWindow.saved")}
               </>
             )}
-            {saveState === "error" && "Erro ao salvar"}
+            {saveState === "error" && t("focusWindow.saveError")}
           </span>
         </div>
 
@@ -334,11 +336,11 @@ export function FocusStandaloneWindow({ noteId }: FocusStandaloneWindowProps) {
             type="button"
             className={`focus-pin-window-btn ${isAlwaysOnTop ? "active" : ""}`}
             onClick={handleToggleAlwaysOnTop}
-            title={isAlwaysOnTop ? "Janela fixada sobre outros programas (clique para soltar)" : "Fixar janela sempre visível no topo (ideal para vídeos)"}
-            aria-label="Fixar janela sempre no topo"
+            title={isAlwaysOnTop ? t("focusWindow.pinActiveTitle") : t("focusWindow.pinInactiveTitle")}
+            aria-label={t("focusWindow.pinAria")}
           >
             {isAlwaysOnTop ? <PinOff size={14} /> : <Pin size={14} />}
-            <span>{isAlwaysOnTop ? "Fixada" : "Fixar no topo"}</span>
+            <span>{isAlwaysOnTop ? t("focusWindow.pinnedLabel") : t("focusWindow.pinLabel")}</span>
           </button>
 
           <div
@@ -350,8 +352,8 @@ export function FocusStandaloneWindow({ noteId }: FocusStandaloneWindowProps) {
               type="button"
               className="traffic-light minimize"
               onClick={handleMinimize}
-              title="Minimizar"
-              aria-label="Minimizar janela"
+              title={t("focusWindow.minimize")}
+              aria-label={t("focusWindow.minimizeAria")}
             >
               {trafficHovered && <Minus className="traffic-icon" aria-hidden="true" />}
             </button>
@@ -359,8 +361,8 @@ export function FocusStandaloneWindow({ noteId }: FocusStandaloneWindowProps) {
               type="button"
               className="traffic-light maximize"
               onClick={() => void handleToggleMaximize()}
-              title={isMaximized ? "Restaurar" : "Maximizar"}
-              aria-label={isMaximized ? "Restaurar janela" : "Maximizar janela"}
+              title={isMaximized ? t("focusWindow.restore") : t("focusWindow.maximize")}
+              aria-label={isMaximized ? t("focusWindow.restoreAria") : t("focusWindow.maximizeAria")}
             >
               {trafficHovered && (
                 isMaximized ? (
@@ -374,8 +376,8 @@ export function FocusStandaloneWindow({ noteId }: FocusStandaloneWindowProps) {
               type="button"
               className="traffic-light close"
               onClick={() => void handleClose()}
-              title="Fechar (Retornar ao app)"
-              aria-label="Fechar janela"
+              title={t("focusWindow.closeTitle")}
+              aria-label={t("focusWindow.closeAria")}
             >
               {trafficHovered && <X className="traffic-icon" aria-hidden="true" />}
             </button>
@@ -389,29 +391,29 @@ export function FocusStandaloneWindow({ noteId }: FocusStandaloneWindowProps) {
           type="button"
           className="focus-return-app-btn"
           onClick={() => void handleReturnToMainApp()}
-          title="Fechar esta janela e continuar editando no aplicativo principal (Esc)"
+          title={t("focusWindow.returnTitle")}
         >
           <ArrowLeft size={15} aria-hidden="true" />
-          <span>Retornar ao app principal</span>
+          <span>{t("focusWindow.returnLabel")}</span>
         </button>
         <span className="focus-window-tip">
-          Pressione <strong>Esc</strong> para retornar à janela principal
+          {t("focusWindow.escTipPrefix")}<strong>Esc</strong>{t("focusWindow.escTipSuffix")}
         </span>
       </div>
 
       {/* Área de edição da nota */}
       <main className="focus-standalone-body">
         <div className="focus-standalone-editor-inner">
-          <time className="edited-at">{fullDateLabel(note.updatedAt)}</time>
+          <time className="edited-at">{fullDateLabel(note.updatedAt, locale)}</time>
           <input
             className="focus-note-title"
             value={note.title}
             onChange={(e) => handlePatch({ title: e.target.value })}
             onBlur={() => void flushSave()}
-            placeholder="Título da nota"
-            aria-label="Título da nota em foco"
+            placeholder={t("focusWindow.titlePlaceholder")}
+            aria-label={t("focusWindow.titleAria")}
           />
-          <h1 className="print-title" aria-hidden="true">{note.title || "Sem título"}</h1>
+          <h1 className="print-title" aria-hidden="true">{note.title || t("editor.untitled")}</h1>
 
           {note.tags && note.tags.length > 0 && (
             <div className="focus-tags-bar">
@@ -459,10 +461,10 @@ export function FocusStandaloneWindow({ noteId }: FocusStandaloneWindowProps) {
           </div>
 
           {connections.length > 0 && (
-            <section className="note-connections-panel focus-connections-panel" aria-label="Conexões desta nota">
+            <section className="note-connections-panel focus-connections-panel" aria-label={t("focusWindow.connectionsAria")}>
               <div className="note-connections-header">
                 <Network size={14} aria-hidden="true" />
-                <span>Conexões desta nota ({connections.length})</span>
+                <span>{t("focusWindow.connectionsHeader", { count: connections.length })}</span>
               </div>
               <div className="note-connections-chips">
                 {connections.map((conn) => (
@@ -475,19 +477,19 @@ export function FocusStandaloneWindow({ noteId }: FocusStandaloneWindowProps) {
                       if (bridge?.LaunchFocusWindow) {
                         void bridge.LaunchFocusWindow(conn.noteId);
                       } else {
-                        window.open(`?focusNote=${conn.noteId}`, `magnetares_focus_${conn.noteId}`, "width=620,height=780");
+                        window.open(`?focusNote=${encodeURIComponent(conn.noteId)}`, `magnetares_focus_${conn.noteId}`, "width=620,height=780,noopener,noreferrer");
                       }
                     }}
                     title={
                       conn.direction === "outgoing"
-                        ? "Link citado nesta nota · Abrir em janela separada"
-                        : "Backlink recebido · Abrir em janela separada"
+                        ? t("focusWindow.outgoingTooltip")
+                        : t("focusWindow.incomingTooltip")
                     }
                   >
                     <span className="dir-arrow" aria-hidden="true">
                       {conn.direction === "outgoing" ? "→" : "←"}
                     </span>
-                    <span>{conn.title || "Sem título"}</span>
+                    <span>{conn.title || t("editor.untitled")}</span>
                   </button>
                 ))}
               </div>
@@ -495,9 +497,9 @@ export function FocusStandaloneWindow({ noteId }: FocusStandaloneWindowProps) {
           )}
 
           <footer className="print-footer" aria-hidden="true">
-            <span className="print-footer-brand">Gerado via Magnetares Notes</span>
+            <span className="print-footer-brand">{t("focusWindow.printBrand")}</span>
             <span className="print-footer-meta">
-              {note.title ? note.title.trim() : "Nota"} • {fullDateLabel(note.updatedAt)}
+              {note.title ? note.title.trim() : t("common.noteSingular")} • {fullDateLabel(note.updatedAt, locale)}
             </span>
           </footer>
         </div>

@@ -2785,32 +2785,32 @@ export function App() {
         />
       ) : (
         <>
-          <section className="note-list" aria-label="Lista de notas">
+          <section className="note-list" aria-label={t("noteList.ariaLabel")}>
         <div className="list-toolbar">
-          {!sidebarOpen && <button className="icon-button" onClick={() => setSidebarOpen(true)} title="Mostrar barra lateral" aria-label="Mostrar barra lateral"><ChevronRight aria-hidden="true" /></button>}
+          {!sidebarOpen && <button className="icon-button" onClick={() => setSidebarOpen(true)} title={t("noteList.showSidebar")} aria-label={t("noteList.showSidebar")}><ChevronRight aria-hidden="true" /></button>}
           <label className="search">
             <Search aria-hidden="true" />
-            <input ref={searchRef} value={query} onChange={(event) => setQuery(event.target.value)} onKeyDown={(event) => event.key === "Escape" && setQuery("")} placeholder="Buscar" aria-label="Buscar notas" />
-            {query && <button onClick={() => setQuery("")} title="Limpar busca" aria-label="Limpar busca"><X aria-hidden="true" /></button>}
+            <input ref={searchRef} value={query} onChange={(event) => setQuery(event.target.value)} onKeyDown={(event) => event.key === "Escape" && setQuery("")} placeholder={t("noteList.searchPlaceholder")} aria-label={t("noteList.searchAria")} />
+            {query && <button onClick={() => setQuery("")} title={t("noteList.clearSearch")} aria-label={t("noteList.clearSearch")}><X aria-hidden="true" /></button>}
           </label>
           <input ref={fileInputRef} type="file" accept=".md,.markdown,.txt" multiple style={{ display: "none" }} onChange={(event) => void handleFileImport(event)} />
-          <button className="icon-button" onClick={() => fileInputRef.current?.click()} title="Importar nota (.md, .txt)" aria-label="Importar nota"><Upload aria-hidden="true" /></button>
-          <button className="icon-button compose-button" onClick={() => createNote("code")} title="Novo código" aria-label="Novo código"><FileCode2 aria-hidden="true" /></button>
-          <button className="icon-button compose-button" onClick={() => createNote("rtf")} title="Nova nota (Ctrl+N)" aria-label="Nova nota"><FilePenLine aria-hidden="true" /></button>
+          <button className="icon-button" onClick={() => fileInputRef.current?.click()} title={t("noteList.importTooltip")} aria-label={t("noteList.importAria")}><Upload aria-hidden="true" /></button>
+          <button className="icon-button compose-button" onClick={() => createNote("code")} title={t("noteList.newCode")} aria-label={t("noteList.newCode")}><FileCode2 aria-hidden="true" /></button>
+          <button className="icon-button compose-button" onClick={() => createNote("rtf")} title={t("editor.newNoteShortcut")} aria-label={t("nav.newNote")}><FilePenLine aria-hidden="true" /></button>
         </div>
         <div className="list-heading" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <div>
-            <h1>{view === "deleted" ? "Lixeira" : "Notas"}</h1>
-            <p>{visible.length} {visible.length === 1 ? "nota" : "notas"}</p>
+            <h1>{view === "deleted" ? t("nav.trash") : t("nav.notes")}</h1>
+            <p>{visible.length} {visible.length === 1 ? t("common.noteSingular") : t("common.notePlural")}</p>
           </div>
           {view === "deleted" && deletedNotes.length > 0 && (
-            <button className="action-button danger" style={{ fontSize: '12px', padding: '4px 8px' }} onClick={() => void emptyDeletedNotes()} title="Esvaziar lixeira" aria-label="Esvaziar lixeira">
-              <Trash2 aria-hidden="true" size={14} /> Esvaziar
+            <button className="action-button danger" style={{ fontSize: '12px', padding: '4px 8px' }} onClick={() => void emptyDeletedNotes()} title={t("noteList.emptyTrashTooltip")} aria-label={t("noteList.emptyTrashTooltip")}>
+              <Trash2 aria-hidden="true" size={14} /> {t("noteList.emptyTrashButton")}
             </button>
           )}
         </div>
         <div className="notes" aria-live="polite">
-          {isLoading && <div className="list-message">Abrindo notas…</div>}
+          {isLoading && <div className="list-message">{t("noteList.openingNotes")}</div>}
           {loadError && <div className="list-message error">{loadError}</div>}
           {!isLoading && !loadError && visible.map((note) => {
             const connMeta = noteConnectionsMetaMap.get(note.id);

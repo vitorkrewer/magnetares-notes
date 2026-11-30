@@ -49,6 +49,7 @@ import {
   parseTipTapDoc,
 } from "./noteTemplates";
 import type { Note, NoteTemplateCategory, NoteTemplateRecord } from "./types";
+import { useI18n } from "../i18n";
 
 export type TemplateApplyMode = "replace" | "append" | "new-note";
 
@@ -303,6 +304,7 @@ export function NoteTemplatesModal({
   onSaveCustomTemplate,
   onDeleteCustomTemplate,
 }: NoteTemplatesModalProps) {
+  const { t } = useI18n();
   const [category, setCategory] = useState<"all" | NoteTemplateCategory>("all");
   const [search, setSearch] = useState("");
   const [selectedId, setSelectedId] = useState<string>(BUILTIN_NOTE_TEMPLATES[0].id);
@@ -550,7 +552,7 @@ export function NoteTemplatesModal({
                 onClick={() => setCreateMode(false)}
                 disabled={tplSaving}
               >
-                Voltar à galeria
+                {t("templates.modal.backToGallery")}
               </button>
               <button
                 type="submit"
@@ -558,14 +560,14 @@ export function NoteTemplatesModal({
                 disabled={tplSaving}
               >
                 <Check size={14} aria-hidden="true" />
-                <span>{tplSaving ? "Salvando..." : "Salvar template"}</span>
+                <span>{tplSaving ? t("common.saving") : t("templates.modal.saveTemplate")}</span>
               </button>
             </footer>
           </form>
         ) : (
           <div className="templates-body">
             {/* Coluna 1: Navegação vertical organizada por área do conhecimento */}
-            <nav className="templates-sidebar-nav" aria-label="Categorias de templates">
+            <nav className="templates-sidebar-nav" aria-label={t("templates.modal.categoriesAria")}>
               <button
                 type="button"
                 className={`templates-nav-item ${category === "all" ? "active" : ""}`}
@@ -574,14 +576,14 @@ export function NoteTemplatesModal({
                 <span className="templates-nav-icon">
                   {renderTemplateIcon(allCatMeta.icon, 14)}
                 </span>
-                <span className="templates-nav-label">{allCatMeta.label}</span>
+                <span className="templates-nav-label">{t("templates.categories.all")}</span>
                 <span className="templates-nav-count">{allTemplates.length}</span>
               </button>
 
-              <div className="templates-nav-section-label">ÁREAS DO CONHECIMENTO</div>
+              <div className="templates-nav-section-label">{t("templates.modal.knowledgeAreas")}</div>
 
               {domainCategories.map((cat) => {
-                const count = allTemplates.filter((t) => t.category === cat.id).length;
+                const count = allTemplates.filter((item) => item.category === cat.id).length;
                 return (
                   <button
                     key={cat.id}
@@ -592,13 +594,15 @@ export function NoteTemplatesModal({
                     <span className="templates-nav-icon">
                       {renderTemplateIcon(cat.icon, 14)}
                     </span>
-                    <span className="templates-nav-label">{cat.shortLabel}</span>
+                    <span className="templates-nav-label">
+                      {t(`templates.categories.${cat.id}Short` as any)}
+                    </span>
                     <span className="templates-nav-count">{count}</span>
                   </button>
                 );
               })}
 
-              <div className="templates-nav-section-label">PESSOAL</div>
+              <div className="templates-nav-section-label">{t("templates.modal.personalSection")}</div>
 
               <button
                 type="button"
@@ -608,7 +612,7 @@ export function NoteTemplatesModal({
                 <span className="templates-nav-icon">
                   {renderTemplateIcon(customCatMeta.icon, 14)}
                 </span>
-                <span className="templates-nav-label">{customCatMeta.label}</span>
+                <span className="templates-nav-label">{t("templates.categories.custom")}</span>
                 <span className="templates-nav-count">{customTemplates.length}</span>
               </button>
             </nav>
@@ -622,8 +626,8 @@ export function NoteTemplatesModal({
                     type="search"
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
-                    placeholder="Buscar modelo por título, área ou tag (ex.: SOAP, laboratório, PRD, parecer, aula, roteiro)..."
-                    aria-label="Buscar templates"
+                    placeholder={t("templates.modal.searchPlaceholder")}
+                    aria-label={t("templates.modal.searchAria")}
                     autoFocus
                   />
                   {search && (
@@ -631,7 +635,7 @@ export function NoteTemplatesModal({
                       type="button"
                       className="templates-search-clear"
                       onClick={() => setSearch("")}
-                      aria-label="Limpar busca"
+                      aria-label={t("noteList.clearSearch")}
                     >
                       <X size={12} aria-hidden="true" />
                     </button>
@@ -639,10 +643,10 @@ export function NoteTemplatesModal({
                 </div>
 
                 <div className="templates-catalog-heading">
-                  <strong>{activeCategoryMeta.label}</strong>
+                  <strong>{t(`templates.categories.${activeCategoryMeta.id}` as any)}</strong>
                   <span>
                     {filteredTemplates.length}{" "}
-                    {filteredTemplates.length === 1 ? "modelo disponível" : "modelos disponíveis"}
+                    {filteredTemplates.length === 1 ? t("templates.modal.modelSingular") : t("templates.modal.modelPlural")}
                   </span>
                 </div>
               </div>
@@ -653,13 +657,13 @@ export function NoteTemplatesModal({
                     <LayoutTemplate size={28} aria-hidden="true" />
                     <strong>
                       {category === "custom"
-                        ? "Nenhum template personalizado salvo ainda"
-                        : "Nenhum template encontrado"}
+                        ? t("templates.modal.emptyCustomTitle")
+                        : t("templates.modal.emptyTitle")}
                     </strong>
                     <p>
                       {category === "custom"
-                        ? "Escreva uma nota estruturada e clique em \"Salvar nota como template\" para reutilizá-la sempre que precisar."
-                        : "Tente buscar por outro termo ou selecione outra área na barra lateral."}
+                        ? t("templates.modal.emptyCustomDesc")
+                        : t("templates.modal.emptyDesc")}
                     </p>
                   </div>
                 ) : (
@@ -687,8 +691,8 @@ export function NoteTemplatesModal({
                             </span>
                             <span className="template-card-cat">
                               {tpl.builtIn
-                                ? TEMPLATE_CATEGORY_LABELS[tpl.category] || "Geral"
-                                : "Personalizado"}
+                                ? t(`templates.categories.${tpl.category}` as any) || TEMPLATE_CATEGORY_LABELS[tpl.category] || t("templates.modal.generalBadge")
+                                : t("templates.modal.customBadge")}
                             </span>
                           </div>
                           <strong className="template-card-name">{tpl.name}</strong>
@@ -711,7 +715,7 @@ export function NoteTemplatesModal({
             </div>
 
             {/* Coluna 3: Pré-visualização Estruturada + Ações */}
-            <aside className="templates-preview-pane" aria-label="Pré-visualização do template">
+            <aside className="templates-preview-pane" aria-label={t("templates.modal.previewAria")}>
               {selectedTemplate ? (
                 <>
                   <div className="templates-preview-head">
@@ -722,7 +726,7 @@ export function NoteTemplatesModal({
                       <div className="templates-preview-title-meta">
                         <h3>{selectedTemplate.name}</h3>
                         <span>
-                          {TEMPLATE_CATEGORY_LABELS[selectedTemplate.category] || "Personalizado"}
+                          {t(`templates.categories.${selectedTemplate.category}` as any) || TEMPLATE_CATEGORY_LABELS[selectedTemplate.category] || t("templates.modal.customBadge")}
                         </span>
                       </div>
                       {!selectedTemplate.builtIn && (
@@ -735,15 +739,15 @@ export function NoteTemplatesModal({
                               setConfirmDeleteId(null);
                             }}
                           >
-                            Confirmar exclusão
+                            {t("templates.modal.confirmDelete")}
                           </button>
                         ) : (
                           <button
                             type="button"
                             className="icon-button danger-button"
                             onClick={() => setConfirmDeleteId(selectedTemplate.id)}
-                            title="Excluir template personalizado"
-                            aria-label="Excluir template personalizado"
+                            title={t("templates.modal.deleteCustomAria")}
+                            aria-label={t("templates.modal.deleteCustomAria")}
                           >
                             <Trash2 size={14} aria-hidden="true" />
                           </button>
@@ -782,7 +786,7 @@ export function NoteTemplatesModal({
                           checked={applyTags}
                           onChange={(e) => setApplyTags(e.target.checked)}
                         />
-                        <span>Adicionar etiquetas sugeridas à nota</span>
+                        <span>{t("templates.modal.applyTagsLabel")}</span>
                       </label>
                     )}
 
@@ -793,27 +797,27 @@ export function NoteTemplatesModal({
                             type="button"
                             className="templates-btn-primary"
                             onClick={() => onApplyTemplate(selectedTemplate, "append", applyTags)}
-                            title="Adiciona o template ao final do texto atual sem apagar nada"
+                            title={t("templates.modal.appendTooltip")}
                           >
                             <Plus size={14} aria-hidden="true" />
-                            <span>Inserir ao final</span>
+                            <span>{t("templates.modal.appendButton")}</span>
                           </button>
                           <button
                             type="button"
                             className="templates-btn-secondary"
                             onClick={() => onApplyTemplate(selectedTemplate, "replace", applyTags)}
-                            title="Substitui o conteúdo da nota atual por este template"
+                            title={t("templates.modal.replaceTooltip")}
                           >
-                            Substituir nota
+                            {t("templates.modal.replaceButton")}
                           </button>
                           <button
                             type="button"
                             className="templates-btn-ghost"
                             onClick={() => onApplyTemplate(selectedTemplate, "new-note", applyTags)}
-                            title="Cria uma nova nota na pasta atual usando este template"
+                            title={t("templates.modal.newNoteTooltip")}
                           >
                             <FilePlus2 size={14} aria-hidden="true" />
-                            <span>Nova nota</span>
+                            <span>{t("nav.newNote")}</span>
                           </button>
                         </>
                       ) : (
@@ -824,16 +828,16 @@ export function NoteTemplatesModal({
                             onClick={() => onApplyTemplate(selectedTemplate, "replace", applyTags)}
                           >
                             <Check size={14} aria-hidden="true" />
-                            <span>Usar este template</span>
+                            <span>{t("templates.modal.useTemplateButton")}</span>
                           </button>
                           <button
                             type="button"
                             className="templates-btn-ghost"
                             onClick={() => onApplyTemplate(selectedTemplate, "new-note", applyTags)}
-                            title="Criar uma nova nota separada com este template"
+                            title={t("templates.modal.createNewNoteTooltip")}
                           >
                             <FilePlus2 size={14} aria-hidden="true" />
-                            <span>Criar nova nota</span>
+                            <span>{t("templates.modal.createNewNoteButton")}</span>
                           </button>
                         </>
                       )}
@@ -843,7 +847,7 @@ export function NoteTemplatesModal({
               ) : (
                 <div className="templates-empty-state">
                   <LayoutTemplate size={26} aria-hidden="true" />
-                  <p>Selecione um template ao centro para pré-visualizar sua estrutura.</p>
+                  <p>{t("templates.modal.selectPreviewHint")}</p>
                 </div>
               )}
             </aside>
